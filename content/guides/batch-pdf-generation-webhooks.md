@@ -6,7 +6,7 @@ dateModified: "2026-11-30"
 author: "Cyril Nicodème"
 faq:
   - question: "Does PDFShift have a batch endpoint?"
-    answer: "Not a separate one. A batch is one request per document, and each request with a webhook is queued and handled on its own. The sender above is that loop. (On accounts with parallel conversions enabled, source can also be an array of documents.)"
+    answer: "Not a separate one. A batch is one request per document, and each request with a webhook is queued and handled on its own. On accounts with parallel conversions enabled, source can also be an array of documents."
   - question: "Can I use webhooks on the free plan?"
     answer: "Yes. Webhooks need an API key, and the free plan gives you one with 50 credits a month, no card."
   - question: "Can I get PNG, JPEG or WebP images in a batch the same way?"
@@ -51,7 +51,7 @@ We made 40 one-page invoices (a 30-row table, about 20 KB each as a PDF) and sen
 
 | How we sent 40 invoices | All 40 PDFs back after | Per call (median) |
 |---|---|---|
-| **10 at a time, each with a webhook** | **6.3 s** | **0.48 s to get `202`, then 2.8 s to the webhook** |
+| **10 at a time, each with a webhook** | **6.3 s** | **0.48 s to get `202`; 2.8 s from call to webhook** |
 | 10 at a time, waiting for each PDF | 10.9 s | 2.69 s |
 | One at a time, waiting for each PDF | 108.8 s | 2.69 s |
 
@@ -271,13 +271,13 @@ When a conversion fails, the webhook still gets a `POST`, with an `error` key in
 }
 ```
 
-Check for `error` before anything else. Mark the invoice as failed with the message, fix the cause (a page that loads too slowly, a URL that answers an error), and resend only that invoice. If you send a URL as the source, add `"raise_for_status": true` so a page that answers 404 or 500 isn't turned into a PDF of the error page.
+Check for `error` before anything else. Mark the invoice as failed with the message, fix the cause (a page that loads too slowly, for example), and resend only that invoice. If you send a URL as the source, add `"raise_for_status": true` so a page that answers 404 or 500 isn't turned into a PDF of the error page.
 
 ## Frequently asked questions
 
 **Does PDFShift have a batch endpoint?**
 
-Not a separate one. A batch is one request per document, and each request with a webhook is queued and handled on its own. The sender above is that loop. (On accounts with parallel conversions enabled, `source` can also be an array of documents.)
+Not a separate one. A batch is one request per document, and each request with a webhook is queued and handled on its own. On accounts with parallel conversions enabled, `source` can also be an array of documents.
 
 **Can I use webhooks on the free plan?**
 

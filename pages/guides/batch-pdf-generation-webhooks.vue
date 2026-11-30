@@ -21,9 +21,8 @@
                     </ContentRenderer>
                     <div class="mt-8 italic text-sm text-gray-600">
                         <p>
-                            We hope this guide was helpful.
-                            If you have any questions or noticed any issues on the code above,<br />
-                            feel free to <NuxtLink to="/contact/" class="text-purple underline">drop us a line</NuxtLink>.
+                            Did a snippet fail, or is something unclear?<br />
+                            <NuxtLink to="/contact/" class="text-purple underline">Drop us a line</NuxtLink> and we'll look at it.
                         </p>
                     </div>
                 </article>
