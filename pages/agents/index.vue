@@ -219,6 +219,22 @@ const title = 'PDFShift for AI Agents & Automation Tools'
 const description = 'Generate PDFs from N8N, Lovable, Base44, Zapier, Make, MCP, Clay, Bubble, FlowMattic, and your own AI agents with PDFShift.'
 
 useSeoMeta({ title, description, ogTitle: title, ogDescription: description })
+
+useHead({
+    script: [
+        {
+            type: 'application/ld+json',
+            innerHTML: JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://pdfshift.io' },
+                    { '@type': 'ListItem', position: 2, name: 'Integrations', item: 'https://pdfshift.io/agents/' },
+                ],
+            }),
+        },
+    ],
+})
 </script>
 
 <style scoped>

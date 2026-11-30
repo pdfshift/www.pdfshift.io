@@ -54,6 +54,8 @@ const language = ref(null)
 const library = ref(null)
 const articles = ref(null)
 const availableLibraries = ref([])
+// Set below when this is a library's own listing (not the default library's twin)
+let libraryCrumb = null
 
 // Query all guides for this language
 const { data } = await useAsyncData(route.fullPath, () => queryContent('guides', route.params.language).where({
@@ -143,6 +145,8 @@ if (articles.value?.length > 0) {
             useHead({
                 link: [{ rel: 'canonical', href: siteUrl(`/guides/${route.params.language}`) }]
             })
+        } else if (requestedLibrary) {
+            libraryCrumb = { name: selectedLibrary, item: siteUrl(`/guides/${route.params.language}/${requestedLibrary}`) }
         }
 
         title.value = `All our guides for ${language.value}`
@@ -166,5 +170,24 @@ if (articles.value?.length > 0) {
             twitterDescription: description
         })
     }
+
+    // Same trail as the guide pages: Home > Guides > language (> library)
+    useHead({
+        script: [
+            {
+                type: 'application/ld+json',
+                innerHTML: JSON.stringify({
+                    "@context": "https://schema.org",
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        { name: 'Home', item: 'https://pdfshift.io' },
+                        { name: 'Guides', item: siteUrl('/guides') },
+                        { name: language.value, item: siteUrl(`/guides/${route.params.language}`) },
+                        ...(libraryCrumb ? [libraryCrumb] : [])
+                    ].map((crumb, index) => ({ "@type": "ListItem", "position": index + 1, ...crumb }))
+                })
+            }
+        ]
+    })
 }
 </script>
