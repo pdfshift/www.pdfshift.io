@@ -29,7 +29,7 @@ PDFCrowd sells speed by the plan: each one caps how many conversions you can sta
 
 PDFCrowd's plans above Enterprise 175 go up to 480 a minute.
 
-To run 50 at once on PDFShift, send each request with a `webhook` URL. PDFShift replies right away with a 202, then calls your URL with a link to each finished PDF. Without a webhook, each request waits for its PDF. Need more than 50 at a time? [Tell us](/contact/) and we'll set up a custom plan.
+To run 50 at once on PDFShift, [send each request with a `webhook` URL](/guides/batch-pdf-generation-webhooks/). PDFShift replies right away with a 202, then calls your URL with a link to each finished PDF. Without a webhook, each request waits for its PDF. Need more than 50 at a time? [Tell us](/contact/) and we'll set up a custom plan.
 
 ## What the same volumes cost
 

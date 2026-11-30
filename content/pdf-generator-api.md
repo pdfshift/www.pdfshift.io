@@ -148,7 +148,7 @@ You shouldn't need a sales call to know what your next invoice run costs. Every 
 
 By default, your request waits until the PDF is ready. For long documents or big runs, add a `webhook` URL: the API answers at once with `202` and a queued status, then POSTs the result to your webhook with a link to the file. To skip our storage, set `s3_destination` and the PDF goes straight to your own S3 bucket.
 
-A batch job is just more of the same calls: one request per document, in parallel, up to 250 a minute, with a webhook to collect the results. One conversion can run for up to 15 minutes on a paid plan.
+[A batch job](/guides/batch-pdf-generation-webhooks/) is just more of the same calls: one request per document, in parallel, up to 250 a minute, with a webhook to collect the results. One conversion can run for up to 15 minutes on a paid plan.
 
 ## HIPAA, BAA and GDPR: PDFs generated in the EU
 
