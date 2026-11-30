@@ -73,6 +73,22 @@ useSeoMeta({
     twitterDescription: description
 })
 
+useHead({
+    script: [
+        {
+            type: 'application/ld+json',
+            innerHTML: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://pdfshift.io" },
+                    { "@type": "ListItem", "position": 2, "name": "Guides", "item": siteUrl('/guides') }
+                ]
+            })
+        }
+    ]
+})
+
 // Article-style guides live directly in content/guides/ (no language/library)
 const { data: articles } = await useAsyncData('guides-articles', () => queryContent('guides').where({
     draft: { $ne: true },

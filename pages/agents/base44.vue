@@ -211,4 +211,21 @@ const title = 'Base44 PDF Export: Generate PDFs From Your App | PDFShift'
 const description = "Add a PDF export to your Base44 app: invoices, reports and certificates from your own HTML, through PDFShift's OpenAPI integration or a backend function."
 
 useSeoMeta({ title, description, ogTitle: title, ogDescription: description })
+
+useHead({
+    script: [
+        {
+            type: 'application/ld+json',
+            innerHTML: JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://pdfshift.io' },
+                    { '@type': 'ListItem', position: 2, name: 'Integrations', item: 'https://pdfshift.io/agents/' },
+                    { '@type': 'ListItem', position: 3, name: 'Base44', item: 'https://pdfshift.io/agents/base44/' },
+                ],
+            }),
+        },
+    ],
+})
 </script>
