@@ -39,5 +39,22 @@ if (articles && articles.value && articles.value.length > 0) {
         twitterTitle: title,
         twitterDescription: description
     })
+
+    useHead({
+        script: [
+            {
+                type: 'application/ld+json',
+                innerHTML: JSON.stringify({
+                    "@context": "https://schema.org",
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://pdfshift.io" },
+                        { "@type": "ListItem", "position": 2, "name": "Samples", "item": siteUrl('/samples') },
+                        { "@type": "ListItem", "position": 3, "name": language.value, "item": siteUrl(`/samples/${route.params.language}`) }
+                    ]
+                })
+            }
+        ]
+    })
 }
 </script>
