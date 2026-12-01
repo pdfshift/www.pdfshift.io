@@ -159,7 +159,7 @@ Prefer Playwright? It's the same route with `chromium.launch()` and `page.pdf()`
 
 `npm i puppeteer` also downloads its own browsers: Chrome for Testing and chrome-headless-shell. For Puppeteer 25.17.0 that was Chrome for Testing 157 (390 MB on our Mac) and chrome-headless-shell (210 MB), and they go in every image you ship. npm 11 now prints a warning that Puppeteer's install script isn't in your `allowScripts` list. It still ran and downloaded Chrome for us, but with `strict-allow-scripts` turned on, npm fails the install instead.
 
-Each Puppeteer release downloads one specific Chrome version, so a version bump in your lockfile is also a browser upgrade. Lock the `puppeteer` version and update it on purpose. One developer [on r/node](https://www.reddit.com/r/node/comments/10avyxb/is_node_the_right_choice_for_html_to_pdf/) got hit by exactly this: "we didn't lock down our chrome version and after a chrome release everything we printed in the factory was shrunk in scale by like 20%."
+Each Puppeteer release downloads one specific Chrome version, so a version bump in your lockfile is also a browser upgrade. Lock the `puppeteer` version and update it on purpose. On AWS Lambda or Vercel the same goes for two packages, `puppeteer-core` and `@sparticuz/chromium`, which have to target the same Chromium: our [Lambda and Vercel guide](/guides/puppeteer-pdf-aws-lambda/) has the pair that matches today. One developer [on r/node](https://www.reddit.com/r/node/comments/10avyxb/is_node_the_right_choice_for_html_to_pdf/) got hit by exactly this: "we didn't lock down our chrome version and after a chrome release everything we printed in the factory was shrunk in scale by like 20%."
 
 ## Can the same handler call an API instead of running Chrome?
 
