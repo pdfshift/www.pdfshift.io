@@ -109,6 +109,7 @@ Flexible plans to suit your needs:
 - [Best PDF generation APIs an AI agent can call](/guides/best-pdf-api-for-ai-agents/)
 - [Puppeteer alternatives for PDF generation](/alternatives/puppeteer/)
 - [React to PDF: 4 ways, one invoice, measured](/guides/react-to-pdf/)
+- [Batch PDF generation with webhooks and async calls](/guides/batch-pdf-generation-webhooks/)
 - [HTML to PDF in Python: does your HTML need a browser?](/guides/html-to-pdf-python/)
 - [HTML to PDF in Node.js: replace html-pdf-node](/guides/html-to-pdf-node/)
 - [HTML to PDF in C#: getting Chromium into your .NET deploy](/guides/html-to-pdf-csharp/)
