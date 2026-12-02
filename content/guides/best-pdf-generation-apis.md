@@ -25,26 +25,26 @@ Prince 17 isn't an API. It's the engine's newest version. DocRaptor still defaul
 
 <figure style="margin:1.5rem 0">
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px">
-<div><img src="/images/guides/best-pdf-apis-invoice-ps.webp" width="600" height="849" alt="Page 1 of invoice INV-2026-0042 from PDFShift: a header line, the invoice title, a table with rows 1 to 33 and the footer Page 1 of 3, with a small Created via PDFShift badge in the top right" loading="lazy" style="display:block;width:100%;height:auto;border:1px solid #DBE4F2;border-radius:8px"><p style="margin:.4rem 0 0;font-size:.875rem;text-align:center"><strong>PDFShift</strong></p></div>
+<div><img src="/images/guides/best-pdf-apis-invoice-ps.webp" width="600" height="849" alt="Page 1 of invoice INV-2026-0042 from PDFShift: a header line, the invoice title, a table with rows 1 to 33 and the footer Page 1 of 3" loading="lazy" style="display:block;width:100%;height:auto;border:1px solid #DBE4F2;border-radius:8px"><p style="margin:.4rem 0 0;font-size:.875rem;text-align:center"><strong>PDFShift</strong></p></div>
 <div><img src="/images/guides/best-pdf-apis-invoice-cf.webp" width="600" height="849" alt="Page 1 of the same invoice from Cloudflare Browser Run: the same header line, title, rows 1 to 33 and the footer Page 1 of 3" loading="lazy" style="display:block;width:100%;height:auto;border:1px solid #DBE4F2;border-radius:8px"><p style="margin:.4rem 0 0;font-size:.875rem;text-align:center">Cloudflare Browser Run</p></div>
 <div><img src="/images/guides/best-pdf-apis-invoice-bl.webp" width="600" height="848" alt="Page 1 of the same invoice from Browserless: the same header line, title, rows 1 to 33 and the footer Page 1 of 3" loading="lazy" style="display:block;width:100%;height:auto;border:1px solid #DBE4F2;border-radius:8px"><p style="margin:.4rem 0 0;font-size:.875rem;text-align:center">Browserless</p></div>
 <div><img src="/images/guides/best-pdf-apis-invoice-pc.webp" width="600" height="849" alt="Page 1 of the same invoice from PDF.co: the same header line in a monospace font, title, rows 1 to 33 and the footer Page 1 of 3" loading="lazy" style="display:block;width:100%;height:auto;border:1px solid #DBE4F2;border-radius:8px"><p style="margin:.4rem 0 0;font-size:.875rem;text-align:center">PDF.co</p></div>
 </div>
-<figcaption style="margin-top:.5rem;font-size:.875rem;color:#4C556D">Page 1 of the same 75-row invoice from four APIs (November 16 to 28, 2026). Each one is a 3-page A4 PDF with 33 rows on page 1. Our runs were keyless, which adds the "Created via PDFShift" badge.</figcaption>
+<figcaption style="margin-top:.5rem;font-size:.875rem;color:#4C556D">Page 1 of the same 75-row invoice from four APIs (November 16 to December 2, 2026). Each one is a 3-page A4 PDF with 33 rows on page 1.</figcaption>
 </figure>
 
 ## Which engine will render your HTML?
 
 If you check your templates in Chrome, print them with Chromium. That's PDFShift, and it's also Gotenberg, Browserless and Cloudflare Browser Run.
 
-**Prince (DocRaptor).** Prince is a print engine built for typesetting, with its own CSS and JavaScript engines. If your documents are HTML your app already shows in a browser, you'll be checking every template twice: once in Chrome, once in Prince.
+**Prince (DocRaptor).** Prince is a print engine for documents meant to be printed, and it doesn't run JavaScript unless you turn it on. If your documents are HTML your app already shows in a browser, you'll be checking every template twice: once in Chrome, once in Prince.
 
 <figure style="margin:1.5rem 0">
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
 <div><img src="/images/guides/best-pdf-apis-chart-pdfshift.webp" width="700" height="906" alt="The same chart test page from PDFShift: the four checks ran and the Chart.js chart is drawn" loading="lazy" style="display:block;width:100%;height:auto;border:1px solid #DBE4F2;border-radius:8px"><p style="margin:.4rem 0 0;font-size:.875rem;text-align:center"><strong>PDFShift</strong></p></div>
 <div><img src="/images/guides/best-pdf-apis-chart-prince17.webp" width="700" height="906" alt="The chart test page as Prince 17 printed it: the heading Browser features test and four lines, TIMER-RAN, FETCH-NOT-RUN, MEASURE-NOT-RUN, CHARTJS-NOT-LOADED, and no chart" loading="lazy" style="display:block;width:100%;height:auto;border:1px solid #DBE4F2;border-radius:8px"><p style="margin:.4rem 0 0;font-size:.875rem;text-align:center">Prince 17</p></div>
 </div>
-<figcaption style="margin-top:.5rem;font-size:.875rem;color:#4C556D">The same chart test page from Prince 17 and PDFShift (November 18, 2026). Each line on the page reports whether one browser feature ran.</figcaption>
+<figcaption style="margin-top:.5rem;font-size:.875rem;color:#4C556D">The same chart test page from Prince 17 (November 18, 2026) and PDFShift (December 2, 2026). Each line on the page reports whether one browser feature ran.</figcaption>
 </figure>
 
 **An older Chrome (Api2Pdf).** Api2Pdf runs Chrome 130 in production. Chrome added `@page` margin boxes, the CSS way to put headers and page numbers in your print stylesheet, in Chrome 131. On Api2Pdf you'd build those with its header and footer template options instead. It also still offers wkhtmltopdf, an engine whose GitHub project was archived in 2023.
@@ -106,7 +106,7 @@ Most of what people bolt onto a PDF pipeline after the render is a parameter on 
 - **Pages behind a login.** `http_headers` and `cookies` go with the request when you convert a URL, so a dashboard or an account page prints as the signed-in user sees it.
 - **Images too.** The same API returns PNG, JPEG or WebP from the same HTML or URL, and it can capture one area of the page, a single element picked by its CSS selector, or the whole page. That covers social cards, report thumbnails and the preview image next to a PDF download link.
 
-## How does each API bill a document?
+## How do these APIs bill a document?
 
 The billing unit decides the bill more than the price list does. A PDFShift credit covers up to 5 MB of output, so a 3-page invoice or a 9-page one is 1 credit. On PDF.co our 3-page invoice cost 27 credits and a 9-page version 81. PDFCrowd charges 1 credit per 0.5 MB of output. CraftMyPDF counts 1 credit per PDF whatever its pages, and Carbone counts per 1 MB of data. Nutrient charges $37.50 per 1,000 HTML-to-PDF operations, after $5 of free usage a month. Api2Pdf bills $1 a month plus bandwidth and seconds of compute.
 
@@ -114,7 +114,7 @@ PDFShift's free plan is 50 credits a month with no card, and paid plans start at
 
 ## Which one should you try first?
 
-PDFShift. Our users give us [4.8 stars from 63 reviews](https://www.capterra.com/p/184246/PDFShift/reviews/) on Capterra, but the test that counts is your own template, so send us the hardest one you have: the grid, the chart, the 75-row table. Add `"sandbox": true` and you get a watermarked PDF that uses no credits, or [sign up for the free plan](/register/) and run it for real. Then open the PDF and check four things:
+PDFShift. Our users give us [4.8 stars from 65 reviews](https://www.capterra.com/p/184246/PDFShift/reviews/) on Capterra, but the test that counts is your own template, so send us the hardest one you have: the grid, the chart, the 75-row table. Add `"sandbox": true` and you get a watermarked PDF that uses no credits, or [sign up for the free plan](/register/) and run it for real. Then open the PDF and check four things:
 
 - **Page breaks.** Does a table row split across two pages, or a total end up alone at the top of the last one?
 - **Fonts.** Is every web font there, or did a fallback font slip in?
