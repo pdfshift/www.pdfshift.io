@@ -64,3 +64,5 @@ echo 'The PDF document was generated and saved to result.pdf';
 ```
 
 Providing the `source` parameter as a raw HTML document is by far the best recommended method to convert HTML documents in PDFShift as it reduce the amount of network requests, loading time of each documents (image, css, javascript, etc) and thus improve the conversion time.
+
+Still choosing between Dompdf, a headless Chrome package and an API? Our [PHP HTML to PDF guide](/guides/html-to-pdf-php/) runs Dompdf, mPDF and Browsershot on the same invoice.
