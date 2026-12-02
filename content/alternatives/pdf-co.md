@@ -23,14 +23,14 @@ On PDFShift, both cost 1 credit, and the 9-page PDF was only 185 KB. Both APIs r
 <div style="display:flex;flex-direction:column;gap:16px;margin:8px 0">
 <div style="border:2px solid #6C47FF;background:#FFFFFF;border-radius:12px;padding:16px 18px">
 <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;margin-bottom:10px"><span style="font-weight:700">PDFShift</span><span>1 file = <strong>1 credit</strong>, about $0.0096 on the $24 plan</span></div>
-<img src="/images/alternatives/pdf-co-test-pdfshift-3-pages.png" width="1132" height="514" alt="The 3 pages of the test invoice made by PDFShift, side by side. Page 1 holds rows 1 to 33 with a small Created via PDFShift box at the top right, page 2 continues the table, page 3 holds the last rows and the total." loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px">
+<img src="/images/alternatives/pdf-co-test-pdfshift-3-pages.png" width="1132" height="514" alt="The 3 pages of the test invoice made by PDFShift, side by side. Page 1 holds rows 1 to 33, page 2 continues the table, page 3 holds the last rows and the total." loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px">
 </div>
 <div style="border:1px solid #DBE4F2;background:#FFFFFF;border-radius:12px;padding:16px 18px">
 <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;margin-bottom:10px"><span style="font-weight:700">PDF.co</span><span>3 pages × 9 = <strong>27 credits</strong>, about $0.018 on Personal ($24.99)</span></div>
 <img src="/images/alternatives/pdf-co-test-pdfco-3-pages.png" width="1132" height="514" alt="The 3 pages of the same invoice made by PDF.co, side by side, with the same table rows on each page as the PDFShift version." loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px">
 </div>
 </div>
-<figcaption>The same 3-page invoice from each API. Cost per invoice is the plan's monthly price over the invoices its credits cover: 2,500 on our $24 plan, 1,370 on PDF.co's Personal plan (37,000 credits). The Created via PDFShift box marks a test call made without an API key. Our test, November 28, 2026.</figcaption>
+<figcaption>The same 3-page invoice from each API. Cost per invoice is the plan's monthly price over the invoices its credits cover: 2,500 on our $24 plan, 1,370 on PDF.co's Personal plan (37,000 credits). Our tests: PDF.co on November 28, 2026, PDFShift on December 2, 2026.</figcaption>
 </figure>
 
 ## The same volume on each price list
@@ -82,7 +82,7 @@ curl https://api.pdfshift.io/v3/convert/pdf \
   -o invoice.pdf
 ```
 
-[Create a free account](/register/) and run one of your own invoices through it before you move anything: the free plan gives you 50 credits a month, with no card. We've turned HTML into PDFs since 2018, and our users give us [4.8 stars from 63 reviews](https://www.capterra.com/p/184246/PDFShift/reviews/) on Capterra.
+[Create a free account](/register/) and run one of your own invoices through it before you move anything: the free plan gives you 50 credits a month, with no card. We've turned HTML into PDFs since 2018, and our users give us [4.8 stars from 65 reviews](https://www.capterra.com/p/184246/PDFShift/reviews/) on Capterra.
 
 ## What comes back
 

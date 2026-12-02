@@ -34,7 +34,7 @@ prince: test2.html:19: error: TypeError: 'getBoundingClientRect': undefined is n
 
 <figure>
 <img src="/images/alternatives/prince-pdfshift-same-page.png" width="1954" height="668" alt="Two PDF pages side by side, both titled Browser features test. The PDFShift page on the left lists TIMER-RAN, FETCH-OK: Leanne Graham, MEASURED-WIDTH: 300 and CHARTJS-LOADED, above a purple bar chart with three bars. The Prince 17 page on the right lists TIMER-RAN, FETCH-NOT-RUN, MEASURE-NOT-RUN and CHARTJS-NOT-LOADED, with nothing below." loading="lazy" style="width:100%;height:auto">
-<figcaption>Top of page 1 from both PDFs of the first test page, November 18, 2026. PDFShift's free mode adds the "Created via PDFShift" box, and Prince's free licence adds the logo at the top right.</figcaption>
+<figcaption>Top of page 1 from both PDFs of the first test page: Prince 17 on November 18, 2026, PDFShift on December 2, 2026. Prince's free licence adds the logo at the top right.</figcaption>
 </figure>
 
 The second page was plainer: a CSS grid, a flexbox row with gaps, a CSS variable, a print stylesheet, an `@page` footer with "Page 1 of 1" and a short modern script. Both printed all of it, Prince once we turned on `--javascript`. On DocRaptor, which still defaults to Prince 15.1, [the same grid stacked into one column](/alternatives/docraptor/).

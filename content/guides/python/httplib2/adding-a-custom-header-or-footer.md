@@ -61,13 +61,13 @@ with open('result.pdf', 'wb') as f:
 print('The PDF document was generated and saved to result.pdf')
 ```
 
-We ran it on November 25, 2026 (httplib2 0.32.1) and got the Wikipedia article back as a 26-page PDF: no header on page 1, then "Page 2 over a total of 26. Made on 11/25/26, 3:50 PM" at the top of page 2.
+We ran it on December 2, 2026 (httplib2 0.32.1) and got the Wikipedia article back as a 26-page PDF: no header on page 1, then "Page 2 over a total of 26. Made on 12/2/26, 12:59 PM" at the top of page 2.
 
-::::guide-figure{caption="Pages 1 and 2 of the PDF this code returned for the Wikipedia article on PDF. The badge is the watermark on calls without a key. Our test, November 25, 2026."}
+::::guide-figure{caption="Pages 1 and 2 of the PDF this code returned for the Wikipedia article on PDF. Our test, December 2, 2026."}
 :::guide-page-pair{:names='["Page 1", "Page 2"]'}
 ![Page 1 of the PDF: the Wikipedia article on PDF from its title down, with no header line above it.](/images/guides/python-header-footer-page-1.webp){width="720" height="1018"}
 
-![Page 2 of the PDF: a small header line at the top reads Page 2 over a total of 26. Made on 11/25/26, 3:50 PM, above the text of the article's History section.](/images/guides/python-header-footer-page-2.webp){width="720" height="1018"}
+![Page 2 of the PDF: a small header line at the top reads Page 2 over a total of 26. Made on 12/2/26, 12:59 PM, above the end of the article's introduction and the start of its History section.](/images/guides/python-header-footer-page-2.webp){width="720" height="1018"}
 :::
 ::::
 
