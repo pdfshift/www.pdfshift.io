@@ -33,7 +33,7 @@
 
                 <div class="max-w-2xl mx-auto px-4 mt-12">
                     <h2 v-if="availableLibraries.length > 1" class="text-2xl font-bold mb-6">All our guides:</h2>
-                    <ul class="mt-4 list-disc list-inside marker:text-purple">
+                    <ul class="mt-4 list-disc list-outside pl-6 marker:text-purple">
                         <li v-for="article in articles" :key="article._id" class="my-4">
                             <NuxtLink :to="`${article._path}/`" class="mt-4 text-xl text-purple hover:underline">
                                 {{ article.title }}

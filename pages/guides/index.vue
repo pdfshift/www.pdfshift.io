@@ -22,7 +22,7 @@
 
                 <template v-if="articles?.length">
                     <h2 class="h3 mt-16 text-navy-700">In-depth guides</h2>
-                    <ul class="mt-4 list-disc list-inside marker:text-purple">
+                    <ul class="mt-4 list-disc list-outside pl-6 marker:text-purple">
                         <li v-for="article in articles" :key="article._path" class="my-4">
                             <NuxtLink :to="`${article._path}/`" class="text-xl text-purple hover:underline">
                                 {{ article.title }}
@@ -33,7 +33,7 @@
 
                 <template v-if="alternatives?.length">
                     <h2 class="h3 mt-16 text-navy-700">Alternatives</h2>
-                    <ul class="mt-4 list-disc list-inside marker:text-purple">
+                    <ul class="mt-4 list-disc list-outside pl-6 marker:text-purple">
                         <li v-for="article in alternatives" :key="article._path" class="my-4">
                             <NuxtLink :to="`${article._path}/`" class="text-xl text-purple hover:underline">
                                 {{ article.title }}
@@ -43,7 +43,7 @@
                 </template>
 
                 <h2 class="h3 mt-16 text-navy-700">Free tools</h2>
-                <ul class="mt-4 list-disc list-inside marker:text-purple">
+                <ul class="mt-4 list-disc list-outside pl-6 marker:text-purple">
                     <li class="my-4">
                         <NuxtLink to="/tools/html-viewer/" class="text-xl text-purple hover:underline">
                             Free HTML viewer
