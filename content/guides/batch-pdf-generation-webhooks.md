@@ -2,7 +2,7 @@
 title: "Batch PDF Generation API: Webhooks and Async Calls"
 description: "We sent 40 invoices to PDFShift 10 at a time with webhooks: every PDF back in 6.3 s, against 108.8 s one at a time. Code to queue, match and receive them."
 date: "2026-11-30"
-dateModified: "2026-11-30"
+dateModified: "2026-12-01"
 author: "Cyril Nicodème"
 faq:
   - question: "Does PDFShift have a batch endpoint?"
@@ -88,12 +88,11 @@ Use webhooks for any batch that starts from a web request, a serverless function
 
 PDFShift runs up to 50 conversions at once on every plan and takes up to 250 documents a minute. At about 2.7 seconds a call, 50 at once could start roughly 1,100 a minute, so plan around the 250. Past it, PDFShift answers `429`.
 
-So pace the sends instead of firing them all. This sender starts one call every 250 ms, which is 240 a minute, and puts your invoice ID and a secret of yours in the webhook's headers. It needs Node 18 or later for the built-in `fetch`, and it follows the [convert reference](https://docs.pdfshift.io/api-reference/convert-to-pdf) for API v3:
+So pace the sends instead of firing them all. This sender starts one call every 250 ms, which is 240 a minute, and puts your invoice ID in the webhook's headers. It needs Node 18 or later for the built-in `fetch`, and it follows the [convert reference](https://docs.pdfshift.io/api-reference/convert-to-pdf) for API v3:
 
 ```javascript
 const API_KEY = process.env.PDFSHIFT_API_KEY;
 const WEBHOOK_URL = 'https://example.com/pdfshift-webhook';
-const WEBHOOK_SECRET = process.env.WEBHOOK_SECRET; // a long random string you choose
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -106,7 +105,7 @@ async function queuePdf(invoice) {
         source: invoice.html,
         webhook: {
           url: WEBHOOK_URL,
-          headers: { 'X-Invoice-Id': invoice.id, 'X-Webhook-Secret': WEBHOOK_SECRET },
+          headers: { 'X-Invoice-Id': invoice.id },
         },
       }),
     });
@@ -138,7 +137,6 @@ import requests
 
 API_KEY = os.environ["PDFSHIFT_API_KEY"]
 WEBHOOK_URL = "https://example.com/pdfshift-webhook"
-WEBHOOK_SECRET = os.environ["WEBHOOK_SECRET"]  # a long random string you choose
 
 
 def queue_pdf(invoice):
@@ -150,7 +148,7 @@ def queue_pdf(invoice):
                 "source": invoice["html"],
                 "webhook": {
                     "url": WEBHOOK_URL,
-                    "headers": {"X-Invoice-Id": invoice["id"], "X-Webhook-Secret": WEBHOOK_SECRET},
+                    "headers": {"X-Invoice-Id": invoice["id"]},
                 },
             },
             timeout=30,
@@ -184,7 +182,18 @@ Here's a month-end run of 10,000 one-page invoices, worked through:
 
 Put your own ID in the webhook's `headers`. The body PDFShift posts has the file's URL, size and timings, but no request ID and nothing of yours, and the webhooks don't come back in the order you sent them. The headers you set on the `webhook` object come back on the `POST`: in our runs, all 80 webhooks carried the right `X-Invoice-Id`.
 
-Headers also prove the call is yours: the sender above adds a secret, and the receiver below checks it. For basic auth instead, the `webhook` object takes `auth` with a username and password. If your endpoint can't read headers, put the ID in the URL's query string (`?invoice=INV-1000`).
+If your endpoint can't read headers, put the ID in the URL's query string (`?invoice=INV-1000`).
+
+## How do I verify that a webhook came from PDFShift?
+
+Check the signature. Every webhook PDFShift sends carries two headers of its own:
+
+- `X-PDFShift-Timestamp`: when the webhook was sent, in Unix seconds.
+- `X-PDFShift-Signature`: an HMAC-SHA256 in hex, with your API key as the key, of the timestamp followed by your API key.
+
+So with the key `sk_abcde` and the timestamp `1796133034`, the signature is the HMAC of `1796133034sk_abcde`. Work it out on your server and compare. Also refuse a timestamp more than 5 minutes old, so a webhook someone copied can't be sent to you again later. Retries are safe: in our test, each new try came with a new timestamp and signature.
+
+The signature covers the timestamp, not the body, so keep the endpoint on HTTPS. To add basic auth as well, the `webhook` object takes `auth` with a username and password.
 
 ## What happens when the webhook callback fails?
 
@@ -229,17 +238,29 @@ So the receiver has three jobs:
 - **Answer first.** Reply `200` before you download and store the file, so a slow download or a storage error never turns into an error answer.
 - **Chase the PDFs that never arrive.** If your server is down for longer than those 90 seconds, don't count on another delivery. Keep the ID as pending until the file is saved, and every few minutes resend the invoices still pending after 10 minutes, with the same `sendBatch`.
 
-Here's a receiver in Express 4 that handles all three. `db` and `storage` stand for your own database and file storage:
+Here's a receiver in Express 4 that handles all three and checks the signature first. `db` and `storage` stand for your own database and file storage:
 
 ```javascript
+import crypto from 'node:crypto';
 import express from 'express';
 import { db, storage } from './your-app.mjs'; // your own database and file storage
+
+const API_KEY = process.env.PDFSHIFT_API_KEY;
+
+function fromPdfshift(req) {
+  const timestamp = req.get('X-PDFShift-Timestamp') ?? '';
+  const signature = req.get('X-PDFShift-Signature') ?? '';
+  const expected = crypto.createHmac('sha256', API_KEY).update(timestamp + API_KEY).digest('hex');
+  const recent = Math.abs(Date.now() / 1000 - Number(timestamp)) < 300; // sent in the last 5 minutes
+  return recent && signature.length === expected.length &&
+    crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expected));
+}
 
 const app = express();
 app.use(express.json());
 
 app.post('/pdfshift-webhook', async (req, res) => {
-  if (req.get('X-Webhook-Secret') !== process.env.WEBHOOK_SECRET) return res.sendStatus(401);
+  if (!fromPdfshift(req)) return res.sendStatus(401);
   res.sendStatus(200); // answer at once: an error answer gets the same PDF sent again
 
   const invoiceId = req.get('X-Invoice-Id');
@@ -254,7 +275,7 @@ app.post('/pdfshift-webhook', async (req, res) => {
 app.listen(3000);
 ```
 
-We tested it with a real webhook body: a wrong secret got `401`, the PDF was saved once, the repeat delivery was skipped, and an error body marked the invoice as failed. This follows the [webhook events](https://docs.pdfshift.io/docs/webhook-events) page for API v3.
+We tested it with real webhooks on December 1, 2026: a fresh one got `200`, a wrong or missing signature and a webhook from the day before got `401`, the PDF was saved once, the repeat delivery was skipped, and an error body marked the invoice as failed. This follows the [webhook events](https://docs.pdfshift.io/docs/webhook-events) page for API v3.
 
 ## What does a failed async conversion send to the webhook?
 
