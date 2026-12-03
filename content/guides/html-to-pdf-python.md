@@ -209,7 +209,7 @@ with open("invoice.pdf", "wb") as f:
 
 Like Playwright, it passed all four checks on 2 pages, in 1.8 s with the network round trip.
 
-Keep `use_print: True` in the body. Without it, our PDF lost the header row on page 2.
+Keep `use_print: True` in the body. Without it, our PDF lost the header row on page 2. On its own it doesn't keep rows or totals whole, though: for an invoice that runs to several pages, add the [two break rules from our invoice guide](/guides/invoice-pdf-from-html/).
 
 You can run that code before you sign up. Leave out the `X-API-Key` header and the call runs as a free account: the PDF gets a watermark, and the limits are 2 MB, 30 seconds and 10 calls a day. That's how we ran our test. While you build, set `sandbox` to `True` to get watermarked PDFs that don't use your credits.
 

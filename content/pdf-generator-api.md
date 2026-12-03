@@ -58,6 +58,8 @@ pdf = res.content
 
 Read the body as bytes, not JSON. If you'd rather have a link, add `"filename": "invoice-1042"` and the response turns into JSON with a `url` to the PDF, plus `filesize`, `duration` and `pdf_pages`. Add `"encode": true` and the PDF comes back Base64-encoded. Every parameter is in the [convert reference](https://docs.pdfshift.io/api-reference/convert-to-pdf) (API v3).
 
+Invoice runs onto a second page? [Our multi-page invoice guide](/guides/invoice-pdf-from-html/) has the two CSS rules that keep rows and totals whole, and the footer that adds page numbers.
+
 ::guide-figure{caption="What one POST to /v3/convert/pdf sends back, by the parameter you add. PDFShift API v3."}
 <svg viewBox="0 0 400 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pga-resp-title pga-resp-desc" style="max-width:400px;display:block;margin:0 auto" font-family="DM Sans, sans-serif">
 <title id="pga-resp-title">One request, four ways to get the result</title>
