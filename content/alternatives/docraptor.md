@@ -131,6 +131,8 @@ There's no importer, and you don't need one: change the endpoint and these field
 
 **An engine you run yourself**: a [Prince](/alternatives/prince/) site license (from around $2,000 a year for startups, with upgrades and support), [Gotenberg](/alternatives/gotenberg/) (Chromium and LibreOffice in a Docker container) or WeasyPrint (a [Python library](/guides/html-to-pdf-python/) with its own layout engine). For Puppeteer and Playwright, see our [Puppeteer alternatives for PDF generation](/alternatives/puppeteer/).
 
+We also sent our own test pages to DocRaptor, Prince, Gotenberg, Browserless and others. What came back is in our [best PDF generation APIs](/guides/best-pdf-generation-apis/) roundup.
+
 ## Frequently asked questions
 
 ### Is DocRaptor free?
