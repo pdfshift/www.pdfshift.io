@@ -98,8 +98,8 @@ These are the fields that change your PDF when you port:
 We ran this port on November 14, 2026, with an invoice that links a style.css and has a three-column grid, a table and a short script. Gotenberg's public demo got index.html and style.css. PDFShift got the same HTML with the CSS in a `<style>` tag, `format: "Letter"` and `margin: "0.39in"`. The PDFs matched: same grid, same table, and the script's line printed.
 
 <figure>
-<img src="/images/alternatives/gotenberg-pdfshift-same-invoice.png" width="1476" height="905" alt="Two full Letter pages side by side, the same invoice on each: a purple Invoice 1042 heading, three light blue grid cells, a three-row table and the line JS-WRITTEN. The right page also has a small Created via PDFShift watermark at the top right." loading="lazy" style="width:100%;height:auto">
-<figcaption>Left: Gotenberg's public demo, index.html and style.css uploaded. Right: PDFShift, the same HTML with the CSS inlined, Letter paper and 0.39in margins. The watermark marks a test call made without an API key. Our test, November 14, 2026, one run each.</figcaption>
+<img src="/images/alternatives/gotenberg-pdfshift-same-invoice.png" width="1476" height="905" alt="Two full Letter pages side by side, the same invoice on each: a purple Invoice 1042 heading, three light blue grid cells, a three-row table and the line JS-WRITTEN." loading="lazy" style="width:100%;height:auto">
+<figcaption>Left: Gotenberg's public demo, index.html and style.css uploaded. Right: PDFShift, the same HTML with the CSS inlined, Letter paper and 0.39in margins. Our tests: Gotenberg on November 14, 2026, PDFShift on December 2, 2026, one run each.</figcaption>
 </figure>
 
 ## What running Gotenberg costs, next to PDFShift's plans

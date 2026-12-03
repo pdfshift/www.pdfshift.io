@@ -2,7 +2,7 @@ export const useReviewPlatforms = () => [
     {
         name: "Capterra",
         rating: 4.8,
-        reviews: 63,
+        reviews: 65,
         logo: "/images/comparators/capterra.svg",
         logoWidth: 182,
         logoHeight: 40,

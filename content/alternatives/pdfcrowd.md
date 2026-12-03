@@ -53,14 +53,14 @@ On November 29, 2026, we sent one invoice to both APIs: a three-column grid, a t
 <div style="display:flex;flex-wrap:wrap;gap:16px;margin:8px 0">
 <div style="flex:1 1 240px;border:2px solid #6C47FF;background:#FFFFFF;border-radius:12px;padding:14px">
 <div style="font-weight:700;margin-bottom:8px">PDFShift</div>
-<img src="/images/alternatives/pdfcrowd-test-pdfshift.png" width="1020" height="1320" alt="Page 1 of the test invoice made by PDFShift with a 0.4 inch margin: the Invoice 1042 heading, three boxes in one row, the item table, and the line JS-WRITTEN that the script added. A small Created via PDFShift box sits at the top right." loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px;border:1px solid #DBE4F2">
+<img src="/images/alternatives/pdfcrowd-test-pdfshift.png" width="1020" height="1320" alt="Page 1 of the test invoice made by PDFShift with a 0.4 inch margin: the Invoice 1042 heading, three boxes in one row, the item table, and the line JS-WRITTEN that the script added." loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px;border:1px solid #DBE4F2">
 </div>
 <div style="flex:1 1 240px;border:1px solid #DBE4F2;background:#FFFFFF;border-radius:12px;padding:14px">
 <div style="font-weight:700;margin-bottom:8px">PDFCrowd</div>
 <img src="/images/alternatives/pdfcrowd-test-pdfcrowd.png" width="1020" height="1320" alt="Page 1 of the same invoice made by PDFCrowd: the same heading, three boxes in one row, item table and JS-WRITTEN line, set slightly smaller, with a large diagonal pdfcrowd.com watermark and a Created by PDFCrowd badge." loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px;border:1px solid #DBE4F2">
 </div>
 </div>
-<figcaption>The same invoice from each API, November 29, 2026. Both test modes stamp a watermark: PDFShift's Created via PDFShift box, and PDFCrowd's diagonal mark and badge.</figcaption>
+<figcaption>The same invoice from each API: PDFCrowd on November 29, 2026, PDFShift on December 2, 2026. PDFCrowd's test mode stamps its diagonal mark and badge.</figcaption>
 </figure>
 
 Two defaults change how a moved template looks:
@@ -99,7 +99,7 @@ curl -X POST https://api.pdfshift.io/v3/convert/pdf \
   -o invoice.pdf
 ```
 
-We've run PDFShift since 2018, and it holds 4.8 stars from 63 reviews on Capterra. [Create a free account](/register/) and send one of your PDFCrowd templates through it. To check a template at page width before you send it, open it in our [HTML viewer](/tools/html-viewer/).
+We've run PDFShift since 2018, and it holds 4.8 stars from 65 reviews on Capterra. [Create a free account](/register/) and send one of your PDFCrowd templates through it. To check a template at page width before you send it, open it in our [HTML viewer](/tools/html-viewer/).
 
 ## Other PDFCrowd alternatives
 

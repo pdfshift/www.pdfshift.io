@@ -76,10 +76,10 @@ We sent the same 75-row invoice through Browserless's `/pdf` and through PDFShif
 
 <figure>
 <div style="display:flex;gap:16px;margin:8px 0">
-<img src="/images/alternatives/browserless-test-pdfshift-p1.png" width="994" height="1405" alt="Page 1 of 3 of the invoice made by PDFShift: the header line Company Name, the date and Invoice INV-2026-0042, the title, a table with rows 1 to 33, and the footer Page 1 of 3. A small Created via PDFShift box sits at the top right." loading="lazy" style="flex:1 1 0;min-width:0;width:50%;height:auto;border:1px solid #DBE4F2;border-radius:8px">
+<img src="/images/alternatives/browserless-test-pdfshift-p1.png" width="994" height="1405" alt="Page 1 of 3 of the invoice made by PDFShift: the header line Company Name, the date and Invoice INV-2026-0042, the title, a table with rows 1 to 33, and the footer Page 1 of 3." loading="lazy" style="flex:1 1 0;min-width:0;width:50%;height:auto;border:1px solid #DBE4F2;border-radius:8px">
 <img src="/images/alternatives/browserless-test-browserless-p1.png" width="994" height="1404" alt="Page 1 of 3 of the same invoice made by Browserless /pdf: the same header line, title, table with rows 1 to 33, and the footer Page 1 of 3." loading="lazy" style="flex:1 1 0;min-width:0;width:50%;height:auto;border:1px solid #DBE4F2;border-radius:8px">
 </div>
-<figcaption>Page 1 of 3 from each. Left: PDFShift. Right: Browserless /pdf. Both put rows 1 to 33 on page 1. The Created via PDFShift box marks a test call made without an API key. Our test, November 23, 2026.</figcaption>
+<figcaption>Page 1 of 3 from each. Left: PDFShift. Right: Browserless /pdf. Both put rows 1 to 33 on page 1. Our tests: Browserless on November 23, 2026, PDFShift on December 2, 2026.</figcaption>
 </figure>
 
 ## Plans and prices
