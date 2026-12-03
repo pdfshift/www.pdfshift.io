@@ -57,3 +57,5 @@ System.out.println("The PDF document was generated and saved to result.pdf");
 ```
 
 This allows you to easily convert any webpage to a PDF document.
+
+Still choosing between OpenHTMLtoPDF, iText, Playwright and an API? Our [Java HTML to PDF guide](/guides/html-to-pdf-java/) runs all of them on the same invoice.
