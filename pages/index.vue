@@ -193,11 +193,11 @@
                         </div>
                         <p class="p -small text-navy-700 text-center text-balance max-w-5xl mx-auto mt-12">
                             New on PDFShift:
+                            a free tool to <NuxtLink to="/tools/url-to-pdf/" class="font-medium text-purple hover:underline">convert a webpage to PDF</NuxtLink>,
+                            <NuxtLink to="/guides/batch-pdf-generation-webhooks/" class="font-medium text-purple hover:underline">batch PDF generation with webhooks</NuxtLink>,
                             <NuxtLink to="/pdf-generator-api/" class="font-medium text-purple hover:underline">PDF generator API prices</NuxtLink>,
-                            the <NuxtLink to="/guides/best-pdf-api-for-ai-agents/" class="font-medium text-purple hover:underline">best PDF APIs for AI agents</NuxtLink>,
-                            alternatives to <NuxtLink to="/alternatives/prince/" class="font-medium text-purple hover:underline">PrinceXML</NuxtLink>,
-                            <NuxtLink to="/alternatives/cloudflare/" class="font-medium text-purple hover:underline">Cloudflare Browser Rendering</NuxtLink>
-                            and <NuxtLink to="/alternatives/gotenberg/" class="font-medium text-purple hover:underline">Gotenberg</NuxtLink>
+                            and alternatives to <NuxtLink to="/alternatives/pdfcrowd/" class="font-medium text-purple hover:underline">PDFCrowd</NuxtLink>
+                            and <NuxtLink to="/alternatives/pdf-co/" class="font-medium text-purple hover:underline">PDF.co</NuxtLink>
                         </p>
                         <section class="mt-16 lg:mt-20 bg-gradient-to-r from-purple-700 to-purple-900 rounded-2xl p-8 lg:p-16 max-w-5xl mx-auto -mb-8 lg:-mb-20 relative flex items-center gap-24">
                             <div>

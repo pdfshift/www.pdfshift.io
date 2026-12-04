@@ -102,6 +102,7 @@ Flexible plans to suit your needs:
 - [PDF generator API: request, limits and prices compared](/pdf-generator-api/)
 - [API Status](https://status.pdfshift.io)
 - [Guides & Tutorials](/guides/)
+- [Free tool: convert a webpage to PDF](/tools/url-to-pdf/)
 - [Playwright PDF in production](/guides/playwright-pdf-in-production/)
 - [Puppeteer PDF in production](/guides/puppeteer-pdf-in-production/)
 - [Puppeteer PDF on AWS Lambda and Vercel](/guides/puppeteer-pdf-aws-lambda/)
