@@ -74,6 +74,22 @@ https://www.pdfshift.com/*                  https://pdfshift.io/:splat          
 /guides/make                                                    /agents/make/                                                                             301
 /guides/python/accessing-secured-pages                          /guides/python/requests/accessing-secured-pages/                                          301
 /guides/node/using-cookies                                      /guides/node/axios/using-cookies/                                                         301
+/documentation/api                                              https://docs.pdfshift.io                                                                  301
+/documentation/api/nodejs                                       /guides/html-to-pdf-node/                                                                 301
+/documentation/authentication                                   https://docs.pdfshift.io/docs/authentication                                              301
+/documentation/examples/node                                    /guides/node/                                                                             301
+/documentation/examples/php                                     /guides/php/                                                                              301
+/documentation/examples/python                                  /guides/python/                                                                           301
+/documentation/integrations/make                                /agents/make/                                                                             301
+/docs/examples/custom-fonts                                     https://help.pdfshift.io/custom-fonts-in-pdfshift                                         301
+/docs/features/wait-for                                         https://help.pdfshift.io/how-to-wait-on-an-element-before-continuing-the-conversion       301
+/help-center                                                    https://help.pdfshift.io                                                                  301
+/help-center/custom-fonts-in-headers-footers                    https://help.pdfshift.io/adding-custom-fonts-in-headers-and-footers                       301
+/help-center/first-page-leaking-to-second-page                  https://help.pdfshift.io/my-first-page-is-leaking-to-the-second-page-why                  301
+/guides/node/convert-html-to-pdf                                /guides/html-to-pdf-node/                                                                 301
+/guides/node/unfetch/add-header-footer                          /guides/node/unfetch/adding-a-custom-header-or-footer/                                    301
+/guides/parameters/css                                          https://docs.pdfshift.io/api-reference/convert-to-pdf                                     301
+/guides/raise-for-status                                        /guides/python/requests/avoid-conversion-on-error/                                        301
 
 # C# guide triplets merged into the HttpClient version (same request, same searches; HttpWebRequest is obsolete since .NET 6), 2026-11-20
 /guides/csharp/httpwebrequest/convert-html-to-pdf-from-a-url    /guides/csharp/httpclient/convert-html-to-pdf-from-a-url/                                 301

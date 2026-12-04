@@ -1,6 +1,6 @@
 ---
 title: "Convert an HTML document to PDF from raw HTML"
-description: "Learn how to to convert raw HTML document to PDF using Go and the Net/HTTP library. Our guide will explain you how to quickly convert documents with PDFShift's API."
+description: "Learn how to convert a raw HTML document to PDF using Go and the Net/HTTP library. Our guide explains how to quickly convert documents with PDFShift's API."
 language: 'Go'
 library: 'Net/HTTP'
 output: 'pdf'
@@ -9,9 +9,9 @@ default: true
 ---
 
 In this guide, we'll show you how to convert an HTML document to PDF using Go and the Net/HTTP library.
-Providing the HTML document as raw as a lot of great advantages :
+Providing the HTML document as raw HTML has a lot of great advantages:
 
- * It avoids PDFShift to make a network request to fetch the HTML document.
+ * It saves PDFShift a network request to fetch the HTML document.
  * It allows you to convert HTML documents that are not publicly accessible.
  * It improves the speed of the conversion
 
@@ -96,4 +96,4 @@ func main() {
 }
 ```
 
-Providing the `source` parameter as a raw HTML document is by far the best recommended method to convert HTML documents in PDFShift as it reduce the amount of network requests, loading time of each documents (image, css, javascript, etc) and thus improve the conversion time.
+Providing the `source` parameter as a raw HTML document is by far the best recommended method to convert HTML documents in PDFShift as it reduces the number of network requests and the loading time of each resource (images, CSS, JavaScript, etc.), and thus improves the conversion time.

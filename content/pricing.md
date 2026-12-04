@@ -18,7 +18,7 @@ Start for free and scale from a handful of documents to millions of conversions 
 | Shift 1M   | $999/mo   | $9,990/yr  | 1,000,000    | $0.001               |
 | Custom     | Custom    | Custom     | 1,000,000+   | Custom               |
 
-Annual billing is 10 months for the price of 12 (two months free). The overage rate applies only to credits used beyond your included monthly volume.
+Annual billing is 12 months for the price of 10 (two months free). The overage rate applies only to credits used beyond your included monthly volume.
 
 **Security reviews:** Does your security review require SOC 2 or ISO 27001 compliance? [Contact us](/contact/) to share your requirements.
 
