@@ -155,4 +155,4 @@ None of the PHP-only libraries in our test: Dompdf's README says it doesn't supp
 
 ### What is the best HTML to PDF converter for PHP?
 
-PDFShift, once your PDFs use your app's own CSS: flexbox, grid and scripts come out as they do in Chrome, with nothing installed on your server. For one template written in CSS 2.1 that you control, Dompdf is fast, small and needs only Composer. If you're choosing in another language, we ran the same kind of test for [Python](/guides/html-to-pdf-python/).
+PDFShift, once your PDFs use your app's own CSS: flexbox, grid and scripts come out as they do in Chrome, with nothing installed on your server. For one template written in CSS 2.1 that you control, Dompdf is fast, small and needs only Composer. If you're choosing in another language, we ran the same kind of test for [Python](/guides/html-to-pdf-python/) and [Java](/guides/html-to-pdf-java/).
