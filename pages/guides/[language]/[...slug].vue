@@ -30,7 +30,7 @@
                     <hr class="my-8 lg:my-16" />
                     <aside>
                         <h3 class="h3 text-navy-700">Related guides</h3>
-                        <ul class="mt-8 list-disc list-inside">
+                        <ul class="mt-8 list-disc list-outside pl-6">
                             <li v-for="guide in relatedGuides" :key="guide._id" class="my-2">
                                 <NuxtLink :to="`${guide._path}/`" class="text-lg hover:underline hover:text-purple">
                                     {{ guide.title }}

@@ -112,3 +112,17 @@ https://www.pdfshift.com/*                  https://pdfshift.io/:splat          
 /guides/csharp/restsharp/loading-css-from-a-string              /guides/csharp/httpclient/loading-css-from-a-string/                                      301
 /guides/csharp/restsharp/save-your-pdf-to-your-amazon-s3-bucket /guides/csharp/httpclient/save-your-pdf-to-your-amazon-s3-bucket/                         301
 /guides/csharp/restsharp/loading-javascript-from-a-url          /guides/csharp/httpclient/loading-javascript-from-a-url/                                  301
+
+# C# guide triplets, batch 3: merged into the HttpClient version (same text and request, only the C# client differs), 2026-12-03
+/guides/csharp/httpwebrequest/convert-html-to-pdf-from-raw-html /guides/csharp/httpclient/convert-html-to-pdf-from-raw-html/                              301
+/guides/csharp/restsharp/convert-html-to-pdf-from-raw-html      /guides/csharp/httpclient/convert-html-to-pdf-from-raw-html/                              301
+/guides/csharp/httpwebrequest/exporting-only-a-specific-set-of-pages /guides/csharp/httpclient/exporting-only-a-specific-set-of-pages/                         301
+/guides/csharp/restsharp/exporting-only-a-specific-set-of-pages /guides/csharp/httpclient/exporting-only-a-specific-set-of-pages/                         301
+/guides/csharp/httpwebrequest/loading-css-from-a-url            /guides/csharp/httpclient/loading-css-from-a-url/                                         301
+/guides/csharp/restsharp/loading-css-from-a-url                 /guides/csharp/httpclient/loading-css-from-a-url/                                         301
+/guides/csharp/httpwebrequest/loading-javascript-from-a-string  /guides/csharp/httpclient/loading-javascript-from-a-string/                               301
+/guides/csharp/restsharp/loading-javascript-from-a-string       /guides/csharp/httpclient/loading-javascript-from-a-string/                               301
+/guides/csharp/httpwebrequest/waiting-for-a-custom-element-to-be-ready /guides/csharp/httpclient/waiting-for-a-custom-element-to-be-ready/                       301
+/guides/csharp/restsharp/waiting-for-a-custom-element-to-be-ready /guides/csharp/httpclient/waiting-for-a-custom-element-to-be-ready/                       301
+/guides/csharp/httpwebrequest/define-a-time-limit               /guides/csharp/httpclient/define-a-time-limit/                                            301
+/guides/csharp/httpwebrequest/protecting-the-generated-pdf      /guides/csharp/httpclient/protecting-the-generated-pdf/                                   301
