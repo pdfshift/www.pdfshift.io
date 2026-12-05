@@ -26,7 +26,8 @@ const { data } = await useAsyncData(path, () => queryContent().where({ _path: pa
 // Keep in sync with the list in content/tools/index.md
 const tools = [
     { name: 'HTML viewer', line: 'Paste HTML or open a file, and see it at A4 page width with your print CSS applied.', to: '/tools/html-viewer/' },
-    { name: 'Webpage to PDF', line: 'Paste a web address and get it back as a PDF.', to: '/tools/url-to-pdf/' }
+    { name: 'Webpage to PDF', line: 'Paste a web address and get it back as a PDF.', to: '/tools/url-to-pdf/' },
+    { name: 'Markdown to PDF', line: 'Paste Markdown or open a .md file, and get it back as a PDF.', to: '/tools/markdown-to-pdf/' }
 ]
 
 useSeoMeta({

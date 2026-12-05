@@ -54,6 +54,11 @@
                             Convert a webpage to PDF
                         </NuxtLink>
                     </li>
+                    <li class="my-4">
+                        <NuxtLink to="/tools/markdown-to-pdf/" class="text-xl text-purple hover:underline">
+                            Convert Markdown to PDF
+                        </NuxtLink>
+                    </li>
                 </ul>
             </div>
         </NuxtLayout>
