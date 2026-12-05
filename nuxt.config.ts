@@ -6,7 +6,9 @@ export default defineNuxtConfig({
     runtimeConfig: {
         public: {
             // Kill switch for /tools/url-to-pdf/: NUXT_PUBLIC_URL_TO_PDF_TOOL=off at build time pauses the converter
-            urlToPdfTool: ''
+            urlToPdfTool: '',
+            // Kill switch for /tools/markdown-to-pdf/: NUXT_PUBLIC_MARKDOWN_TO_PDF_TOOL=off at build time pauses the converter
+            markdownToPdfTool: ''
         }
     },
     css: ['~/assets/css/main.css'],
