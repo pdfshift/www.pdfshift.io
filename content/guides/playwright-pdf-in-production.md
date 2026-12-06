@@ -196,7 +196,7 @@ Whichever you use, what you create for each PDF matters more than the library. I
 
 ## Is there a hosted alternative to Playwright for PDFs?
 
-Yes. With Playwright, the deadline, the cleanup, the crash handler, the sandbox and the pinned image are all yours to run, for every document your users send.
+Yes. With Playwright, the deadline, the cleanup, the crash handler, the sandbox and the pinned image are all yours to run, for every document your users send. Playwright's alternatives are much the same as Puppeteer's. Our [Puppeteer alternatives for PDFs](/alternatives/puppeteer/) sorts them by how much of the browser you still run.
 
 People don't buy PDFs. They buy not having to run Chromium. That's the job we took on at PDFShift, and we've run Chromium conversions since 2018. You send your HTML or a URL in one request and get the PDF back:
 
