@@ -10,7 +10,7 @@ In Python, picking an HTML-to-PDF library comes down to one question: does your 
 
 ## Which Python routes got our test invoice right?
 
-Our test file is an invoice in 7,992 bytes of HTML. A flex header sits on top. The bill-to and ship-to addresses share a two-column CSS grid. Below them, a 45-row `<table>` with a `<thead>` runs onto page 2, and `tr { break-inside: avoid }` keeps each row whole. An `@page` rule asks for A4 and a "Page X of Y" footer in the bottom-right margin. One inline script writes "JS ran" into an empty element. Every route got that file unchanged.
+Our test file is an invoice in 7,992 bytes of HTML. A flex header sits on top. The bill-to and ship-to addresses share a two-column CSS grid. Below them, a 45-row `<table>` with a `<thead>` runs onto page 2, and `tr { break-inside: avoid }` [keeps each row whole](/guides/html-to-pdf-page-breaks/). An `@page` rule asks for A4 and a "Page X of Y" footer in the bottom-right margin. One inline script writes "JS ran" into an empty element. Every route got that file unchanged.
 
 ::guide-figure{caption="Four checks on the same 45-row invoice, one row per Python route. Our test, November 12, 2026."}
 <svg viewBox="0 0 360 216" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="h2p-checks-title h2p-checks-desc" style="max-width:360px;display:block;margin:0 auto" font-family="DM Sans, sans-serif">
