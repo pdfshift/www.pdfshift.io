@@ -14,11 +14,11 @@ Don't print plain text from a `<pre>` tag. If one line is wider than the page, l
 
 We sent the release note in the box above to PDFShift twice: once inside a `<pre>` tag, once the way this converter sends it. Its longest line is a URL of 142 characters.
 
-::::guide-figure{caption="The same release note, printed by PDFShift on December 7, 2026. Left: inside a pre tag. Right: this converter."}
-:::guide-page-pair{:names='["Inside a pre tag", "This converter"]'}
-![The release note as a PDF from a pre tag: the whole page is printed at about two-thirds size, and the long URL stops at billing%40example. at the right edge.](/images/tools/text-to-pdf/pre-tag-page.webp){width="596" height="843"}
-
+::::guide-figure{caption="The same release note, printed by PDFShift on December 7, 2026. Left: this converter. Right: inside a pre tag."}
+:::guide-page-pair{:names='["This converter", "Inside a pre tag"]'}
 ![The same release note from this converter: full-size monospace text, the columns lined up, and the long URL wrapped onto a second line.](/images/tools/text-to-pdf/converter-page.webp){width="596" height="843"}
+
+![The release note as a PDF from a pre tag: the whole page is printed at about two-thirds size, and the long URL stops at billing%40example. at the right edge.](/images/tools/text-to-pdf/pre-tag-page.webp){width="596" height="843"}
 :::
 ::::
 
