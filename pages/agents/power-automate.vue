@@ -219,7 +219,7 @@ const pageNumberBody = `{
   "format": "A4",
   "margin": "12mm 10mm 18mm 10mm",
   "footer": {
-    "source": "<div style='font-family:Arial;font-size:9px;text-align:right;padding-right:10mm'>Page {{page}} of {{total}}</div>",
+    "source": "<div style='font-family:Arial;font-size:9px;color:#4c556d;text-align:right;padding-right:10mm'>Page {{page}} of {{total}}</div>",
     "height": "12mm"
   }
 }`
