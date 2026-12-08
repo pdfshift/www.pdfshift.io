@@ -8,7 +8,7 @@ dateModified: "2026-12-05"
 author: "Cyril Nicodème"
 faq:
   - question: "How can I convert a Markdown file to a PDF for free?"
-    answer: "Open it in the converter on this page and press Convert to PDF. No account needed. You get 10 conversions a day, each up to 2 MB and 30 seconds, and every page carries a small Created via PDFShift badge. From your own code, the free plan gives you 50 credits a month with no credit card."
+    answer: "Open it in the converter on this page and press Convert to PDF. No account needed. You get 10 conversions a day, each up to 2 MB and 30 seconds, and every page carries a small Created via PDFShift badge. From your own code, the free plan gives you 50 credits a month with no badge and no credit card."
   - question: "What is the best Markdown to PDF converter?"
     answer: "One that shows you what sits between your Markdown and the PDF, the HTML and the print settings, and lets you change both. This page does that for one file. The PDFShift API takes the same HTML and settings for every PDF your app or your agent makes, and prints them the same way every time."
   - question: "How can I convert a Markdown file to PDF on Windows?"
@@ -119,7 +119,7 @@ For PDFs your app or agent makes on demand, PDFShift is one HTTP call, and we ru
 
 ### How can I convert a Markdown file to a PDF for free?
 
-Open it in the converter on this page and press Convert to PDF. No account needed. You get 10 conversions a day, each up to 2 MB and 30 seconds, and every page carries a small Created via PDFShift badge. From your own code, the free plan gives you 50 credits a month with no credit card.
+Open it in the converter on this page and press Convert to PDF. No account needed. You get 10 conversions a day, each up to 2 MB and 30 seconds, and every page carries a small Created via PDFShift badge. From your own code, the free plan gives you 50 credits a month with no badge and no credit card.
 
 ### What is the best Markdown to PDF converter?
 
