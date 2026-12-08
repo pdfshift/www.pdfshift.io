@@ -166,7 +166,7 @@ Yes. PDFShift's free plan gives you 50 credits a month with no credit card, for 
 
 ### How do I automate PDF generation without writing a backend?
 
-Use a no-code tool that can call PDFShift, such as [n8n](/agents/n8n/), Make or Zapier, or give an AI agent our [hosted MCP server](/agents/mcp/). Each one calls the same API as the code on this page.
+Use a no-code tool that can call PDFShift, such as [n8n](/agents/n8n/), Make, Zapier or [Power Automate](/agents/power-automate/), or give an AI agent our [hosted MCP server](/agents/mcp/). Each one calls the same API as the code on this page.
 
 ### Which browser engine renders my HTML?
 

@@ -27,6 +27,7 @@ Connect PDFShift with your favorite tools and start automating PDF generation to
 - [Bubble](/agents/bubble/): Add automated PDF generation to your Bubble applications.
 - [FlowMattic](/agents/flowmattic/): Generate PDFs automatically from your WordPress workflows.
 - [Zapier](/agents/zapier/): Create Zaps that generate PDFs from your triggers and data.
+- [Power Automate](/agents/power-automate/): Turn HTML from your cloud flows into PDFs with one HTTP action.
 
 Can't find your tool? [Suggest an integration](/contact/).
 
