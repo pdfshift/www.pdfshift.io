@@ -135,7 +135,7 @@
                                     <a :href="pdfUrl" target="_blank" rel="noopener" class="tool-btn inline-flex items-center">Open in a new tab</a>
                                     <span class="hidden md:inline text-sm text-gray-600">{{ summary }}</span>
                                 </div>
-                                <p class="mt-3 text-sm text-gray-600">PDFs made here carry a small "Created via PDFShift" badge.</p>
+                                <p class="mt-3 text-sm text-gray-600">PDFs made here carry a small "Created via PDFShift" badge. The same API call made with your API key has no badge.</p>
                             </div>
 
                             <div v-else class="mt-3 flex flex-col">
