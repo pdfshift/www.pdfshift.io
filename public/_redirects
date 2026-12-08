@@ -126,3 +126,19 @@ https://www.pdfshift.com/*                  https://pdfshift.io/:splat          
 /guides/csharp/restsharp/waiting-for-a-custom-element-to-be-ready /guides/csharp/httpclient/waiting-for-a-custom-element-to-be-ready/                       301
 /guides/csharp/httpwebrequest/define-a-time-limit               /guides/csharp/httpclient/define-a-time-limit/                                            301
 /guides/csharp/httpwebrequest/protecting-the-generated-pdf      /guides/csharp/httpclient/protecting-the-generated-pdf/                                   301
+
+# Java Netty guides merged into the HttpClient version (same text and request, only the Java client differs), 2026-12-08
+/guides/java/netty/accessing-secured-pages                      /guides/java/httpclient/accessing-secured-pages/                                          301
+/guides/java/netty/convert-html-to-pdf-from-a-url               /guides/java/httpclient/convert-html-to-pdf-from-a-url/                                   301
+/guides/java/netty/convert-html-to-pdf-from-raw-html            /guides/java/httpclient/convert-html-to-pdf-from-raw-html/                                301
+/guides/java/netty/define-a-time-limit                          /guides/java/httpclient/define-a-time-limit/                                              301
+/guides/java/netty/exporting-only-a-specific-set-of-pages       /guides/java/httpclient/exporting-only-a-specific-set-of-pages/                           301
+/guides/java/netty/generate-a-document-with-full-height         /guides/java/httpclient/generate-a-document-with-full-height/                             301
+/guides/java/netty/loading-css-from-a-string                    /guides/java/httpclient/loading-css-from-a-string/                                        301
+/guides/java/netty/loading-css-from-a-url                       /guides/java/httpclient/loading-css-from-a-url/                                           301
+/guides/java/netty/loading-javascript-from-a-string             /guides/java/httpclient/loading-javascript-from-a-string/                                 301
+/guides/java/netty/loading-javascript-from-a-url                /guides/java/httpclient/loading-javascript-from-a-url/                                    301
+/guides/java/netty/protecting-the-generated-pdf                 /guides/java/httpclient/protecting-the-generated-pdf/                                     301
+/guides/java/netty/save-your-pdf-online-and-get-back-a-url      /guides/java/httpclient/save-your-pdf-online-and-get-back-a-url/                          301
+/guides/java/netty/save-your-pdf-to-your-amazon-s3-bucket       /guides/java/httpclient/save-your-pdf-to-your-amazon-s3-bucket/                           301
+/guides/java/netty/waiting-for-a-custom-element-to-be-ready     /guides/java/httpclient/waiting-for-a-custom-element-to-be-ready/                         301
