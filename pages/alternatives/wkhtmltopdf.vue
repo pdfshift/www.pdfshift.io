@@ -21,8 +21,8 @@
                     </ContentRenderer>
                     <div class="mt-8 italic text-sm text-gray-600">
                         <p>
-                            Moved a wkhtmltopdf template and the PDF looks different?<br />
-                            <NuxtLink to="/contact/" class="text-purple underline">Send us the HTML and your flags</NuxtLink>, and we'll look.
+                            Moved a wkhtmltopdf template to PDFShift and the PDF looks different?<br />
+                            <NuxtLink to="/contact/" class="text-purple underline">Send us the HTML and your flags</NuxtLink>, and we'll take a look.
                         </p>
                     </div>
                 </article>

@@ -8,18 +8,20 @@ faq:
   - question: "Is wkhtmltopdf safe to use?"
     answer: "Not with HTML you don't fully control. Its own status page says: \"Do not use wkhtmltopdf with any untrusted HTML – be sure to sanitize any user-supplied HTML/JS, otherwise it can lead to complete takeover of the server it is running on!\" Moving to PDFShift takes the renderer off your servers entirely."
   - question: "Is there a drop-in replacement for wkhtmltopdf?"
-    answer: "PDFShift doesn't read wkhtmltopdf's flags, but your templates stay as they are, and the switch is a short list: rewrite the call, swap [page] and [topage] for {{page}} and {{total}}, set your margins and a delay, and delete the subst() script if your header has one."
+    answer: "Close to one. With PDFShift your templates stay as they are, your flags become JSON fields, and the switch is a short list: rewrite the call, swap [page] and [topage] for {{page}} and {{total}}, set your margins and a delay, and delete the subst() script if your header has one."
 ---
 
-wkhtmltopdf's repository has been read-only since January 2023, so its 2012 WebKit engine and its critical security hole stay exactly as they are. PDFShift replaces it without rewriting your templates. You keep your HTML and nearly every setting you pass in flags today, put the same values in [one JSON request](/pdf-generator-api/), and a current Chromium sends back the PDF.
+PDFShift replaces wkhtmltopdf without touching your templates. You keep your HTML, put nearly every setting you pass in flags today into [one JSON request](/pdf-generator-api/), and get the PDF back from a current Chromium, grid and flexbox included. wkhtmltopdf won't ever add them, because its repository has been read-only since January 2023.
 
 ## Why wkhtmltopdf is a dead end
 
-The GitHub repository was [archived on January 2, 2023](https://github.com/wkhtmltopdf/wkhtmltopdf), and the last change was pushed in November 2022. The project's own [status page](https://wkhtmltopdf.org/status.html) is plain about the engine: "Qt 4 (which wkhtmltopdf uses) hasn’t been supported since 2015, the WebKit in it hasn’t been updated since 2012." It also has a critical security hole that nobody will patch now. [CVE-2022-35583](https://nvd.nist.gov/vuln/detail/CVE-2022-35583) is a server-side request forgery in 0.12.6, rated 9.8 out of 10. The issues asking for CSS grid (#3661, #4649) and working flexbox (#4921, #5016) are still open, and now they'll stay that way.
+The GitHub repository was [archived on January 2, 2023](https://github.com/wkhtmltopdf/wkhtmltopdf), so nothing in it changes again. The engine stopped moving long before that, as the project's own [status page](https://wkhtmltopdf.org/status.html) says: "Qt 4 (which wkhtmltopdf uses) hasn’t been supported since 2015, the WebKit in it hasn’t been updated since 2012." The issues asking for CSS grid (#3661, #4649) and working flexbox (#4921, #5016) are still open, and now they'll stay that way.
 
-One Laracasts user still calls it ["still good if you have basic PDF needs and is VERY fast"](https://laracasts.com/discuss/channels/laravel/alternatives-to-wkhtmltopdf). Fast doesn't help much when the project is abandoned. The same user finds it "more and more difficult to find builds", and the last packaged build, 0.12.6.1-3, came out in May 2023.
+The security hole stays too. [CVE-2022-35583](https://nvd.nist.gov/vuln/detail/CVE-2022-35583) is a server-side request forgery in 0.12.6, rated 9.8 out of 10, and nobody will patch it.
 
-<div role="img" aria-label="Timeline of wkhtmltopdf: its WebKit last updated in 2012, Qt 4 unsupported since 2015, CVE-2022-35583 published August 22, 2022, last push November 22, 2022, repository archived January 2, 2023, last packaged build May 22, 2023, and the grid and flexbox issues still open on December 9, 2026." style="margin:24px 0;padding:20px 24px;border:1px solid #DBE4F2;border-radius:12px;background:#FFFFFF">
+Even installing it is getting harder. A Laracasts user finds it ["more and more difficult to find builds"](https://laracasts.com/discuss/channels/laravel/alternatives-to-wkhtmltopdf), and the last packaged build, 0.12.6.1-3, came out in May 2023.
+
+<div role="img" aria-label="Timeline of wkhtmltopdf: its WebKit last updated in 2012, Qt 4 unsupported since 2015, CVE-2022-35583 published August 22, 2022, last push November 22, 2022, repository archived January 2, 2023, last packaged build May 22, 2023, and the grid and flexbox issues still open today." style="margin:24px 0;padding:20px 24px;border:1px solid #DBE4F2;border-radius:12px;background:#FFFFFF">
 <div style="font-weight:600;color:#0A0C3D;margin-bottom:16px">wkhtmltopdf since its engine stopped moving</div>
 <ol style="list-style:none;margin:0 0 0 6px;padding:0;border-left:2px solid #DBE4F2">
 <li style="position:relative;margin:0 0 16px;padding-left:22px"><span style="position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:#4C556D"></span><strong style="display:block;color:#0A0C3D">2012</strong><span style="color:#0A0C3D">The last update to the WebKit engine inside it</span></li>
@@ -28,13 +30,13 @@ One Laracasts user still calls it ["still good if you have basic PDF needs and i
 <li style="position:relative;margin:0 0 16px;padding-left:22px"><span style="position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:#4C556D"></span><strong style="display:block;color:#0A0C3D">November 22, 2022</strong><span style="color:#0A0C3D">The last change is pushed to the repository</span></li>
 <li style="position:relative;margin:0 0 16px;padding-left:22px"><span style="position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:#4C556D"></span><strong style="display:block;color:#0A0C3D">January 2, 2023</strong><span style="color:#0A0C3D">The repository is archived and becomes read-only</span></li>
 <li style="position:relative;margin:0 0 16px;padding-left:22px"><span style="position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:#4C556D"></span><strong style="display:block;color:#0A0C3D">May 22, 2023</strong><span style="color:#0A0C3D">The last packaged build, 0.12.6.1-3</span></li>
-<li style="position:relative;margin:0;padding-left:22px"><span style="position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:#6C47FF"></span><strong style="display:block;color:#0A0C3D">December 9, 2026</strong><span style="color:#0A0C3D">The CSS grid and flexbox issues are still open</span></li>
+<li style="position:relative;margin:0;padding-left:22px"><span style="position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:#6C47FF"></span><strong style="display:block;color:#0A0C3D">Today</strong><span style="color:#0A0C3D">The CSS grid and flexbox issues are still open</span></li>
 </ol>
 </div>
 
 ## Your wkhtmltopdf call, rewritten
 
-However you call wkhtmltopdf (CLI, Snappy, pdfkit, wicked_pdf, Rotativa), you're passing it its flags. So the move looks the same in every stack. You take the values out of the flags and put them in one JSON body. Below is the same example in five stacks. It uses Letter paper, 20 mm top and bottom margins, a centered "Page [page] of [topage]" footer from `--footer-center`, print CSS, and a 500 ms wait for JavaScript. This is the body PDFShift gets:
+However you call wkhtmltopdf (CLI, Snappy, pdfkit, wicked_pdf, Rotativa), you're passing it its flags. So the move looks the same in every stack: you take the values out of the flags and put them in one JSON body. Below, the same job runs in five stacks. It prints on Letter paper with 20 mm top and bottom margins, a centered "Page [page] of [topage]" footer from `--footer-center`, print CSS, and a 500 ms wait for JavaScript. Here's the body PDFShift gets for it:
 
 ```json
 {
@@ -213,7 +215,7 @@ DinkToPdf moves the same way. The paper and margins in its `GlobalSettings` and 
 <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-radius:8px;margin-top:8px;border:2px solid #6C47FF;background:#FFFFFF;color:#0A0C3D"><span>One HTTPS POST to PDFShift, which runs Chromium for you</span><span style="text-decoration:none;font-size:14px;font-weight:600;color:#6C47FF;white-space:nowrap">New</span></div>
 </div>
 
-After the move, there's no binary on your servers to find builds for, patch or restart. Running the renderer is our job now. We've run PDFShift since 2018, and it is rated [4.8 out of 5 from 65 reviews on Capterra](https://www.capterra.com/p/184246/PDFShift/reviews/). Your HTML renders on our servers in France, and we don't store your documents by default. [Create a free account](/register/), take one template you print today, and send it with the body above. The free plan gives you 50 credits a month, no card needed.
+After the move, there's no binary on your servers to find builds for, patch or restart. Running the renderer is our job now. We've run PDFShift since 2018, and it's rated [4.8 out of 5 from 65 reviews on Capterra](https://www.capterra.com/p/184246/PDFShift/reviews/). Your HTML renders on our servers in France, and we don't store your documents by default. [Create a free account](/register/), which gives you 50 credits a month with no card needed, then take one template you print today and send it with the body above.
 
 ## The wkhtmltopdf flags you use, and their PDFShift parameters
 
@@ -233,7 +235,7 @@ Defaults are in parentheses.
 | `--print-media-type` (screen) | `use_print: true` (screen) | Same default |
 | `--no-background` (backgrounds print) | `disable_backgrounds: true` (backgrounds print) | Same default |
 | `--javascript-delay` (200 ms) | `delay` (0 ms, up to 10,000) | Default differs |
-| `--window-status` | `wait_for` | Takes a function, not a string |
+| `--window-status` | `wait_for` | Names a function, not a status string |
 | `-n`, `--disable-javascript` | `disable_javascript: true` | |
 | `--run-script` | `javascript`: code or a URL | |
 | `--user-style-sheet` | `css`: rules or a URL | |
@@ -247,7 +249,7 @@ Defaults are in parentheses.
 
 ## Moving your header and footer templates
 
-If your page numbers come from the text flags, like `--footer-center "Page [page] of [topage]"` with `--header-left` and `--header-right` for a title and a date, the header and the footer each become a small piece of HTML. Left, center and right are three elements in one row, and the footer source in the examples above replaces the whole `--footer-center` flag.
+If your page numbers come from the text flags, like `--footer-center "Page [page] of [topage]"` with `--header-left` and `--header-right` for a title and a date, the header and the footer each become a small piece of HTML. What you put at the left, center and right becomes three elements in one row of that HTML, and the footer source in the examples above replaces the whole `--footer-center` flag.
 
 If you used `--header-html` or `--footer-html`, your file probably carries the `subst()` script from wkhtmltopdf's manual. wkhtmltopdf sends the page numbers to that file ["in get fashion"](https://wkhtmltopdf.org/usage/wkhtmltopdf.txt), as query parameters, and the script copies them into spans:
 
@@ -271,13 +273,13 @@ PDFShift fills the numbers in itself, so you can delete the script and turn the 
 <div style="font-size:10px;text-align:right;width:100%">Page {{page}} of {{total}}</div>
 ```
 
-The header and footer don't get your page's CSS, which was already true of a `--header-html` file. Keep their styles inside their own source, in a `<style>` tag or on the elements. To keep the header off your first page, set `start_at` to 2. That page then looks like a wkhtmltopdf `cover` page, which never had a header.
+The header and footer don't get your page's CSS, which was already true of a `--header-html` file, so keep their styles inside their own source, in a `<style>` tag or on the elements. To keep the header off your first page, set `start_at` to 2 in `header`. That page then looks like a wkhtmltopdf `cover` page, which never had a header.
 
 ## What changes in the PDF when you switch
 
 Most flags in the table map one to one. These are the places where the same HTML can come out differently.
 
-**The JavaScript wait.** PDFShift adds no wait unless you send `delay`. If a chart or a script filled your page during wkhtmltopdf's default wait, give it the time it needs.
+**The JavaScript wait.** PDFShift adds no fixed wait unless you send `delay`. If a chart or a script filled your page during wkhtmltopdf's default 200 ms wait, set `delay` to give it the time it needs.
 
 **`--window-status`.** wkhtmltopdf waits until `window.status` equals the string you gave it. PDFShift's `wait_for` takes the name of a global function and waits until it returns something truthy, for up to 30 seconds. Keep the `window.status = 'ready'` your page already sets, and add one line next to it:
 
@@ -287,11 +289,11 @@ window.pdfReady = () => window.status === 'ready';
 
 Then send `"wait_for": "pdfReady"` where you used to pass `--window-status ready`.
 
-**Smart shrinking.** wkhtmltopdf turns on WebKit's "intelligent shrinking strategy" by default, which "makes the pixel/dpi ratio non-constant". Without it, text and boxes can print at a different size than you're used to. If a page now runs long, use `zoom` to scale it. To see a template at A4 width with its print CSS before you send it, open it in our [HTML viewer](/tools/html-viewer/).
+**Smart shrinking.** wkhtmltopdf turns on WebKit's ["intelligent shrinking strategy"](https://wkhtmltopdf.org/usage/wkhtmltopdf.txt) by default, which "makes the pixel/dpi ratio non-constant". PDFShift has no parameter for it, so text and boxes can print at a different size than you're used to. If a page now runs long, use `zoom` to scale it. To see a template at A4 width with its print CSS before you send it, open it in our [HTML viewer](/tools/html-viewer/).
 
 **Margins.** wkhtmltopdf's left and right margins default to 10 mm. If you never set them, add `"left": "10mm", "right": "10mm"` to `margin` to keep the same text width.
 
-**Grid and flexbox, finally.** We sent the JSON body above on December 9, 2026, with a test page holding a CSS grid, a flexbox row, a CSS variable, a modern script and a print stylesheet. All of it printed as written, on one Letter page with "Page 1 of 1" centered at the bottom. When we made the same page three pages long, the footer read "Page 1 of 3", "Page 2 of 3" and "Page 3 of 3".
+**Grid and flexbox, finally.** We sent the JSON body from "Your wkhtmltopdf call, rewritten" on December 9, 2026, with a test page holding a CSS grid, a flexbox row, a CSS variable, a modern script and a print stylesheet. All of it printed as written, on one Letter page with "Page 1 of 1" centered at the bottom. When we made the same page three pages long, the footer read "Page 1 of 3", "Page 2 of 3" and "Page 3 of 3".
 
 <div style="border:2px solid #6C47FF;background:#FFFFFF;border-radius:12px;padding:14px;max-width:420px;margin:8px auto">
 <img src="/images/alternatives/wkhtmltopdf-pdfshift-render.png" width="1020" height="1320" alt="Page 1 of a three-page Letter PDF made by PDFShift: a purple Quarterly report heading, a three-column grid of six cells in two rows, three purple Flex labels spread across one row, the lines JS-WRITTEN: hello Ada and PRINT-STYLESHEET-ACTIVE, and Page 1 of 3 centered in the footer." loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px;border:1px solid #DBE4F2">
@@ -326,7 +328,7 @@ Prices as listed on December 9, 2026.
 
 In Laravel, spatie/laravel-pdf runs on Browsershot, or on Gotenberg, Cloudflare Browser Run, WeasyPrint, DOMPDF or chrome-php. None of its drivers is wkhtmltopdf.
 
-Some names come up in the same searches but don't get you off wkhtmltopdf. Python pdfkit, the Ruby pdfkit gem, wicked_pdf, Snappy and laravel-snappy, Rotativa and DinkToPdf all call wkhtmltopdf, so everything in the first section still applies. DinkToPdf ships wkhtmltopdf 0.12.4, and its repository hasn't changed since April 2020. Paged.js paginates print CSS inside a browser, and its command-line tool runs on Puppeteer, so you still run Chromium.
+Some names come up in the same searches but don't get you off wkhtmltopdf. Python pdfkit, the Ruby pdfkit gem, wicked_pdf, Snappy and laravel-snappy, Rotativa and DinkToPdf all call wkhtmltopdf, so its old engine and its unpatched security hole come with them. DinkToPdf ships wkhtmltopdf 0.12.4, and its repository hasn't changed since April 2020. Paged.js paginates print CSS inside a browser, and its command-line tool runs on Puppeteer, so you still run Chromium.
 
 ## Frequently asked questions
 
@@ -336,4 +338,4 @@ Not with HTML you don't fully control. Its own status page says: "Do not use wkh
 
 ### Is there a drop-in replacement for wkhtmltopdf?
 
-PDFShift doesn't read wkhtmltopdf's flags, but your templates stay as they are, and the switch is a short list: rewrite the call, swap `[page]` and `[topage]` for `{{page}}` and `{{total}}`, set your margins and a `delay`, and delete the `subst()` script if your header has one.
+Close to one. With PDFShift your templates stay as they are, your flags become JSON fields, and the switch is a short list: rewrite the call, swap `[page]` and `[topage]` for `{{page}}` and `{{total}}`, set your margins and a `delay`, and delete the `subst()` script if your header has one.
