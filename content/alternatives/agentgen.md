@@ -8,16 +8,16 @@ faq:
   - question: "Is AgentGen free?"
     answer: "There are two free routes. Without an API key, AgentGen renders single-page PDFs and images with a small agent-gen.com badge, at 1 request a minute per IP. Or you sign up and get 50 tokens once, with no card and no watermark. PDFShift's free plan gives you 50 credits every month, and you don't need a card."
   - question: "How hard is it to switch from AgentGen to PDFShift?"
-    answer: "Most of a request carries over. AgentGen's html becomes PDFShift's source. format (A4, Letter, A3, Legal), landscape and margin, with top, right, bottom and left, keep their names. Drop print_background, since PDFShift prints backgrounds by default, and drop optimize, which has no PDFShift field. If your code reads a url from the response, add filename. A pages array becomes one HTML document: join the strings, and put break-before: page on any element that must start a new page."
+    answer: "Most of a request carries over. AgentGen's html becomes PDFShift's source. format (A4, Letter, A3, Legal), landscape and margin keep their names, and so do margin's top, right, bottom and left. Drop print_background, since PDFShift prints backgrounds by default, and drop optimize, which has no PDFShift field. If your code reads a url from the response, add filename. To replace a pages array, join its strings into one HTML document and put break-before: page on any element that must start a new page."
 ---
 
-PDFShift takes one HTML document of any length, breaks it into pages and prints "Page N of M" on each one. AgentGen, an HTML-to-PDF and image API for AI agents, has you split it yourself, because its docs take one HTML string per page. AgentGen also has a post on [the best alternatives to PDFShift](https://www.agent-gen.com/blog/best-alternatives-to-pdfshift-for-ai-agents), which says teams look elsewhere for a hosted link, PDFs and images from one API, and a better fit for agents. PDFShift does all three, and we tested the link and the images on a 90-row invoice on December 9, 2026.
+PDFShift takes one HTML document of any length, breaks it into pages and prints "Page N of M" on each one. AgentGen, an HTML-to-PDF and image API for AI agents, has you split the document yourself, because its API, per its docs, takes one HTML string per page. AgentGen also has a post on [the best alternatives to PDFShift](https://www.agent-gen.com/blog/best-alternatives-to-pdfshift-for-ai-agents), which lists a hosted link, PDFs and images from one API, and a better fit for agents among the things teams look elsewhere for. PDFShift does all three, and we tested the link and the images on a 90-row invoice on December 9, 2026.
 
 ## Documents longer than one page
 
 An agent that writes an invoice doesn't know how many rows it'll have, so it can't know how many pages the PDF needs. PDFShift doesn't ask. You send one HTML document, and Chromium breaks it into pages the way a browser prints. Add a `footer` with `{{page}}` and `{{total}}`, and each page prints "Page N of M". Our 90-row invoice came back as 3 pages, each with its footer. No row was cut in half, because the invoice's CSS sets `break-inside: avoid` on table rows. To check your HTML before you send it, paste it into our [free HTML viewer](/tools/html-viewer/).
 
-AgentGen's docs build a multi-page PDF from a `pages` array instead, which takes up to 100 pages but needs an API key, so without a key you only get single-page PDFs. Its MCP tool describes the `html` field as "HTML for a single-page PDF". Headers, footers and page numbers aren't in its docs. If you build that array, your code decides where page 1 ends, before anything is rendered.
+In AgentGen's docs, a multi-page PDF comes from a `pages` array instead, up to 100 pages and only with an API key, so your code decides where page 1 ends before anything is rendered. Its MCP tool describes the `html` field as "HTML for a single-page PDF", and headers, footers and page numbers aren't in its docs.
 
 <figure>
 <div role="img" aria-label="Two ways to request a 3-page invoice. PDFShift: one request whose source is the whole 90-row invoice, plus a footer with page and total placeholders. It came back as 3 pages, each ending with INV-2026-1209 · Page N of 3, for 1 credit. AgentGen: the multi-page shape in its API docs, a pages array with one HTML string per page, up to 100 pages, API key required. Not rendered." style="display:flex;flex-direction:column;gap:16px;margin:8px 0;font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.45;color:#0A0C3D">
@@ -39,7 +39,7 @@ AgentGen's docs build a multi-page PDF from a `pages` array instead, which takes
 
 ### A hosted link, or the file itself
 
-By default, [PDFShift's API](/pdf-generator-api/) sends the PDF back in the response, so your code has the file right away. Add `filename` and you get JSON with a link instead, to a file we keep on AWS S3 in Paris for 2 days before deleting it. If your file has to last longer, send `s3_destination` and the PDF goes to your own bucket. With `webhook`, we post the link to your URL when the file is ready. AgentGen's docs show only a link in the response, kept for 30 days. Here's the call from our test, trimmed:
+By default, [PDFShift's API](/pdf-generator-api/) sends the PDF back in the response, so your code has the file right away. Add `filename` and you get JSON with a link instead, to a file we keep on AWS S3 in Paris for 2 days before deleting it. If your file has to last longer, send `s3_destination` and the PDF goes to your own bucket. With `webhook`, we post the link to your URL when the file is ready. AgentGen's docs show only a link in the response, kept for 30 days. Here's the PDFShift call from our test, trimmed:
 
 ```bash
 # PDFShift API v3 (docs.pdfshift.io), December 2026
@@ -68,23 +68,25 @@ It returned:
 
 ### Images from the same HTML
 
-Send the same `source` to `/v3/convert/png`, or to `/v3/convert/jpeg` or `/v3/convert/webp`. Our invoice came back as a full-page PNG, 1200 x 2594, for 1 credit. AgentGen also renders PNG, JPEG and WebP, and it can capture one element by CSS selector. PDFShift does the same with `css_selector`.
+Send the same `source` to `/v3/convert/png`, or to `/v3/convert/jpeg` or `/v3/convert/webp`. Our invoice came back as a full-page PNG, 1200 x 2594, for 1 credit. To capture one element instead of the whole page, add `css_selector`. AgentGen renders the same three formats and captures by CSS selector too.
 
 ### Agents
 
-PDFShift and AgentGen both run a hosted MCP server and publish an OpenAPI spec. Our MCP server takes HTML or a URL, and our [MCP page](/agents/mcp/) shows how to connect Claude, Cursor and other clients to it.
+Our hosted MCP server takes HTML or a URL and is listed in the official MCP Registry. Our [MCP page](/agents/mcp/) shows how to connect Claude, Cursor and other clients to it. AgentGen runs one too, and we both publish an OpenAPI spec. In n8n, you get a [verified PDFShift node](/agents/n8n/), while AgentGen's n8n guide uses the plain HTTP Request node.
 
 ## Pricing, input and where it renders
 
 | | PDFShift | AgentGen |
 |---|---|---|
-| Billing unit | **1 credit per document, per 5 MB of output** | 2 tokens per PDF page, 1 per image |
-| What you pay up front | **A monthly plan, from $9 for 500 credits. Unused credits reset each month** | A one-time pack: $9 for 500 tokens, $39 for 2,500, $129 for 10,000. Tokens never expire |
+| Billing unit | **1 credit per 5 MB of output, whatever the page count** | 2 tokens per PDF page, 1 per image |
+| How you pay | **A monthly plan, from $9 for 500 credits a month** | A one-time pack: $9 for 500 tokens, $39 for 2,500, $129 for 10,000. Tokens never expire |
 | Input | **Raw HTML or a URL, in `source`** | An HTML string, up to 500 KB |
 | Where it renders | **OVH servers in Gravelines and Strasbourg, France** | No region stated. Its privacy page names Google Cloud for its workers |
 | Who runs it | **PDFShift SASU, a French company in Paris, running since 2018. DPA available for GDPR** | Its founder, Yair Levi. No company address stated; its terms follow Delaware law |
 
-Our 3-page invoice costs 1 credit on PDFShift, while at 2 tokens a page, the same 3 pages would cost 6 tokens on AgentGen. Both start at $9. On PDFShift, that covers 500 of these invoices a month. On AgentGen, the $9 pack covers 83. Our [pricing page](/pricing/) lists every plan.
+Our 3-page invoice costs 1 credit on PDFShift, but at 2 tokens a page it would cost 6 tokens on AgentGen. So $9 buys you 500 of these invoices every month on PDFShift. On AgentGen, $9 buys 83 of them once, as a one-time pack. Our [pricing page](/pricing/) lists every plan.
+
+Our users give us [4.8 stars from 65 reviews](https://www.capterra.com/p/184246/PDFShift/reviews/) on Capterra. [Create a free account](/register/) and send us your longest invoice.
 
 ## Other options
 
@@ -104,4 +106,4 @@ There are two free routes. Without an API key, AgentGen renders single-page PDFs
 
 ### How hard is it to switch from AgentGen to PDFShift?
 
-Most of a request carries over. AgentGen's `html` becomes PDFShift's `source`. `format` (A4, Letter, A3, Legal), `landscape` and `margin`, with `top`, `right`, `bottom` and `left`, keep their names. Drop `print_background`, since PDFShift prints backgrounds by default, and drop `optimize`, which has no PDFShift field. If your code reads a `url` from the response, add `filename`. A `pages` array becomes one HTML document: join the strings, and put `break-before: page` on any element that must start a new page.
+Most of a request carries over. AgentGen's `html` becomes PDFShift's `source`. `format` (A4, Letter, A3, Legal), `landscape` and `margin` keep their names, and so do `margin`'s `top`, `right`, `bottom` and `left`. Drop `print_background`, since PDFShift prints backgrounds by default, and drop `optimize`, which has no PDFShift field. If your code reads a `url` from the response, add `filename`. To replace a `pages` array, join its strings into one HTML document and put `break-before: page` on any element that must start a new page.
