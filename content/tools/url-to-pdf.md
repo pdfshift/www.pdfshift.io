@@ -87,7 +87,7 @@ Your browser sends the address and your settings straight to the PDFShift API, t
 </svg>
 ::
 
-Without a key, PDFShift treats the request as a free account: the PDF carries the "Created via PDFShift" badge, files over 2 MB can't be made, conversions time out after 30 seconds, and you get up to 10 conversions a day. Addresses on your own network, like localhost, are refused.
+Without a key, the PDF carries the "Created via PDFShift" badge, files over 2 MB can't be made, conversions time out after 30 seconds, and you get up to 10 conversions a day. Addresses on your own network, like localhost, are refused. With an API key, even on the free plan, there's no badge unless `sandbox` is on.
 
 ## The same PDF from your code
 
