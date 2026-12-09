@@ -113,7 +113,7 @@ tr { break-inside: avoid; }
 .totals, .notes { break-inside: avoid; }
 ```
 
-The first tells the browser never to put a page break inside a table row, so a line item moves to the next page whole. The second does the same for the totals block and the payment terms. Swap in whatever classes wrap those in your template. Older templates may use `page-break-inside: avoid`, which is the legacy name for the same property.
+The first tells the browser never to put a page break inside a table row, so a line item moves to the next page whole. The second does the same for the totals block and the payment terms. Swap in whatever classes wrap those in your template. Older templates may use `page-break-inside: avoid`, which is the legacy name for the same property. Our [page breaks guide](/guides/html-to-pdf-page-breaks/) covers the rest: forcing a break, keeping a heading with its text, and why a rule can work in print preview but not in the PDF.
 
 You can skip `thead { display: table-header-group; }` if your table has a real `<thead>`: that's already how a browser treats it. We took the rule out and sent the 40- and 150-line invoices again, and the PDFs came back identical apart from their timestamps. It only matters when your header row is built from `<div>`s.
 
