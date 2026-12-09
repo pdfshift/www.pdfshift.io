@@ -175,6 +175,7 @@ const integrations = [
     { name: 'Bubble', description: 'Add automated PDF generation to your Bubble applications.', icon: '/images/agents/bubble.svg', href: '/agents/bubble/' },
     { name: 'FlowMattic', description: 'Generate PDFs automatically from your WordPress workflows.', icon: '/images/agents/flowmattic.png', href: '/agents/flowmattic/' },
     { name: 'Zapier', description: 'Create Zaps that generate PDFs from your triggers and data.', icon: '/images/agents/zapier.png', href: '/agents/zapier/' },
+    { name: 'Power Automate', description: 'Turn HTML from your cloud flows into PDFs with one HTTP action.', icon: '/images/agents/power-automate.svg', href: '/agents/power-automate/' },
 ]
 
 const useCases = [
