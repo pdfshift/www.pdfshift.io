@@ -2,7 +2,7 @@
 title: "Puppeteer alternatives for PDF generation in 2026"
 description: "Puppeteer alternatives for PDFs, sorted by what you still run: a browser, a hosted browser, or nothing. Plus the page.pdf() options you use, mapped to one API call."
 date: "2026-11-08"
-dateModified: "2026-11-08"
+dateModified: "2026-12-06"
 author: "Cyril Nicodème"
 ---
 
@@ -49,6 +49,10 @@ Puppeteer costs nothing to install. The bill comes from the browser it drives, a
 
 We tested Puppeteer 25.16.0 on one invoice, on an Apple M5 Pro. Launching a browser for each PDF took 1.47 seconds a job. Reusing one browser and waiting for `load` plus `document.fonts.ready` got it to 0.24 seconds, but now you have to manage that browser. Leave pages open after each job, and Chromium goes from 323 MB to 5,046 MB over 200 jobs. We walk through the fixes in [Puppeteer PDF in production](/guides/puppeteer-pdf-in-production/).
 
+## Making hundreds of PDFs a day without slowing your app
+
+Each Puppeteer PDF is a browser page in your own process, which is where those memory numbers come from. With PDFShift the rendering runs on our servers. Fill your template with each record's data, send it with a `webhook` URL, and the call answers "queued" right away. PDFShift then posts a link to each finished PDF to your server. In our test, 40 invoices sent 10 at a time with webhooks were all back in 6.3 seconds. One at a time, waiting for each, took 108.8 seconds. The code to queue, match and receive them is in our [batch PDF generation guide](/guides/batch-pdf-generation-webhooks/).
+
 ## Puppeteer vs Playwright vs Gotenberg vs WeasyPrint for PDFs
 
 **Playwright** is the closest swap. It drives the same Chromium with the same `page.pdf()` call, and it's available for Node, Python, Java and .NET. It doesn't take the browser off your hands, though. In our test, 200 browser contexts left open grew the browser to 7,734 MB, the same memory leak under a new name. Our [Playwright PDF guide](/guides/playwright-pdf-in-production/) covers the timeouts and cleanup it needs on a server.
@@ -58,6 +62,32 @@ We tested Puppeteer 25.16.0 on one invoice, on an Apple M5 Pro. Launching a brow
 **WeasyPrint** isn't a browser. It's a Python library with its own CSS layout engine, so HTML built and tested in Chrome can lay out differently.
 
 **wkhtmltopdf**: don't start a new project on it. Its repo is read-only, so nothing in it gets fixed.
+
+## What renders the PDF in each Puppeteer alternative
+
+The engine decides whether your HTML comes out the way Chrome shows it.
+
+| Option | What draws the page | What you send it |
+|---|---|---|
+| **PDFShift** | Chromium, on our servers | HTML and CSS, or a URL |
+| Playwright | Chromium, on your servers | A page you load in the browser |
+| Gotenberg | Chromium for HTML, LibreOffice for Office files | HTML and CSS as form files |
+| Browserless | A browser they host | Your Puppeteer or Playwright code, or HTML or a URL to its /pdf endpoint |
+| WeasyPrint | Its own CSS layout engine, written in Python | HTML and CSS |
+| Prince | Its own print engine | HTML and CSS |
+| DocRaptor | Prince, hosted | HTML and CSS |
+| PDFKit, pdf-lib | No layout engine: your code places each line | Function calls |
+| React-PDF | Its own renderer for React components | React components |
+
+Prince doesn't run JavaScript unless you turn it on, and a Prince site license starts around $2,000 a year for startups. PDFShift runs your page in Chromium, so the scripts and charts that work in Chrome have run by the time we print.
+
+## Why use a PDF library instead of Puppeteer?
+
+A PDF library takes Chrome out of the picture. PDFKit, pdf-lib, jsPDF and React-PDF are JavaScript packages that write the PDF file themselves, so there's no browser to install, patch or keep alive.
+
+The catch is that you stop writing HTML. In pdf-lib you place text with calls like `page.drawText()`. PDFKit gives you functions for text, vector graphics, images and tables. React-PDF has its own components (`Document`, `Page`, `View`, `Text`) in place of HTML tags. jsPDF is made for building PDFs in the browser. If your invoices and reports are HTML templates today, each one gets rebuilt in code.
+
+A PDF API drops the Chrome dependency too, and your templates stay as they are: send the HTML you already render, and PDFShift sends back the PDF.
 
 ## Switching from Puppeteer to a hosted HTML to PDF API
 

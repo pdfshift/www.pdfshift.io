@@ -149,7 +149,7 @@ Then pin your versions. Chrome moved to [a release every two weeks](https://deve
 
 ## When is running Chromium yourself not worth it?
 
-When the PDF is a feature of your product and not the product itself. Every section above is something you now maintain, for a feature your users see as one button.
+When the PDF is a feature of your product and not the product itself. Every section above is something you now maintain, for a feature your users see as one button. Our [Puppeteer alternatives for PDFs](/alternatives/puppeteer/) sorts the other options by how much of the browser you still run.
 
 People don't buy PDFs. They buy not having to run Chromium. That's the job we took on at PDFShift, and we've run Chromium conversions since 2018. You send one request with your HTML or a URL to a Chromium we run, and get the PDF back:
 
