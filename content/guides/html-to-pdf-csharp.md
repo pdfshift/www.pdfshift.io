@@ -136,9 +136,9 @@ await File.WriteAllBytesAsync("invoice.pdf", await response.Content.ReadAsByteAr
 
 `source` takes either HTML or a web address, and PDFShift works out which. `use_print = true` renders your page with its print CSS, the same media the browser routes use. We sent the full invoice and got back the same 2 pages, page numbers and repeated header row included, in 1.96 seconds with the network. New accounts print with Chromium 142. Some older accounts still default to Chromium 116, which skips `@page` page numbers. If yours are missing, add the header `X-Processor-Version: 142`.
 
-::::guide-figure{caption="Page 2 of the invoice from PDFShift and from Playwright. The badge is the watermark on calls without a key. Our test on .NET 10, November 13, 2026."}
+::::guide-figure{caption="Page 2 of the invoice from PDFShift and from Playwright. Our tests: Playwright on .NET 10, November 13, 2026, PDFShift on December 9, 2026."}
 :::guide-page-pair{:names='["PDFShift with HttpClient", "Playwright for .NET"]'}
-![Page 2 of the invoice from PDFShift: the table's header row repeats at the top, rows 22 to 45 and the total follow, Page 2 of 2 sits in the bottom right corner, and a Created via PDFShift badge covers the top right of the table.](/images/guides/html-to-pdf-csharp-pdfshift-page-2.webp){width="720" height="1019"}
+![Page 2 of the invoice from PDFShift: the table's header row repeats at the top, rows 22 to 45 and the total follow, and Page 2 of 2 sits in the bottom right corner.](/images/guides/html-to-pdf-csharp-pdfshift-page-2.webp){width="720" height="1019"}
 
 ![Page 2 of the invoice from Playwright for .NET: the same header row, rows 22 to 45 and the total, with Page 2 of 2 in the bottom right corner.](/images/guides/html-to-pdf-csharp-playwright-page-2.webp){width="720" height="1019"}
 :::
