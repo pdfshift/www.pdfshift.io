@@ -23,21 +23,12 @@ AgentGen's docs build a multi-page PDF from a `pages` array instead, which takes
 <div role="img" aria-label="Two ways to request a 3-page invoice. PDFShift: one request whose source is the whole 90-row invoice, plus a footer with page and total placeholders. It came back as 3 pages, each ending with INV-2026-1209 · Page N of 3, for 1 credit. AgentGen: the multi-page shape in its API docs, a pages array with one HTML string per page, up to 100 pages, API key required. Not rendered." style="display:flex;flex-direction:column;gap:16px;margin:8px 0;font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.45;color:#0A0C3D">
 <div style="border:2px solid #6C47FF;background:#FFFFFF;border-radius:12px;padding:16px 18px">
 <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;margin-bottom:10px"><span style="font-weight:700">PDFShift: one request</span><span>Rendered: 3 pages, <strong>1 credit</strong></span></div>
-<pre style="margin:0 0 12px;padding:12px 14px;background:#F5F7FB;border:1px solid #DBE4F2;border-radius:8px;overflow-x:auto;font-size:14px;line-height:1.5;color:#0A0C3D"><code>{
-  "source": "&lt;html&gt;…the whole 90-row invoice…&lt;/html&gt;",
-  "footer": { "source": "INV-2026-1209 · Page &#123;&#123;page&#125;&#125; of &#123;&#123;total&#125;&#125;" }
-}</code></pre>
+<div style="margin:0 0 12px;padding:12px 14px;background:#F5F7FB;border:1px solid #DBE4F2;border-radius:8px;overflow-x:auto;white-space:pre;font-family:'Source Code Pro',ui-monospace,monospace;font-size:14px;line-height:1.5;color:#0A0C3D">&#123;&#10;  "source": "&lt;html&gt;…the whole 90-row invoice…&lt;/html&gt;",&#10;  "footer": &#123; "source": "INV-2026-1209 · Page &#123;&#123;page&#125;&#125; of &#123;&#123;total&#125;&#125;" &#125;&#10;&#125;</div>
 <img src="/images/alternatives/agentgen-pdfshift-3-pages.png" width="1850" height="853" alt="The 3 pages PDFShift made from the invoice, side by side. Page 1 holds the title and rows 1 to 29, page 2 rows 30 to 63, page 3 rows 64 to 90 and the total due. Each page ends with the footer INV-2026-1209 · Page N of 3." loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px">
 </div>
 <div style="border:1px solid #DBE4F2;background:#FFFFFF;border-radius:12px;padding:16px 18px">
 <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;margin-bottom:10px"><span style="font-weight:700">AgentGen: the multi-page shape</span><span style="color:#4C556D">From its API docs, not rendered</span></div>
-<pre style="margin:0 0 12px;padding:12px 14px;background:#F5F7FB;border:1px solid #DBE4F2;border-radius:8px;overflow-x:auto;font-size:14px;line-height:1.5;color:#0A0C3D"><code>{
-  "pages": [
-    { "html": "&lt;html&gt;…page 1…&lt;/html&gt;" },
-    { "html": "&lt;html&gt;…page 2…&lt;/html&gt;" },
-    { "html": "&lt;html&gt;…page 3…&lt;/html&gt;" }
-  ]
-}</code></pre>
+<div style="margin:0 0 12px;padding:12px 14px;background:#F5F7FB;border:1px solid #DBE4F2;border-radius:8px;overflow-x:auto;white-space:pre;font-family:'Source Code Pro',ui-monospace,monospace;font-size:14px;line-height:1.5;color:#0A0C3D">&#123;&#10;  "pages": [&#10;    &#123; "html": "&lt;html&gt;…page 1…&lt;/html&gt;" &#125;,&#10;    &#123; "html": "&lt;html&gt;…page 2…&lt;/html&gt;" &#125;,&#10;    &#123; "html": "&lt;html&gt;…page 3…&lt;/html&gt;" &#125;&#10;  ]&#10;&#125;</div>
 <div style="color:#4C556D">One HTML string per page, up to 100 pages, API key required.</div>
 </div>
 </div>
