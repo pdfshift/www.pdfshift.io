@@ -121,6 +121,7 @@ Flexible plans to suit your needs:
 - [Browserless alternative for PDFs: EU hosting and HIPAA mode](/alternatives/browserless/)
 - [PDF.co alternative for HTML to PDF: billed per file, not per page](/alternatives/pdf-co/)
 - [PDFCrowd alternative: 250 PDFs a minute on every plan](/alternatives/pdfcrowd/)
+- [wkhtmltopdf alternative: keep your HTML, change the call](/alternatives/wkhtmltopdf/)
 - [FAQ](/faq/)
 
 ## Start Converting Today
