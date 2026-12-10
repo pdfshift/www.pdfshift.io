@@ -122,6 +122,7 @@ Flexible plans to suit your needs:
 - [PDF.co alternative for HTML to PDF: billed per file, not per page](/alternatives/pdf-co/)
 - [PDFCrowd alternative: 250 PDFs a minute on every plan](/alternatives/pdfcrowd/)
 - [wkhtmltopdf alternative: keep your HTML, change the call](/alternatives/wkhtmltopdf/)
+- [AgentGen alternative: one HTML document, every page numbered](/alternatives/agentgen/)
 - [FAQ](/faq/)
 
 ## Start Converting Today
