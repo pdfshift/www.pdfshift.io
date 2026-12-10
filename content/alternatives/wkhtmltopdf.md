@@ -13,9 +13,9 @@ faq:
 
 PDFShift replaces wkhtmltopdf without touching your templates. You keep your HTML, put nearly every setting you pass in flags today into [one JSON request](/pdf-generator-api/), and get the PDF back from a current Chromium, grid and flexbox included. wkhtmltopdf won't ever add them, because its repository has been read-only since January 2023.
 
-## Why wkhtmltopdf is a dead end
+## wkhtmltopdf is no longer maintained
 
-The GitHub repository was [archived on January 2, 2023](https://github.com/wkhtmltopdf/wkhtmltopdf), so nothing in it changes again. The engine stopped moving long before that, as the project's own [status page](https://wkhtmltopdf.org/status.html) says: "Qt 4 (which wkhtmltopdf uses) hasn’t been supported since 2015, the WebKit in it hasn’t been updated since 2012." The issues asking for CSS grid (#3661, #4649) and working flexbox (#4921, #5016) are still open, and now they'll stay that way.
+wkhtmltopdf's GitHub repository was [archived on January 2, 2023](https://github.com/wkhtmltopdf/wkhtmltopdf), so nothing in it changes again. The engine stopped moving long before that, as the project's own [status page](https://wkhtmltopdf.org/status.html) says: "Qt 4 (which wkhtmltopdf uses) hasn’t been supported since 2015, the WebKit in it hasn’t been updated since 2012." The issues asking for CSS grid (#3661, #4649) and working flexbox (#4921, #5016) are still open, and now they'll stay that way.
 
 The security hole stays too. [CVE-2022-35583](https://nvd.nist.gov/vuln/detail/CVE-2022-35583) is a server-side request forgery in 0.12.6, rated 9.8 out of 10, and nobody will patch it.
 
