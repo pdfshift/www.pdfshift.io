@@ -90,6 +90,8 @@ https://www.pdfshift.com/*                  https://pdfshift.io/:splat          
 /guides/node/unfetch/add-header-footer                          /guides/node/unfetch/adding-a-custom-header-or-footer/                                    301
 /guides/parameters/css                                          https://docs.pdfshift.io/api-reference/convert-to-pdf                                     301
 /guides/raise-for-status                                        /guides/python/requests/avoid-conversion-on-error/                                        301
+/guides/html-to-pdf/conversion-options/custom-fonts             https://help.pdfshift.io/custom-fonts-in-pdfshift                                         301
+/guides/html-to-pdf/conversion-options/node                     /guides/html-to-pdf-node/                                                                 301
 
 # C# guide triplets merged into the HttpClient version (same request, same searches; HttpWebRequest is obsolete since .NET 6), 2026-11-20
 /guides/csharp/httpwebrequest/convert-html-to-pdf-from-a-url    /guides/csharp/httpclient/convert-html-to-pdf-from-a-url/                                 301
