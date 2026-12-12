@@ -114,7 +114,7 @@
                     </div>
                 </section>
 
-                <div v-if="pdfEnabled" class="mt-12 max-w-3xl mx-auto">
+                <div v-if="pdfEnabled" class="mt-12 max-w-sm mx-auto">
                     <GuideFigure caption="The sample invoice after Convert to PDF with Print CSS on, made with an API key.">
                         <img
                             src="/images/tools/html-viewer/sample-invoice-pdf.webp"
@@ -122,7 +122,7 @@
                             height="843"
                             loading="lazy"
                             alt="Page 1 of the sample invoice as an A4 PDF: the Invoice heading, Acme Studio's address and the table of three items with the $3,180.00 total. The navigation bar and the Pay online button aren't there."
-                            class="mx-auto block w-full max-w-xs h-auto border-2 border-purple bg-white"
+                            class="block w-full h-auto border-2 border-purple bg-white"
                         />
                     </GuideFigure>
                 </div>
