@@ -10,7 +10,9 @@ export default defineNuxtConfig({
             // Kill switch for /tools/markdown-to-pdf/: NUXT_PUBLIC_MARKDOWN_TO_PDF_TOOL=off at build time pauses the converter
             markdownToPdfTool: '',
             // Kill switch for /tools/text-to-pdf/: NUXT_PUBLIC_TEXT_TO_PDF_TOOL=off at build time pauses the converter
-            textToPdfTool: ''
+            textToPdfTool: '',
+            // Kill switch for the Convert to PDF button on /tools/html-viewer/: NUXT_PUBLIC_HTML_VIEWER_PDF=off at build time hides it
+            htmlViewerPdf: ''
         }
     },
     css: ['~/assets/css/main.css'],
