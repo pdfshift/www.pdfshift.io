@@ -2,7 +2,7 @@
 title: "React to PDF: 4 ways, one invoice, measured"
 description: "React to PDF four ways, one 45-row invoice: react-to-pdf, @react-pdf/renderer, Puppeteer and an API. File sizes, selectable text and page breaks."
 date: "2026-11-10"
-dateModified: "2026-11-10"
+dateModified: "2026-12-13"
 author: "Cyril Nicodème"
 faq:
   - question: "Is react-pdf the same package as @react-pdf/renderer?"
@@ -13,7 +13,7 @@ faq:
     answer: "Yes, with @react-pdf/renderer, which runs in the browser as well as in Node. Its PDFDownloadLink and BlobProvider components build a real PDF with selectable text on the user's device."
 ---
 
-Render the React component you already have in a real browser, on the server. In our test of one 45-row invoice, that gave a 64 KB to 103 KB PDF with every word selectable, the CSS grid intact and no row cut in half. react-to-pdf gave a 1.74 MB PDF with 2 characters of text. @react-pdf/renderer needed a second copy of the component and split a row until we told it not to. So the choice is: run that browser yourself with Puppeteer, or send us the HTML and we run it.
+Render the React component you already have in a real browser, on the server. In our test of one 45-row invoice, that gave a 64 KB to 103 KB PDF with every word selectable, the CSS grid intact and no row cut in half. react-to-pdf gave a 1.74 MB PDF with 2 characters of text. @react-pdf/renderer needed a second copy of the component and split a row until we told it not to. So the choice is: run that browser yourself with Puppeteer, or send the HTML to the PDFShift API and we run it.
 
 ## How do the 4 React to PDF methods compare?
 
@@ -165,9 +165,9 @@ Two gotchas. The HTML string has no styles unless your component brings them, so
 
 Puppeteer took 67 ms with the browser already open, and launching the browser took 404 ms more. And now you run Chromium on your servers, with its memory, its crashes and its updates. Our [Puppeteer production guide](/guides/puppeteer-pdf-in-production/) covers what that takes. On Vercel, Chromium also has to fit in a function: see [Puppeteer PDFs on Lambda and Vercel](/guides/puppeteer-pdf-aws-lambda/). If your server runs Node.js without React, [our Node.js guide](/guides/html-to-pdf-node/) has the same Puppeteer route as an Express handler.
 
-## Can you send that HTML string to an API instead of running Chromium?
+## How do you render a React component to PDF with an API?
 
-Yes. The `html` string from the last step is all the [PDFShift API](https://docs.pdfshift.io/api-reference/convert-to-pdf) needs. We render it on our Chromium and send the PDF back:
+Send its HTML to an HTML-to-PDF API. The [PDFShift API](https://docs.pdfshift.io/api-reference/convert-to-pdf) takes the string from the last step as `source`, renders it on our Chromium and sends the PDF back. You keep your components, your CSS and your grid, and nothing runs Chromium on your servers:
 
 ```js
 const response = await fetch('https://api.pdfshift.io/v3/convert/pdf', {
@@ -186,7 +186,7 @@ if (!response.ok) {
 const pdf = Buffer.from(await response.arrayBuffer());
 ```
 
-In a Next.js Route Handler, return it with `new Response(pdf, { headers: { 'Content-Type': 'application/pdf' } })`. If your component loads something after the first paint, the `wait_for` parameter names a global function we wait on before printing, for up to 30 seconds.
+If the component already renders on a public page of your app, send that page's URL as `source` instead of the HTML string. In a Next.js Route Handler, return the PDF with `new Response(pdf, { headers: { 'Content-Type': 'application/pdf' } })`. If your component loads something after the first paint, the `wait_for` parameter names a global function we wait on before printing, for up to 30 seconds.
 
 Our invoice came back as two pages with every row whole and every word selectable: the same result as Puppeteer, without a browser to install, patch or keep alive. People don't buy PDFs from us. They buy not having to run Chromium.
 
