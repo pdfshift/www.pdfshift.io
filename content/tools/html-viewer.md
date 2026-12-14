@@ -1,14 +1,18 @@
 ---
 title: "HTML viewer"
 seoTitle: "HTML Viewer: Preview HTML Online, Free | PDFShift"
-description: "Free HTML viewer: paste or open HTML and see it rendered as you type, in a sandboxed frame. Check it at A4 page width with its print CSS before you make a PDF."
+description: "Free HTML viewer: paste or open HTML and see it rendered as you type, in a sandboxed frame. You can check the HTML at A4 page width with its print CSS, then save it as a PDF."
 lead: "Paste or open HTML and see it rendered as you type."
 date: "2026-11-05"
-dateModified: "2026-11-05"
+dateModified: "2026-12-12"
 author: "Cyril Nicodème"
 ---
 
 If your HTML is going to be a PDF, don't judge it in Desktop view. Switch to A4 page and turn on Print CSS: you'll see it at the width a PDF page gives it, with the styles its print rules set. That's the check worth doing before you convert anything.
+
+## How do I view an HTML file?
+
+Click Open file and choose your .html or .htm file, or paste the HTML code in the HTML box. The preview renders the HTML as you type it. You can change the width by selecting a view: Desktop renders it at the preview's width, Phone at 390 pixels and A4 page at the width of a printed page.
 
 ## Why does my HTML look different as a PDF?
 
@@ -84,13 +88,15 @@ The fix is one line. Add a `<base>` tag at the top of `<head>` with the address 
 
 ## Is my HTML sent anywhere?
 
-No. Your browser draws it in an `<iframe>` on this page, and nothing in the tool uploads it. Files you open are read by your browser too, up to 2 MB.
+It's only sent when you click Convert to PDF. Before that, your browser renders it in an `<iframe>` on this page and the tool doesn't send it anywhere. Files you open are read by your browser too, up to 2 MB.
 
 The frame is sandboxed. Scripts stay off until you tick Run JavaScript. Forms show but don't submit, links that open new windows do nothing, and even with scripts on, the HTML can't read pdfshift.io's cookies or move you to another page.
 
 ## Turn the HTML into a PDF
 
-When it looks right, send the same HTML to PDFShift as the `source` of one request. We render it in Chromium and send the PDF back, so there's no browser for you to run or patch. Here it is in Node 18 or later:
+Once it looks the way you want, click Convert to PDF below the preview. We'll send your HTML to the PDFShift API, which will render it as a PDF in Chromium at A4 paper size. If you enabled Print CSS, the PDF will include your print styles. Then you'll be able to download the PDF or open it in a new tab. Without an API key you can convert 10 documents a day. The PDFs will have a small "Created via PDFShift" badge.
+
+You can also send the same HTML to PDFShift from your app, as the `source` of one request. We render it in Chromium and send the PDF back, so there's no browser for you to run or patch. Here it is in Node 18 or later:
 
 ```javascript
 import { readFile, writeFile } from 'node:fs/promises';
@@ -114,4 +120,4 @@ if (!response.ok) {
 await writeFile('invoice.pdf', Buffer.from(await response.arrayBuffer()));
 ```
 
-The free plan gives you 50 credits a month with no credit card: [create an account](/register/) to get an API key. For the same call in other languages, see [converting raw HTML to PDF](/guides/node/axios/convert-html-to-pdf-from-raw-html/) in our guides.
+The free plan comes with 50 credits a month, no badge and no credit card. Just [create an account](/register/) to get an API key. For the same call in other languages, see [converting raw HTML to PDF](/guides/node/axios/convert-html-to-pdf-from-raw-html/) in our guides.

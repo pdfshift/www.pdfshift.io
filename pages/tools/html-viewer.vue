@@ -91,9 +91,41 @@
                                     Paste or open HTML to see it here.
                                 </div>
                             </div>
+
+                            <!-- Convert to PDF: sends the HTML to the PDFShift API with no key, only when the button is pressed -->
+                            <div v-if="pdfEnabled" class="mt-3">
+                                <div class="flex flex-wrap items-center gap-3">
+                                    <button
+                                        type="button"
+                                        class="min-h-[44px] rounded-lg bg-purple px-5 font-bold text-white transition-colors hover:bg-purple-900 disabled:opacity-60 disabled:cursor-wait"
+                                        :disabled="pdfState === 'loading'"
+                                        @click="convert"
+                                    >
+                                        {{ pdfState === 'loading' ? 'Converting…' : 'Convert to PDF' }}
+                                    </button>
+                                    <template v-if="pdfUrl">
+                                        <a :href="pdfUrl" download="document.pdf" class="tool-btn inline-flex items-center">Download PDF</a>
+                                        <a :href="pdfUrl" target="_blank" rel="noopener" class="tool-btn inline-flex items-center">Open in a new tab</a>
+                                    </template>
+                                </div>
+                                <p class="mt-2 text-sm text-gray-600" aria-live="polite">{{ pdfMessage }}</p>
+                            </div>
                         </div>
                     </div>
                 </section>
+
+                <div v-if="pdfEnabled" class="mt-12 max-w-sm mx-auto">
+                    <GuideFigure caption="The sample invoice after Convert to PDF with Print CSS on, made with an API key.">
+                        <img
+                            src="/images/tools/html-viewer/sample-invoice-pdf.webp"
+                            width="596"
+                            height="843"
+                            loading="lazy"
+                            alt="Page 1 of the sample invoice as an A4 PDF: the Invoice heading, Acme Studio's address and the table of three items with the $3,180.00 total. The navigation bar and the Pay online button aren't there."
+                            class="block w-full h-auto border-2 border-purple bg-white"
+                        />
+                    </GuideFigure>
+                </div>
 
                 <article class="mt-12 max-w-3xl mx-auto articles overflow-x-clip">
                     <ContentRenderer :value="data">
@@ -135,6 +167,7 @@ const SAMPLE = `<!DOCTYPE html>
   th:last-child, td:last-child { text-align: right; }
   .total td { font-weight: bold; border-bottom: none; }
   .pay { display: inline-block; margin-top: 24px; padding: 12px 20px; background: #6C47FF; color: #fff; border-radius: 8px; text-decoration: none; }
+  @page { margin: 16mm; }
   @media print {
     nav, .pay { display: none; }
     body { padding: 0; }
@@ -224,6 +257,91 @@ const markUsed = () => {
     }
 }
 
+// Kill switch: build with NUXT_PUBLIC_HTML_VIEWER_PDF=off and the Convert to PDF button is hidden; the viewer still works
+const pdfEnabled = useRuntimeConfig().public.htmlViewerPdf !== 'off'
+const API = 'https://api.pdfshift.io/v3/convert/pdf'
+const TIMEOUT_MS = 60_000
+const pdfState = ref('idle')
+const pdfUrl = ref('')
+const pdfError = ref('')
+const pdfSummary = ref('')
+
+const pdfMessage = computed(() => ({
+    idle: 'PDFShift converts your HTML to an A4 PDF in Chromium. If you enable Print CSS, we use your print styles. PDFs created here have a small "Created via PDFShift" badge. PDFs you create with a free API key don\'t.',
+    loading: 'Rendering your HTML in Chromium…',
+    done: `PDF created: ${pdfSummary.value}.`,
+    error: pdfError.value
+})[pdfState.value])
+
+const setPdf = (blob) => {
+    if (pdfUrl.value) URL.revokeObjectURL(pdfUrl.value)
+    pdfUrl.value = blob ? URL.createObjectURL(blob) : ''
+}
+
+// Without a key the API takes a full document only, so a fragment is wrapped in one
+const asDocument = (source) => /^\s*(<!doctype|<html)/i.test(source)
+    ? source
+    : `<!DOCTYPE html>\n<html>\n<head><meta charset="utf-8"></head>\n<body>\n${source}\n</body>\n</html>`
+
+const errorFrom = async (response) => {
+    let message = ''
+    try {
+        const body = await response.json()
+        message = typeof body.error === 'string' ? body.error : (body.errors ? Object.values(body.errors).flat().join(' ') : '')
+    } catch { /* not JSON */ }
+    if (response.status === 429) return 'If you don\'t have an API key, you can only create 10 PDFs a day on PDFShift. You\'ve hit that limit, so come back later. You can also create a free account (50 credits a month, no badge) and use your key to send the same HTML to the PDFShift API.'
+    return message ? `PDFShift could not convert your HTML: ${message}` : `PDFShift could not convert your HTML (error ${response.status}). Please try again in a moment.`
+}
+
+let controller = null
+const convert = async () => {
+    if (pdfState.value === 'loading') return
+    if (!html.value.trim()) {
+        pdfError.value = 'Please paste or open some HTML first.'
+        pdfState.value = 'error'
+        return
+    }
+    pdfState.value = 'loading'
+    setPdf(null)
+    markUsed()
+    controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
+    try {
+        const body = { source: asDocument(html.value) }
+        if (printCss.value) body.use_print = true
+        const response = await fetch(API, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body),
+            signal: controller.signal
+        })
+        if (!response.ok) {
+            pdfError.value = await errorFrom(response)
+            pdfState.value = 'error'
+            return
+        }
+        const buffer = await response.arrayBuffer()
+        if (new TextDecoder().decode(buffer.slice(0, 5)) !== '%PDF-') {
+            pdfError.value = 'We received a response from PDFShift, but it wasn\'t a PDF. Please try again in a moment.'
+            pdfState.value = 'error'
+            return
+        }
+        const pages = (new TextDecoder('latin1').decode(buffer).match(/\/Type\s*\/Page[^s]/g) || []).length
+        const size = buffer.byteLength >= 1_000_000 ? `${(buffer.byteLength / 1_000_000).toFixed(2)} MB` : `${Math.max(1, Math.round(buffer.byteLength / 1000))} KB`
+        pdfSummary.value = `${pages} ${pages === 1 ? 'page' : 'pages'}, ${size}, A4${printCss.value ? ', Print CSS' : ''}`
+        setPdf(new Blob([buffer], { type: 'application/pdf' }))
+        pdfState.value = 'done'
+    } catch (error) {
+        pdfError.value = error?.name === 'AbortError'
+            ? 'We didn\'t get a PDF within a minute, so we gave up. Try again, or try with less HTML.'
+            : 'We couldn\'t connect to PDFShift. Please check your connection and try again.'
+        pdfState.value = 'error'
+    } finally {
+        clearTimeout(timer)
+        controller = null
+    }
+}
+
 const pickFile = () => fileInput.value?.click()
 
 const openFile = async (event) => {
@@ -269,6 +387,8 @@ onMounted(() => {
 onBeforeUnmount(() => {
     observer?.disconnect()
     clearTimeout(timer)
+    controller?.abort()
+    setPdf(null)
 })
 
 useSeoMeta({
