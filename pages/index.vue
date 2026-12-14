@@ -221,8 +221,8 @@ import getStatistics from '~/utils/statistics'
 
 const statistics = getStatistics()
 
-const title = 'Fast, Easy Website and HTML to PDF Converter via API | PDFShift';
-const description = 'An API to convert HTML/CSS documents to PDF. PDFShift is the reliable, Up-to-date and high-fidelity conversion API with no maintenance costs.';
+const title = 'HTML to PDF API, 50 Free Credits a Month | PDFShift';
+const description = 'Send a URL or raw HTML to one API endpoint and get a PDF back, rendered in Chromium. Start with 50 free credits a month, no credit card needed.';
 
 useSeoMeta({
     title,

@@ -1,6 +1,6 @@
 ---
-title: "Fast, Easy Website and HTML to PDF Converter via API | PDFShift"
-description: "An API to convert HTML/CSS documents to PDF. Fast, reliable, and pixel-perfect conversions for developers. Start with 50 free credits per month."
+title: "HTML to PDF API, 50 Free Credits a Month | PDFShift"
+description: "Send a URL or raw HTML to one API endpoint and get a PDF back, rendered in Chromium. Start with 50 free credits a month, no credit card needed."
 ---
 
 # PDFShift - HTML to PDF Conversion API
