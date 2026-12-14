@@ -13,7 +13,7 @@ faq:
     answer: "Queue one Active Job per document so web requests never wait on a render. With PDFShift, add a webhook URL to the request: the API answers right away and POSTs a link to the finished PDF to your app when it's done."
 ---
 
-If you use wicked_pdf to generate PDFs in Rails, you can leave it without rewriting your views: render your existing ERB view to a string and pass it to the PDFShift API, which will render it in Chromium on our servers, so you don't need to run anything new on yours. wicked_pdf has [90 million downloads](https://rubygems.org/gems/wicked_pdf), but the wkhtmltopdf engine that it uses has stopped getting updates: the GitHub repo is archived, and its [status page](https://wkhtmltopdf.org/status.html) mentions that the WebKit version it includes hasn't been updated since 2012. Below are a controller that does this and a table of wicked_pdf options with their PDFShift equivalents. If you'd rather run Chromium yourself, two gems do that from Ruby, Grover and Ferrum: the table covers Ferrum's options too, and we explain why we'd recommend it over Grover.
+If you use wicked_pdf to generate PDFs in Rails, you can leave it without rewriting your views: render your existing ERB view to a string and pass it to the PDFShift API, which will render it in Chromium on our servers, so you don't need to run anything new on yours. wicked_pdf has [90 million downloads](https://rubygems.org/gems/wicked_pdf), but the wkhtmltopdf engine that it uses has stopped getting updates: the GitHub repo is archived, and its [status page](https://wkhtmltopdf.org/status.html) mentions that the WebKit version it includes hasn't been updated since 2012. Below are a controller that sends your view to PDFShift and a table of wicked_pdf options with their PDFShift equivalents. If you'd rather run Chromium yourself, two gems do that from Ruby, Grover and Ferrum: the table covers Ferrum's options too, and we explain why we'd recommend it over Grover.
 
 ## How do you generate a PDF in Rails without wicked_pdf?
 
@@ -102,7 +102,7 @@ pdf = page.pdf(format: :A4, print_background: true, encoding: :binary)
 page.close
 ```
 
-The first PDF took 0.29 seconds, which includes starting the browser. The second, in the same browser, took 18 milliseconds. If you want to use Ferrum with Rails views, the README of Prawn (the PDF gem covered below) mentions the ferrum_pdf gem.
+The first PDF took 0.29 seconds, which includes starting the browser. The second, in the same browser, took 18 milliseconds. If you want to use Ferrum with Rails views, look at the ferrum_pdf gem, which the README of Prawn (the PDF gem covered below) mentions.
 
 ::::guide-figure{caption="Two PDFs in a row from the same invoice HTML, same Mac and same Chromium (Chrome for Testing 159). One run each, December 14, 2026."}
 :::guide-bar-chart
@@ -138,7 +138,7 @@ With either one, you're responsible for running Chromium in your app. That means
 
 ## When is Prawn better than HTML for a Ruby PDF?
 
-Prawn is better if you want to generate the PDF in code instead of HTML. It's not an HTML-to-PDF converter (as [the README](https://github.com/prawnpdf/prawn) says "One thing Prawn is not, and will never be, is an HTML to PDF generator.") You define the content of each line and table cell in Ruby:
+Prawn is better if you want to generate the PDF in code instead of HTML. It's not an HTML-to-PDF converter, as [the README](https://github.com/prawnpdf/prawn) says: "One thing Prawn is not, and will never be, is an HTML to PDF generator." You define the content of each line and table cell in Ruby:
 
 ```ruby
 require "prawn"
