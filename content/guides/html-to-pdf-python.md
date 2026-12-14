@@ -112,7 +112,7 @@ The `@page` footer never printed. xhtml2pdf takes page numbers from its own tags
 
 ## Is pdfkit still worth using?
 
-No. The top answer on a Stack Overflow question about this still uses `pdfkit.from_url`, but pdfkit is a wrapper around wkhtmltopdf, and wkhtmltopdf's [GitHub repository was archived on January 2, 2023](https://github.com/wkhtmltopdf/wkhtmltopdf). Its [status page](https://wkhtmltopdf.org/status.html) says the WebKit inside it "hasn't been updated since 2012", and warns that running it on untrusted HTML "can lead to complete takeover of the server it is running on". pdfkit's last release, 1.0.0, came out in November 2021. We left it out of our test.
+No. The top answer on a Stack Overflow question about this still uses `pdfkit.from_url`, but pdfkit is a wrapper around [wkhtmltopdf](/alternatives/wkhtmltopdf/), and wkhtmltopdf's [GitHub repository was archived on January 2, 2023](https://github.com/wkhtmltopdf/wkhtmltopdf). Its [status page](https://wkhtmltopdf.org/status.html) says the WebKit inside it "hasn't been updated since 2012", and warns that running it on untrusted HTML "can lead to complete takeover of the server it is running on". pdfkit's last release, 1.0.0, came out in November 2021. We left it out of our test.
 
 pyhtml2pdf is the other wrapper that comes up. It drives headless Chrome through Selenium, so it's the Chromium route below with Selenium added on top.
 
