@@ -48,7 +48,7 @@ Lovable pre-fills the prompt but never sends it automatically. You review it and
 
 ## Why not a print button or Puppeteer?
 
-A print button calls `window.print()`, which opens the browser's print dialog. Each visitor then has to pick "Save as PDF" themselves, and the file stays on their computer, so your app can't email it or store it.
+A print button calls `window.print()`, which opens the browser's print dialog. Each visitor then has to pick "Save as PDF" themselves, and the file stays on their computer, so your app can't email it or store it. Our [guide to making a PDF in JavaScript](/guides/html-to-pdf-javascript/) runs browser print, jsPDF and a server API on the same invoice, if you want to see the difference.
 
 Puppeteer needs a full Chromium browser next to your code. Lovable's built-in backend runs on Supabase, and [Supabase's docs](https://supabase.com/docs/guides/functions/examples/screenshots) say running Puppeteer inside an Edge Function is hard because of its size limits. A function gets 256 MB of memory and 2 seconds of CPU time per request ([Supabase limits](https://supabase.com/docs/guides/functions/limits)).
 

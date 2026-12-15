@@ -50,6 +50,7 @@
                 <p class="mt-7">
                     A print button calls <code>window.print()</code>, which opens the browser's print dialog.
                     Each visitor then has to pick &ldquo;Save as PDF&rdquo; themselves, and the file stays on their computer, so your app can't email it or store it.
+                    Our <a class="underline" href="/guides/html-to-pdf-javascript/">guide to making a PDF in JavaScript</a> runs browser print, jsPDF and a server API on the same invoice, if you want to see the difference.
                 </p>
                 <p class="mt-6">
                     Puppeteer needs a full Chromium browser next to your code.
