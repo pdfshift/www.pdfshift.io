@@ -139,4 +139,4 @@ Each request took 2.5 to 3.0 seconds, network round trip from our machine includ
 
 To convert a web page instead of a string, put its URL in `source`. In Spring Boot, the same client works from any service: render your Thymeleaf template to a string, then send that string. Each PDF up to 5 MB costs 1 credit.
 
-[Create a free account](/register/) for 50 credits a month, no card needed. The same call with OkHttp, Retrofit or Netty, plus headers, cookies and watermarks, is in [our Java guides](/guides/java/). We ran the same kind of test for [PHP](/guides/html-to-pdf-php/) and [Python](/guides/html-to-pdf-python/).
+[Create a free account](/register/) for 50 credits a month, no card needed. The same call with OkHttp, Retrofit or Netty, plus headers, cookies and watermarks, is in [our Java guides](/guides/java/). We ran the same kind of test for [PHP](/guides/html-to-pdf-php/), [Python](/guides/html-to-pdf-python/) and [Ruby on Rails](/guides/html-to-pdf-ruby/).
