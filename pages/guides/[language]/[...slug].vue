@@ -18,7 +18,7 @@
                             For further details on the <code>{{ data.property }}</code> property and its usage, please refer to <NuxtLink :to="`https://docs.pdfshift.io/#convert-body-${data.property}`">our dedicated documentation</NuxtLink>.
                         </p>
                     </ContentRenderer>
-                    <p v-if="languageGuide" class="mt-8">
+                    <p v-if="showLanguageGuide" class="mt-8">
                         To compare the PDFShift API with the other ways to make a PDF in {{ languageGuide.name }}, read our guide
                         <NuxtLink :to="languageGuide.path" class="text-purple underline">HTML to PDF in {{ languageGuide.name }}</NuxtLink>.
                     </p>
@@ -83,6 +83,9 @@ if (segments.length === 1) {
 
     data.value = guide.value
 }
+
+// Skip the guide line when the body already links that guide (the merged owner pages do)
+const showLanguageGuide = languageGuide && !JSON.stringify(data.value?.body || {}).includes(languageGuide.path.replace(/\/$/, ''))
 
 // "Using cookies in Python with requests", but just "Using cookies in cUrl" when the language is its own library
 const seoTitle = `${data.value.title} in ${data.value.language}` + (data.value.library !== data.value.language ? ` with ${data.value.library}` : '')
