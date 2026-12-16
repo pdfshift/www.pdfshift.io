@@ -18,6 +18,10 @@
                             For further details on the <code>{{ data.property }}</code> property and its usage, please refer to <NuxtLink :to="`https://docs.pdfshift.io/#convert-body-${data.property}`">our dedicated documentation</NuxtLink>.
                         </p>
                     </ContentRenderer>
+                    <p v-if="languageGuide" class="mt-8">
+                        To compare the PDFShift API with the other ways to make a PDF in {{ languageGuide.name }}, read our guide
+                        <NuxtLink :to="languageGuide.path" class="text-purple underline">HTML to PDF in {{ languageGuide.name }}</NuxtLink>.
+                    </p>
                     <div class="mt-8 italic text-sm text-gray-600">
                         <p>
                             We hope this guide was helpful.
@@ -51,6 +55,7 @@ const route = useRoute()
 const language = ref(route.params.language)
 const library = ref(null)
 const relatedGuides = ref([])
+const languageGuide = LANGUAGE_GUIDES[route.params.language]
 
 // Trailing-slash URLs end with an empty segment: /guides/node/axios/foo/ gives ['axios', 'foo', '']
 const segments = route.params.slug.filter(Boolean)
