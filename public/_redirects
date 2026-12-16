@@ -88,6 +88,10 @@ https://www.pdfshift.com/*                  https://pdfshift.io/:splat          
 /help-center/first-page-leaking-to-second-page                  https://help.pdfshift.io/my-first-page-is-leaking-to-the-second-page-why                  301
 /guides/node/convert-html-to-pdf                                /guides/html-to-pdf-node/                                                                 301
 /guides/node/unfetch/add-header-footer                          /guides/node/unfetch/adding-a-custom-header-or-footer/                                    301
+/documentation/guides/nodejs                                    /guides/html-to-pdf-node/                                                                 301
+/guides/nodejs/html-url-to-pdf                                  /guides/node/axios/convert-html-to-pdf-from-a-url/                                        301
+/guides/nodejs/raw-html-to-pdf                                  /guides/node/axios/convert-html-to-pdf-from-raw-html/                                     301
+/guides/performance                                             https://help.pdfshift.io/how-to-improve-the-converting-time                               301
 /guides/parameters/css                                          https://docs.pdfshift.io/api-reference/convert-to-pdf                                     301
 /guides/raise-for-status                                        /guides/python/requests/avoid-conversion-on-error/                                        301
 /guides/html-to-pdf/conversion-options/custom-fonts             https://help.pdfshift.io/custom-fonts-in-pdfshift                                         301

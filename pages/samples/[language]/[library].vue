@@ -92,7 +92,7 @@ if (data.value.body.children.length > 1) {
 
 // "Python and Requests", but just "cUrl" when the language is its own library
 const stack = data.value.library !== data.value.language ? `${data.value.language} and ${data.value.library}` : data.value.language
-const title = `Convert any HTML documents to PDF using ${stack}`
+const title = `Convert HTML to PDF using ${stack}`
 const description = `Use the following code sample to quickly convert any HTML documents to PDF using ${stack}.`
 
 useSeoMeta({
