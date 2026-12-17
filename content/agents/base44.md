@@ -186,7 +186,7 @@ Or add a `<base>` tag with your app's address at the top of `<head>`. In our tes
 <base href="https://your-app-address/">
 ```
 
-![Two copies of the same invoice, converted by PDFShift. On the left, the logo tag uses the relative path /images/logo/logo.svg and the PDF shows a broken image icon. On the right, it uses https://pdfshift.io/images/logo/logo.svg and the PDFShift logo shows.](/images/agents/base44/relative-vs-full-image-url.webp)
+![Two copies of the same invoice, converted by PDFShift. On the left, the header image uses a relative path and comes out as a broken image. On the right, it uses a full https:// address and the PDFShift wordmark shows.](/images/agents/base44/relative-vs-full-image-url.webp)
 
 The same invoice HTML converted twice. Only the logo's address changed. Our test, December 17, 2026.
 

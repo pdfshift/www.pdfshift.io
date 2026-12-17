@@ -100,7 +100,7 @@
                 <p>Or add a <code>&lt;base&gt;</code> tag with your app&rsquo;s address at the top of <code>&lt;head&gt;</code>. In our test, it fixed the same relative path:</p>
                 <ContentProsePre class="my-6" :code="baseTag" />
                 <figure class="my-10">
-                    <img class="w-full rounded-lg border-2 border-purple" src="/images/agents/base44/relative-vs-full-image-url.webp" alt="Two copies of the same invoice, converted by PDFShift. On the left, the logo tag uses the relative path /images/logo/logo.svg and the PDF shows a broken image icon. On the right, it uses https://pdfshift.io/images/logo/logo.svg and the PDFShift logo shows." loading="lazy" width="2169" height="613" />
+                    <img class="w-full rounded-lg border-2 border-purple" src="/images/agents/base44/relative-vs-full-image-url.webp" alt="Two copies of the same invoice, converted by PDFShift. On the left, the header image uses a relative path and comes out as a broken image. On the right, it uses a full https:// address and the PDFShift wordmark shows." loading="lazy" width="2169" height="613" />
                     <figcaption class="mt-2 text-center text-sm text-gray-600">The same invoice HTML converted twice. Only the logo&rsquo;s address changed. Our test, December 17, 2026.</figcaption>
                 </figure>
                 <p>You don&rsquo;t need to add a delay so images can load. By default, PDFShift waits until the page has made no network request for 500 ms before it makes the PDF (the <a class="underline" href="https://docs.pdfshift.io/api-reference/convert-to-pdf" target="_blank" rel="noopener"><code>wait_for_network</code> option</a>).</p>
