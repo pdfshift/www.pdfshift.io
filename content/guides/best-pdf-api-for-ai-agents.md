@@ -2,7 +2,7 @@
 title: "Best PDF generation APIs an AI agent can call"
 description: "Nine PDF generation APIs checked from an AI agent's side: hosted MCP server, registry listing, llms.txt, one-call output, free plan and price."
 date: "2026-11-06"
-dateModified: "2026-11-06"
+dateModified: "2026-12-15"
 author: "Cyril Nicodème"
 ---
 
@@ -27,7 +27,7 @@ Also check the limits an agent hits halfway through a task: how long one convers
 | Tool | Hosted MCP server | Done in one call | Free plan | Cheapest paid plan |
 | --- | --- | --- | --- | --- |
 | PDFShift | Yes | Yes | 50 credits a month | $9 for 500 credits |
-| Nutrient DWS API | Yes, account sign-in | Yes | 50 credits a month, watermarked | $75 for 1,000 credits |
+| Nutrient DWS API | Yes, account sign-in | Yes | $5 of usage a month, watermarked | $75 for $90 of usage |
 | Api2Pdf | Yes | Yes, a file URL | First month's credit | $1 plus usage |
 | PDF Generator API | Yes, access token | Yes, or async | 14-day trial | €80 a year, Creator plan |
 | PDFMonkey | No, a local npm server | No, the job is polled | 20 documents a month | €5 for 300 documents |
@@ -102,7 +102,7 @@ We render with Chromium. On the free plan you get 50 credits a month with no cre
 
 Nutrient hosts its MCP server at `https://mcp.nutrient.io/mcp`, and you connect it by signing in to a Nutrient account. The REST API takes an API key, and its HTML-to-PDF endpoint returns the PDF in the response.
 
-Free output carries a "For Evaluation Purposes Only" watermark. An HTML-to-PDF call costs half a credit, so the [$75 Starter plan's 1,000 credits](https://www.nutrient.io/api/pricing/processor-api/) cover 2,000 of them.
+Nutrient's free output carries a watermark. A Nutrient HTML-to-PDF call costs $0.0375, so the [$90 of usage in its $75 Starter plan](https://www.nutrient.io/api/pricing/processor-api/) covers 2,400 of them.
 
 ## 3. Api2Pdf
 
@@ -118,7 +118,7 @@ Every call returns JSON with a link to the file, and the file is deleted after 2
 
 PDF Generator API's MCP server, `https://mcp.pdfgeneratorapi.com/mcp`, is mostly for managing templates and generating from them. It asks for an access token before it answers. The API also converts raw HTML and URLs, and it can answer at once or as a job you poll.
 
-Creator, the cheapest plan, comes with 50 credits a month and 5 templates.
+Creator, PDF Generator API's cheapest plan, comes with 50 credits a month and 5 templates.
 
 ## 5. PDFMonkey
 
@@ -126,13 +126,13 @@ Creator, the cheapest plan, comes with 50 credits a month and 5 templates.
 
 PDFMonkey's MCP server is an npm package you run on your own machine (`npx -y pdfmonkey-mcp-server`) with your API key. It's listed in the registry as a package, not a hosted server. It can read your templates but can't create or edit them, so a person designs them first. Generation runs as a job: the MCP tool polls for up to three minutes, and the download link expires after an hour. There's an official n8n node, verified by n8n.
 
-The free plan can't load outside images, fonts, CSS or JavaScript.
+PDFMonkey's free plan can't load outside images, fonts, CSS or JavaScript.
 
 ## 6. APITemplate.io
 
 **Best for:** template-driven PDFs and images through Zapier, Make or n8n.
 
-APITemplate.io takes JSON for a saved template, raw HTML or a URL, and returns a download URL, at once or by webhook. The free plan includes 3 templates, and [PDF Basic drops to $19 a month billed yearly](https://apitemplate.io/pricing/).
+APITemplate.io takes JSON for a saved template, raw HTML or a URL, and returns a download URL, at once or by webhook. The free plan includes 3 templates, and its [PDF Basic plan drops to $19 a month billed yearly](https://apitemplate.io/pricing/).
 
 ## 7. DocRaptor
 
