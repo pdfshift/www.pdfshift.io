@@ -275,7 +275,7 @@ const errorFrom = async (response) => {
         const body = await response.json()
         message = typeof body.error === 'string' ? body.error : (body.errors ? Object.values(body.errors).flat().join(' ') : '')
     } catch { /* not JSON */ }
-    if (response.status === 429) return 'Too many conversions right now. Try again in a few minutes, or copy the API call and run it with your own API key.'
+    if (response.status === 429) return 'Without an API key you can make 2 images a minute and 10 a day, and you\'ve hit that limit. Try again later, or copy the API call and run it with a free API key.'
     return message ? `PDFShift couldn't convert this HTML: ${message}` : `PDFShift couldn't convert this HTML (error ${response.status}). Try again in a moment.`
 }
 
