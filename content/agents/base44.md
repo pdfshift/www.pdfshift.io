@@ -172,7 +172,7 @@ With this approach, the generated PDF is returned directly to your Base44 applic
 
 ## Why is my Base44 PDF out of place or missing images?
 
-[One builder on r/Base44](https://www.reddit.com/r/Base44/comments/1r8tbuj/export_pdf_feature/) says a Base44 PDF ends up out of place when it isn't built from HTML first. Others in the thread saw text in buttons and labels shifted up or down, stretched images, and, when the PDF came from a backend function, no images at all. The fix suggested there is to build the document as HTML first and convert it after, which is what the two options above already do. Base44 writes the HTML, and PDFShift renders it in Chromium, the browser engine Google Chrome is built on.
+Builders on [r/Base44](https://www.reddit.com/r/Base44/comments/1r8tbuj/export_pdf_feature/) report PDFs with text in buttons and labels shifted up or down, stretched images, and, when the PDF came from a backend function, no images at all. The fix there is to build the document as HTML first and convert it after, which is what both options above do. PDFShift renders that HTML in Chromium.
 
 For the images to show up, each one needs a full address. PDFShift gets your HTML as text, not as a page on your site, so a relative path like `/images/logo.png` doesn't point to anything. We sent PDFShift an HTML page with two images: the one with an `https://` address showed up in the PDF, and the one with `/images/...` came back as a broken image. Add this line to your Base44 prompt:
 
