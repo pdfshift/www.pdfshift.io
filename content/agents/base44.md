@@ -170,6 +170,28 @@ Browser download
 
 With this approach, the generated PDF is returned directly to your Base44 application and is never temporarily stored by PDFShift.
 
+## Why is my Base44 PDF out of place or missing images?
+
+Builders on [r/Base44](https://www.reddit.com/r/Base44/comments/1r8tbuj/export_pdf_feature/) describe the same export bugs: text in buttons and labels shifted up or down, images stretched, and no images at all from a backend function. The fix suggested there is to build the document as HTML first, then convert it. Both options above work that way: Base44 writes the HTML, and PDFShift renders it in Chromium, the browser engine Google Chrome is built on.
+
+Images need one more thing: a full address. PDFShift gets your HTML as text, not as a page on your site, so a relative path like `/images/logo.png` has nothing to resolve against. We sent PDFShift the same HTML with two images: the one with an `https://` address showed up in the PDF, and the one with `/images/...` came back as a broken image. Add this line to your prompt:
+
+```text
+Use absolute https:// URLs for every image in the HTML.
+```
+
+Or add a `<base>` tag with your app's address at the top of `<head>`. In our test, it fixed the same relative path:
+
+```html
+<base href="https://your-app-address/">
+```
+
+You don't have to wait for images yourself. By default, PDFShift makes the PDF only once the page has made no network request for 500 ms (the [`wait_for_network` option](https://docs.pdfshift.io/api-reference/convert-to-pdf)).
+
+## Make a PDF each time a record changes
+
+To make a PDF without a button, use Zapier. Its [Base44 app](https://zapier.com/apps/base44/integrations) has an Entity Event trigger that fires when an entity is created, updated or deleted. Connect it to PDFShift through API by Zapier, as our [Zapier guide](/agents/zapier/) shows, and each new invoice or certificate gets its PDF when the record is saved.
+
 ## Related Resources
 
 - [Base44 Documentation](https://docs.base44.com): Learn about Base44 custom integrations, backend functions, and secrets.

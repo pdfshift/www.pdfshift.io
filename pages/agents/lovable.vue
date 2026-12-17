@@ -63,6 +63,7 @@
                 <p class="mt-6">
                     With PDFShift, the Edge Function only sends HTML and waits for the PDF.
                     We run Chromium on our servers, so the function stays small, and waiting on the API doesn't count toward that CPU limit.
+                    Building in Base44 instead? Our <NuxtLink class="underline" to="/agents/base44/">Base44 PDF export guide</NuxtLink> does the same with a backend function.
                 </p>
             </section>
 

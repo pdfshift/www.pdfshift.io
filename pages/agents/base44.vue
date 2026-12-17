@@ -91,6 +91,21 @@
                 <ContentProsePre class="my-6" :code="flowDiagram" />
                 <p>With this approach, the generated PDF is returned directly to your Base44 application and is never temporarily stored by PDFShift.</p>
             </section>
+
+            <section id="layout-images" class="mt-18 scroll-mt-30" aria-labelledby="layout-images-title">
+                <h2 id="layout-images-title">Why is my Base44 PDF out of place or <span class="text-purple-500">missing images</span>?</h2>
+                <p>Builders on <a class="underline" href="https://www.reddit.com/r/Base44/comments/1r8tbuj/export_pdf_feature/" target="_blank" rel="noopener">r/Base44</a> describe the same export bugs: text in buttons and labels shifted up or down, images stretched, and no images at all from a backend function. The fix suggested there is to build the document as HTML first, then convert it. Both options above work that way: Base44 writes the HTML, and PDFShift renders it in Chromium, the browser engine Google Chrome is built on.</p>
+                <p class="mt-6">Images need one more thing: a full address. PDFShift gets your HTML as text, not as a page on your site, so a relative path like <code>/images/logo.png</code> has nothing to resolve against. We sent PDFShift the same HTML with two images: the one with an <code>https://</code> address showed up in the PDF, and the one with <code>/images/...</code> came back as a broken image. Add this line to your prompt:</p>
+                <ContentProsePre class="my-6" :code="absoluteUrlPrompt" />
+                <p>Or add a <code>&lt;base&gt;</code> tag with your app&rsquo;s address at the top of <code>&lt;head&gt;</code>. In our test, it fixed the same relative path:</p>
+                <ContentProsePre class="my-6" :code="baseTag" />
+                <p>You don&rsquo;t have to wait for images yourself. By default, PDFShift makes the PDF only once the page has made no network request for 500 ms (the <a class="underline" href="https://docs.pdfshift.io/api-reference/convert-to-pdf" target="_blank" rel="noopener"><code>wait_for_network</code> option</a>).</p>
+            </section>
+
+            <section id="automate" class="mt-18 scroll-mt-30" aria-labelledby="automate-title">
+                <h2 id="automate-title">Make a PDF each time a <span class="text-purple-500">record changes</span></h2>
+                <p>To make a PDF without a button, use Zapier. Its <a class="underline" href="https://zapier.com/apps/base44/integrations" target="_blank" rel="noopener">Base44 app</a> has an Entity Event trigger that fires when an entity is created, updated or deleted. Connect it to PDFShift through API by Zapier, as our <NuxtLink class="underline" to="/agents/zapier/">Zapier guide</NuxtLink> shows, and each new invoice or certificate gets its PDF when the record is saved.</p>
+            </section>
         </div>
     </NuxtLayout>
 </template>
@@ -104,6 +119,8 @@ const pageSections = [
     { id: 'generate', label: 'Generate PDFs' },
     { id: 'filename', label: 'The filename option' },
     { id: 'backend-function', label: 'Backend Function' },
+    { id: 'layout-images', label: 'Layout and Images' },
+    { id: 'automate', label: 'Automate with Zapier' },
     { id: 'related-resources', label: 'Related Resources' },
 ]
 
@@ -191,6 +208,10 @@ PDFShift API
 PDF binary
        |
 Browser download`
+
+const absoluteUrlPrompt = `Use absolute https:// URLs for every image in the HTML.`
+
+const baseTag = `<base href="https://your-app-address/">`
 
 const resources = [
     {
