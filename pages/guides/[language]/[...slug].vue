@@ -81,12 +81,13 @@ if (segments.length === 1) {
 
 // "Using cookies in Python with requests", but just "Using cookies in cUrl" when the language is its own library
 const seoTitle = `${data.value.title} in ${data.value.language}` + (data.value.library !== data.value.language ? ` with ${data.value.library}` : '')
+const metaTitle = seoTitle.replace(data.value.title, guideMetaTitle(data.value.title, data.value._path))
 useSeoMeta({
-    title: seoTitle,
+    title: metaTitle,
     description: data.value.description,
-    ogTitle: seoTitle,
+    ogTitle: metaTitle,
     ogDescription: data.value.description,
-    twitterTitle: seoTitle,
+    twitterTitle: metaTitle,
     twitterDescription: data.value.description
 })
 
