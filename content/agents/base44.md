@@ -172,9 +172,9 @@ With this approach, the generated PDF is returned directly to your Base44 applic
 
 ## Why is my Base44 PDF out of place or missing images?
 
-Builders on [r/Base44](https://www.reddit.com/r/Base44/comments/1r8tbuj/export_pdf_feature/) describe the same export bugs: text in buttons and labels shifted up or down, images stretched, and no images at all from a backend function. The fix suggested there is to build the document as HTML first, then convert it. Both options above work that way: Base44 writes the HTML, and PDFShift renders it in Chromium, the browser engine Google Chrome is built on.
+[One builder on r/Base44](https://www.reddit.com/r/Base44/comments/1r8tbuj/export_pdf_feature/) says a Base44 PDF ends up out of place when it isn't built from HTML first. Others in the thread saw text in buttons and labels shifted up or down, stretched images, and, when the PDF came from a backend function, no images at all. The fix suggested there is to build the document as HTML first and convert it after, which is what the two options above already do. Base44 writes the HTML, and PDFShift renders it in Chromium, the browser engine Google Chrome is built on.
 
-Images need one more thing: a full address. PDFShift gets your HTML as text, not as a page on your site, so a relative path like `/images/logo.png` has nothing to resolve against. We sent PDFShift the same HTML with two images: the one with an `https://` address showed up in the PDF, and the one with `/images/...` came back as a broken image. Add this line to your prompt:
+For the images to show up, each one needs a full address. PDFShift gets your HTML as text, not as a page on your site, so a relative path like `/images/logo.png` doesn't point to anything. We sent PDFShift an HTML page with two images: the one with an `https://` address showed up in the PDF, and the one with `/images/...` came back as a broken image. Add this line to your Base44 prompt:
 
 ```text
 Use absolute https:// URLs for every image in the HTML.
@@ -186,11 +186,11 @@ Or add a `<base>` tag with your app's address at the top of `<head>`. In our tes
 <base href="https://your-app-address/">
 ```
 
-You don't have to wait for images yourself. By default, PDFShift makes the PDF only once the page has made no network request for 500 ms (the [`wait_for_network` option](https://docs.pdfshift.io/api-reference/convert-to-pdf)).
+You don't need to add a delay so images can load. By default, PDFShift waits until the page has made no network request for 500 ms before it makes the PDF (the [`wait_for_network` option](https://docs.pdfshift.io/api-reference/convert-to-pdf)).
 
 ## Make a PDF each time a record changes
 
-To make a PDF without a button, use Zapier. Its [Base44 app](https://zapier.com/apps/base44/integrations) has an Entity Event trigger that fires when an entity is created, updated or deleted. Connect it to PDFShift through API by Zapier, as our [Zapier guide](/agents/zapier/) shows, and each new invoice or certificate gets its PDF when the record is saved.
+Zapier can make the PDF whenever a Base44 record is saved, so nobody has to click an export button. Zapier's [Base44 app](https://zapier.com/apps/base44/integrations) has an Entity Event trigger that fires when an entity record is created, updated or deleted. Connect that trigger to PDFShift through API by Zapier, as our [Zapier guide](/agents/zapier/) shows, and each new invoice or certificate gets its PDF on its own.
 
 ## Related Resources
 
