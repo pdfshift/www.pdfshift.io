@@ -110,7 +110,10 @@
                 <h2 id="automate-title">Make a PDF each time a <span class="text-purple-500">record changes</span></h2>
                 <p>Zapier can make the PDF whenever a Base44 record is saved, so nobody has to click an export button. Zapier&rsquo;s <a class="underline" href="https://zapier.com/apps/base44/integrations" target="_blank" rel="noopener">Base44 app</a> has an Entity Event trigger that fires when an entity record is created, updated or deleted. Connect that trigger to PDFShift through the API by Zapier app, as our <NuxtLink class="underline" to="/agents/zapier/">Zapier guide</NuxtLink> shows, and each new invoice or certificate gets its PDF on its own.</p>
                 <figure class="my-10">
-                    <img class="w-full rounded-lg border-2 border-purple" src="/images/agents/base44/zapier-base44-to-pdfshift.webp" alt="A two-step Zap. Step 1 is the Base44 Entity Event trigger, which fires when an Invoice record is created, updated or deleted. Step 2 is an API by Zapier request: POST to https://api.pdfshift.io/v3/convert/pdf with the invoice HTML as source and a filename, which returns JSON with a url to the PDF." loading="lazy" width="1520" height="1142" />
+                    <picture>
+                        <source media="(max-width: 640px)" srcset="/images/agents/base44/zapier-base44-to-pdfshift-phone.webp" width="760" height="1330" />
+                        <img class="w-full rounded-lg border-2 border-purple" src="/images/agents/base44/zapier-base44-to-pdfshift.webp" alt="A two-step Zap. Step 1 is the Base44 Entity Event trigger, which fires when an Invoice record is created, updated or deleted. Step 2 is an API by Zapier request: POST to https://api.pdfshift.io/v3/convert/pdf with the invoice HTML as source and a filename, which returns JSON with a url to the PDF." loading="lazy" width="1520" height="1142" />
+                    </picture>
                     <figcaption class="mt-2 text-center text-sm text-gray-600">The Zap: Base44&rsquo;s Entity Event trigger, then a PDFShift request from API by Zapier.</figcaption>
                 </figure>
             </section>
