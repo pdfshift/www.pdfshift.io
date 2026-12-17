@@ -7,6 +7,12 @@
                     using <strong>{{ language }}</strong><template v-if="language !== library"> and the <em>{{ library }}</em> library</template>.
                 </PageHeader>
 
+                <p v-if="languageGuide" class="mt-12 text-lg">
+                    Our guide
+                    <NuxtLink :to="languageGuide.path" class="text-purple underline">HTML to PDF in {{ languageGuide.name }}</NuxtLink>
+                    compares the ways to make a PDF in {{ languageGuide.name }}.
+                </p>
+
                 <p class="italic mt-12 text-gray-600">
                     You can't find the guide you are looking for?
                     <NuxtLink to="/contact/" class="text-purple underline">Contact us</NuxtLink> and tell us what you are looking for and we'll write the guide you need.
@@ -54,6 +60,7 @@ const language = ref(null)
 const library = ref(null)
 const articles = ref(null)
 const availableLibraries = ref([])
+const languageGuide = LANGUAGE_GUIDES[route.params.language]
 // Set below when this is a library's own listing (not the default library's twin)
 let libraryCrumb = null
 
