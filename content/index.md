@@ -103,6 +103,7 @@ Flexible plans to suit your needs:
 - [API Status](https://status.pdfshift.io)
 - [Guides & Tutorials](/guides/)
 - [Free tool: convert a webpage to PDF](/tools/url-to-pdf/)
+- [Free tool: convert JSON to PDF](/tools/json-to-pdf/)
 - [Free tool: convert Markdown to PDF](/tools/markdown-to-pdf/)
 - [Free tool: convert text to PDF](/tools/text-to-pdf/)
 - [HTML page breaks for print and PDF](/guides/html-to-pdf-page-breaks/)

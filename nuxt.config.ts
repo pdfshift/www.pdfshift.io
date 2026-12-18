@@ -7,6 +7,8 @@ export default defineNuxtConfig({
         public: {
             // Kill switch for /tools/url-to-pdf/: NUXT_PUBLIC_URL_TO_PDF_TOOL=off at build time pauses the converter
             urlToPdfTool: '',
+            // Kill switch for /tools/json-to-pdf/: NUXT_PUBLIC_JSON_TO_PDF_TOOL=off at build time pauses the converter
+            jsonToPdfTool: '',
             // Kill switch for /tools/markdown-to-pdf/: NUXT_PUBLIC_MARKDOWN_TO_PDF_TOOL=off at build time pauses the converter
             markdownToPdfTool: '',
             // Kill switch for /tools/text-to-pdf/: NUXT_PUBLIC_TEXT_TO_PDF_TOOL=off at build time pauses the converter
