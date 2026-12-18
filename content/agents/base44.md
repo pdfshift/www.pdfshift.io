@@ -170,6 +170,36 @@ Browser download
 
 With this approach, the generated PDF is returned directly to your Base44 application and is never temporarily stored by PDFShift.
 
+## Why is my Base44 PDF out of place or missing images?
+
+[One builder on r/Base44](https://www.reddit.com/r/Base44/comments/1r8tbuj/export_pdf_feature/) says Base44 formats a PDF better when you build the document in HTML first and export it after. Others in the thread saw text in buttons and labels shifted up or down, images with the wrong ratio, and, when the PDF came from a backend function, no images at all. The fix suggested there is to build the document as HTML first and convert it after. That's what the two options above already do. Base44 writes the HTML, and PDFShift renders it in Chromium, the browser engine Google Chrome is built on.
+
+For the images to show up, each one needs a full address. PDFShift gets your HTML as text, not as a page on your site, so a relative path like `/images/logo/logo.svg` doesn't point to anything. We checked it with one HTML page that holds the same invoice twice. The copy whose logo had an `https://` address showed the logo in the PDF, but the copy with `/images/logo/logo.svg` came back with a broken image. Add this line to your Base44 prompt:
+
+```text
+Use absolute https:// URLs for every image in the HTML.
+```
+
+Or add a `<base>` tag with your app's address at the top of `<head>`. In a separate test, the tag made a relative image path show up in the PDF:
+
+```html
+<base href="https://your-app-address/">
+```
+
+![Two copies of the same invoice, converted by PDFShift. On the left, the header image uses a relative path and comes out as a broken image. On the right, it uses a full https:// address and the PDFShift wordmark shows.](/images/agents/base44/relative-vs-full-image-url.webp)
+
+One HTML page with the same invoice twice, converted by PDFShift. Only the logo's address differs. Our test, December 17, 2026.
+
+You don't need to add a delay so images can load. By default, PDFShift waits until the page has made no network request for 500 ms before it makes the PDF (the [`wait_for_network` option](https://docs.pdfshift.io/api-reference/convert-to-pdf)).
+
+## Make a PDF each time a record changes
+
+Zapier can make the PDF whenever a Base44 record is saved, so nobody has to click an export button. Zapier's [Base44 app](https://zapier.com/apps/base44/integrations) has an Entity Event trigger that fires when an entity record is created, updated or deleted. Connect that trigger to PDFShift through the API by Zapier app, as our [Zapier guide](/agents/zapier/) shows, and each new invoice or certificate gets its PDF on its own.
+
+![A two-step Zap. Step 1 is the Base44 Entity Event trigger, which fires when an Invoice record is created, updated or deleted. Step 2 is an API by Zapier request: POST to https://api.pdfshift.io/v3/convert/pdf with the invoice HTML as source and a filename, which returns JSON with a url to the PDF.](/images/agents/base44/zapier-base44-to-pdfshift.webp)
+
+The Zap: Base44's Entity Event trigger, then a PDFShift request from API by Zapier.
+
 ## Related Resources
 
 - [Base44 Documentation](https://docs.base44.com): Learn about Base44 custom integrations, backend functions, and secrets.

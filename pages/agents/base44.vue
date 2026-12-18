@@ -91,6 +91,32 @@
                 <ContentProsePre class="my-6" :code="flowDiagram" />
                 <p>With this approach, the generated PDF is returned directly to your Base44 application and is never temporarily stored by PDFShift.</p>
             </section>
+
+            <section id="layout-images" class="mt-18 scroll-mt-30" aria-labelledby="layout-images-title">
+                <h2 id="layout-images-title">Why is my Base44 PDF out of place or <span class="text-purple-500">missing images</span>?</h2>
+                <p><a class="underline" href="https://www.reddit.com/r/Base44/comments/1r8tbuj/export_pdf_feature/" target="_blank" rel="noopener">One builder on r/Base44</a> says Base44 lays out a PDF better when the document is built as HTML first. Others in the thread saw text in buttons and labels shifted up or down, images with the wrong ratio, and, when the PDF came from a backend function, no images at all. The fix suggested there is to build the document as HTML first and convert it after. That&rsquo;s what the two options above already do. Base44 writes the HTML, and PDFShift renders it in Chromium, the browser engine Google Chrome is built on.</p>
+                <p class="mt-6">For the images to show up, each one needs a full address. PDFShift gets your HTML as text, not as a page on your site, so a relative path like <code>/images/logo/logo.svg</code> doesn&rsquo;t point to anything. We checked it with one HTML page that holds the same invoice twice. The copy whose logo had an <code>https://</code> address showed the logo in the PDF, but the copy with <code>/images/logo/logo.svg</code> came back with a broken image. Add this line to your Base44 prompt:</p>
+                <ContentProsePre class="my-6" :code="absoluteUrlPrompt" />
+                <p>Or add a <code>&lt;base&gt;</code> tag with your app&rsquo;s address at the top of <code>&lt;head&gt;</code>. In a separate test, the tag made a relative image path show up in the PDF:</p>
+                <ContentProsePre class="my-6" :code="baseTag" />
+                <figure class="my-10">
+                    <img class="w-full rounded-lg border-2 border-purple" src="/images/agents/base44/relative-vs-full-image-url.webp" alt="Two copies of the same invoice, converted by PDFShift. On the left, the header image uses a relative path and comes out as a broken image. On the right, it uses a full https:// address and the PDFShift wordmark shows." loading="lazy" width="2169" height="613" />
+                    <figcaption class="mt-2 text-center text-sm text-gray-600">One HTML page with the same invoice twice, converted by PDFShift. Only the logo&rsquo;s address differs. Our test, December 17, 2026.</figcaption>
+                </figure>
+                <p>You don&rsquo;t need to add a delay so images can load. By default, PDFShift waits until the page has made no network request for 500 ms before it makes the PDF (the <a class="underline" href="https://docs.pdfshift.io/api-reference/convert-to-pdf" target="_blank" rel="noopener"><code>wait_for_network</code> option</a>).</p>
+            </section>
+
+            <section id="automate" class="mt-18 scroll-mt-30" aria-labelledby="automate-title">
+                <h2 id="automate-title">Make a PDF each time a <span class="text-purple-500">record changes</span></h2>
+                <p>Zapier can make the PDF whenever a Base44 record is saved, so nobody has to click an export button. Zapier&rsquo;s <a class="underline" href="https://zapier.com/apps/base44/integrations" target="_blank" rel="noopener">Base44 app</a> has an Entity Event trigger that fires when an entity record is created, updated or deleted. Connect that trigger to PDFShift through the API by Zapier app, as our <NuxtLink class="underline" to="/agents/zapier/">Zapier guide</NuxtLink> shows, and each new invoice or certificate gets its PDF on its own.</p>
+                <figure class="my-10">
+                    <picture>
+                        <source media="(max-width: 640px)" srcset="/images/agents/base44/zapier-base44-to-pdfshift-phone.webp" width="760" height="1330" />
+                        <img class="w-full rounded-lg border-2 border-purple" src="/images/agents/base44/zapier-base44-to-pdfshift.webp" alt="A two-step Zap. Step 1 is the Base44 Entity Event trigger, which fires when an Invoice record is created, updated or deleted. Step 2 is an API by Zapier request: POST to https://api.pdfshift.io/v3/convert/pdf with the invoice HTML as source and a filename, which returns JSON with a url to the PDF." loading="lazy" width="1520" height="1142" />
+                    </picture>
+                    <figcaption class="mt-2 text-center text-sm text-gray-600">The Zap: Base44&rsquo;s Entity Event trigger, then a PDFShift request from API by Zapier.</figcaption>
+                </figure>
+            </section>
         </div>
     </NuxtLayout>
 </template>
@@ -104,6 +130,8 @@ const pageSections = [
     { id: 'generate', label: 'Generate PDFs' },
     { id: 'filename', label: 'The filename option' },
     { id: 'backend-function', label: 'Backend Function' },
+    { id: 'layout-images', label: 'Layout and Images' },
+    { id: 'automate', label: 'Automate with Zapier' },
     { id: 'related-resources', label: 'Related Resources' },
 ]
 
@@ -191,6 +219,10 @@ PDFShift API
 PDF binary
        |
 Browser download`
+
+const absoluteUrlPrompt = `Use absolute https:// URLs for every image in the HTML.`
+
+const baseTag = `<base href="https://your-app-address/">`
 
 const resources = [
     {

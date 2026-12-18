@@ -1,6 +1,6 @@
 
 <template>
-    <div class="relative">
+    <div class="relative prose-pre-wrap">
         <pre :class="classes"><code v-html="encoded" class="mr-8" /></pre>
         <div class="copy-action bg-navy-700" @click="copyCode">
             <a href="javascript:;" title="Copy this code" class="tooltip" aria-label="Copied!" :class="{'tooltip--active': isCopied}">
@@ -110,6 +110,17 @@ pre code .line { display: block }
     padding: 0.5rem;
     transition: top 0.2s ease-in-out;
     cursor: pointer
+}
+
+/* On phones, wrap long lines so the copy button never covers code that would otherwise scroll under it. */
+@media (max-width: 640px) {
+    .prose-pre-wrap pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+    .prose-pre-wrap pre > code {
+        display: block;
+    }
 }
 
 .copy-action:hover {
