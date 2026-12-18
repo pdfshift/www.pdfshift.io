@@ -64,6 +64,11 @@
                             Convert text to PDF
                         </NuxtLink>
                     </li>
+                    <li class="my-4">
+                        <NuxtLink to="/tools/html-to-image/" class="text-xl text-purple hover:underline">
+                            Convert HTML to an image
+                        </NuxtLink>
+                    </li>
                 </ul>
             </div>
         </NuxtLayout>

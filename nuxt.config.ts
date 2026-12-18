@@ -12,7 +12,9 @@ export default defineNuxtConfig({
             // Kill switch for /tools/text-to-pdf/: NUXT_PUBLIC_TEXT_TO_PDF_TOOL=off at build time pauses the converter
             textToPdfTool: '',
             // Kill switch for the Convert to PDF button on /tools/html-viewer/: NUXT_PUBLIC_HTML_VIEWER_PDF=off at build time hides it
-            htmlViewerPdf: ''
+            htmlViewerPdf: '',
+            // Kill switch for /tools/html-to-image/: NUXT_PUBLIC_HTML_TO_IMAGE_TOOL=off at build time pauses the converter
+            htmlToImageTool: ''
         }
     },
     css: ['~/assets/css/main.css'],

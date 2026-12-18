@@ -105,6 +105,7 @@ Flexible plans to suit your needs:
 - [Free tool: convert a webpage to PDF](/tools/url-to-pdf/)
 - [Free tool: convert Markdown to PDF](/tools/markdown-to-pdf/)
 - [Free tool: convert text to PDF](/tools/text-to-pdf/)
+- [Free tool: convert HTML to an image](/tools/html-to-image/)
 - [HTML page breaks for print and PDF](/guides/html-to-pdf-page-breaks/)
 - [HTML to PDF in Power Automate with one HTTP action](/agents/power-automate/)
 - [Playwright PDF in production](/guides/playwright-pdf-in-production/)
