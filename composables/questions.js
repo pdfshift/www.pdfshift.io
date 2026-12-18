@@ -67,7 +67,7 @@ export const questions = () => [
     {
         question: 'I use Amazon S3 storage for my converted documents, how is my data privacy maintained?',
         answer: `<p>When you pass the "filename" parameter while processing HTML content, we store your resulting documents at our Amazon's S3 storage. In this case, the PDF's content is subject to Amazon's privacy policy.</p>
-                <p>For increased privacy, PDFShift supports sending your documents straight to your own S3 storage. Find <a href="https://status.pdfshift.io/" title="Visit our Status page" class="font-medium text-purple hover:underline" rel="noopener noreferrer">our documentation here</a>.</p>`,
+                <p>For increased privacy, PDFShift supports sending your documents straight to your own S3 storage. Find <a href="https://docs.pdfshift.io/" title="Visit our Documentation page" class="font-medium text-purple hover:underline" rel="noopener noreferrer">our documentation here</a>.</p>`,
         visible: false,
         home: true
     },
