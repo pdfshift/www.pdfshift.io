@@ -55,6 +55,11 @@
                         </NuxtLink>
                     </li>
                     <li class="my-4">
+                        <NuxtLink to="/tools/json-to-pdf/" class="text-xl text-purple hover:underline">
+                            Convert JSON to PDF
+                        </NuxtLink>
+                    </li>
+                    <li class="my-4">
                         <NuxtLink to="/tools/markdown-to-pdf/" class="text-xl text-purple hover:underline">
                             Convert Markdown to PDF
                         </NuxtLink>
