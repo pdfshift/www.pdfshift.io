@@ -144,7 +144,7 @@ DocRaptor renders with Prince, not a browser. A conversion that takes longer tha
 
 **Best for:** companies already on Adobe that need its wider PDF toolkit.
 
-Adobe's API creates PDFs from HTML, Office files and images. For static HTML, the input is a zip file with an `index.html` at the top and its images and CSS next to it. The flow is upload, submit a job, then fetch the result: three calls where PDFShift takes one.
+[Adobe's API](/alternatives/adobe-pdf-services/) creates PDFs from HTML, Office files and images. For static HTML, the input is a zip file with an `index.html` at the top and its images and CSS next to it. The flow is upload, submit a job, then fetch the result: three calls where PDFShift takes one.
 
 ::guide-figure{caption="Requests an agent makes for one PDF from static HTML. From each API's docs, November 6, 2026."}
 <svg viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="agents-flow-title agents-flow-desc" style="max-width:560px;min-width:460px;display:block;margin:0 auto" font-family="DM Sans, sans-serif">
