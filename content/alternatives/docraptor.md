@@ -2,7 +2,7 @@
 title: "DocRaptor alternative: PDFShift, tested on the same page"
 description: "A DocRaptor alternative tested on one page: DocRaptor stacked the CSS grid and skipped the script, PDFShift didn't. Prices at 3 volumes, options mapped."
 date: "2026-11-11"
-dateModified: "2026-11-11"
+dateModified: "2026-12-21"
 author: "Cyril Nicodème"
 faq:
   - question: "Is DocRaptor free?"
@@ -122,6 +122,20 @@ Monthly prices on November 11, 2026, for the smallest plan that covers the volum
 | PDF, or PNG, JPEG and WEBP images, each from its own endpoint | `type`: `"pdf"`, `"xls"` or `"xlsx"` |
 
 There's no importer, and you don't need one: change the endpoint and these fields, and your HTML stays as it is. [Create a free account](/register/) and run your own templates through it, starting with any that use `prince-` CSS properties, because those only work in Prince. Open one in our [HTML viewer](/tools/html-viewer/) first to see it at A4 width with its print CSS. If an AI agent makes your documents, connect it to our [MCP server](/agents/mcp/) and it makes the PDF with one tool call.
+
+## How do I move DocRaptor async jobs to PDFShift?
+
+If you send big batches to DocRaptor with `async: true`, moving them to PDFShift means adding one `webhook` to each request. Both respond right away: DocRaptor gives you a `status_id`, and PDFShift returns a 202 and queues the conversion. Where they differ is what reaches your server afterwards.
+
+DocRaptor posts a `download_url` to your `callback_url` when a document is ready. When a document fails, you get no request at all, so you find failed jobs by polling `/status/{status_id}`.
+
+With PDFShift you get a POST on your `webhook` either way: the PDF's URL when the conversion works, and an `error` object with a code and a message when it doesn't. So you hear about a broken template as soon as it fails. Three more things come with the same webhook:
+
+- Put your own invoice or order ID in the webhook's `headers` and it comes back on the POST, so you can match each PDF to its record without keeping a list of job IDs.
+- Each POST carries an `X-PDFShift-Signature` header, an HMAC-SHA256 of the delivery's timestamp keyed with your API key, so you can check the request came from us. DocRaptor's API documentation doesn't describe a signature.
+- The PDF stays on our storage for 2 days, or goes straight to your own bucket with `s3_destination`.
+
+Our guide to [batch PDF generation with webhooks](/guides/batch-pdf-generation-webhooks/) has the sender and receiver code, and shows what happens when your endpoint is down.
 
 ## Other DocRaptor alternatives, by kind of product
 
