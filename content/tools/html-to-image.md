@@ -4,7 +4,7 @@ seoTitle: "HTML to Image Converter: PNG, JPEG, WebP | PDFShift"
 description: "Paste HTML or a web address and get a PNG, JPEG or WebP. The image is at least as big as the browser window, so set the window to your design's size."
 lead: "Paste HTML or a web address, and get it back as a PNG, JPEG or WebP."
 date: "2026-12-17"
-dateModified: "2026-12-17"
+dateModified: "2026-12-22"
 author: "Cyril Nicodème"
 faq:
   - question: "How do I turn a webpage into a PNG?"
@@ -15,27 +15,27 @@ faq:
     answer: "Send the same request with requests: requests.post(\"https://api.pdfshift.io/v3/convert/png\", headers={\"X-API-Key\": key}, json={\"source\": html, \"viewport\": \"1200x630\"}), then write response.content to a .png file. Swap png in the address for jpeg or webp to change the format."
 ---
 
-An image of your HTML comes out at least the size of the browser window it's drawn in, however small your design is. We sent the link preview card in the box above to PDFShift without setting a window size, and the PNG came back 1200 by 1024 pixels, with the card on top and a 394-pixel band under it where the background gradient starts over. Set the window to the card's own size, 1200 by 630, like this converter does out of the box, and the image is the card, edge to edge. For your own HTML, change the window to your design's size, and pick a scale of 2 if people will see the image on a phone or a Retina screen.
+An image of your HTML comes out at least the size of the browser window it's drawn in, however small your design is. We sent the link preview card in the box above to PDFShift without setting a window size, and the PNG came back 1280 by 1024 pixels: 80 pixels wider than the card, with a 394-pixel band under it where the background gradient starts over. Set the window to the card's own size, 1200 by 630, like this converter does out of the box, and the image is the card, edge to edge. For your own HTML, change the window to your design's size, and pick a scale of 2 if people will see the image on a phone or a Retina screen.
 
 ## Set the window to your design's size
 
 PDFShift opens your HTML in Chromium and takes a picture of the window, so the window has to fit the design in both directions. A page shorter than the window leaves the rest of the window in the picture.
 
-::::guide-figure{caption="The same card, rendered by PDFShift with an API key on December 17, 2026, shown at one scale."}
+::::guide-figure{caption="The same card, rendered by PDFShift with an API key on December 22, 2026."}
 :::guide-page-pair{:names='["viewport: 1200x630", "No window size"]'}
 ![The link preview card filling a 1200 by 630 image edge to edge.](/images/tools/html-to-image/sized-window.webp){width="600" height="315"}
 
-![The same card in a 1200 by 1024 image: the card fills the top 630 pixels and the gradient background starts again in a band below it.](/images/tools/html-to-image/no-window-size.webp){width="600" height="512"}
+![The same card in a 1280 by 1024 image: the background runs 80 pixels past the card on the right, and the gradient starts again in a band below it.](/images/tools/html-to-image/no-window-size.webp){width="640" height="512"}
 :::
 ::::
 
 | What we sent | What came back |
 |---|---|
 | `viewport: "1200x630"` | 1200 × 630 PNG, the card edge to edge |
-| No options | 1200 × 1024 PNG, the card plus a 394-pixel band of background |
-| `fullpage: true` | 1200 × 1024 PNG, the same as no options |
+| No options | 1280 × 1024 PNG, the card plus 80 pixels of background on the right and a 394-pixel band below |
+| `fullpage: true` | 1280 × 1024 PNG, the same as no options |
 
-Full page doesn't fix a short design. `fullpage` captures the page's full scrollable height, but it changes nothing on a card. Every call we made without a `viewport` came back 1200 by 1024, whether the card was 664 by 130 or 1200 by 630, so set it yourself.
+Full page doesn't fix a short design. `fullpage` captures the page's full scrollable height, but it changes nothing on a card. Every call we made without a `viewport` came back 1280 by 1024, whether the card was 664 by 130 or 1200 by 630, so set it yourself.
 
 When the design is one element inside a bigger page, the API can capture that element alone with `css_selector`. It's not a setting in this converter, but it's one more field in the API call. On a 664 by 130 pixel card, `css_selector: ".card"` at a scale of 2 (`dpi: 2`) came back 1328 by 260 pixels: just the card, nothing around it.
 

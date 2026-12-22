@@ -2,7 +2,7 @@
 title: "HTML Page Breaks for Print and PDF: Force, Avoid, Fix"
 description: "Force a page break with break-before: page, keep cards and headings whole, and fix the print-only CSS and scroll boxes that stop breaks in a PDF."
 date: "2026-12-07"
-dateModified: "2026-12-07"
+dateModified: "2026-12-22"
 author: "Cyril Nicodème"
 ---
 
@@ -80,7 +80,7 @@ With that rule, the heading moved to the top of page 3, above its paragraph.
 
 You mostly don't have to: a long table breaks across pages on its own. Our 40-row test table put rows 1 to 23 on page 1 and rows 24 to 40 on page 2. What you add is control over how it breaks:
 
-- **Repeat the header row.** Give the table a real `<thead>` and send `use_print: true`. Without the flag, page 2 started straight on row 24. With it, the header row was back at the top of page 2.
+- **Repeat the header row.** Give the table a real `<thead>` and send `use_print: true`. Without the flag, page 2 started straight on row 24. With it, the header row was back at the top of page 2. To keep your screen styles, leave the flag off and add `thead { break-inside: avoid; }` to your CSS instead. That repeated the header too.
 - **Keep each row whole.** `tr { break-inside: avoid; }` moves a row that doesn't fit to the next page. Without it, our 40-line test invoice came out with one row cut in half.
 - **Start a new page at a row you pick.** `break-before: page` on the sixth `<tr>` put rows 6 to 10 on page 2.
 

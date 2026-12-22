@@ -175,7 +175,7 @@ th, td { text-align: left; vertical-align: top; padding: 4pt 6pt; border-bottom:
 table.fields th { width: 30%; font-weight: 600; color: #57606a; }
 table.records th { background: #f3f4f6; font-weight: 600; border-bottom: 1pt solid #8c959f; }
 table.records tr { break-inside: avoid; }
-thead { display: table-header-group; }
+thead { display: table-header-group; break-inside: avoid; }
 ul { margin: 0 0 8pt; padding-left: 16pt; }
 .number { font-variant-numeric: tabular-nums; }
 .literal, .empty { color: #57606a; font-style: italic; }
