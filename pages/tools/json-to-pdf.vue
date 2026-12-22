@@ -151,6 +151,8 @@
                                 <p class="mt-3 text-sm text-gray-600">PDFs made here get a small "Created via PDFShift" badge. Send the same request from the API call tab with your own API key, even one from the <NuxtLink to="/register/" class="text-purple hover:underline">free plan</NuxtLink>, and the PDF comes out without it.</p>
                             </div>
 
+                            <p v-else-if="jsonProblem" class="mt-3 rounded-lg border border-gray-200 p-4 text-navy-700">{{ jsonProblem }}</p>
+
                             <div v-else class="mt-3 flex flex-col">
                                 <pre class="max-h-[32rem] rounded-lg bg-navy-700 p-4 text-sm text-white overflow-auto"><code>{{ tab === 'html' ? html : curl }}</code></pre>
                                 <div class="mt-3 flex flex-wrap items-center gap-3">
@@ -182,7 +184,7 @@ const enabled = config.public.jsonToPdfTool !== 'off'
 
 const API = 'https://api.pdfshift.io/v3/convert/pdf'
 const TIMEOUT_MS = 60_000
-const MAX_CHARS = 500_000
+const MAX_CHARS = 1_000_000
 const MAX_FILE_BYTES = 1_000_000
 // Without an API key, PDFShift converts documents up to 2 MB (docs/authentication)
 const MAX_HTML_BYTES = 1_900_000
@@ -212,23 +214,20 @@ const state = ref('idle')
 const textError = ref('')
 const errorText = ref('')
 const pdfUrl = ref('')
-const pages = ref(0)
-const bytes = ref(0)
+const summary = ref('')
+const fileName = ref('document.pdf')
 const copied = ref(false)
 const fileInput = ref(null)
 
 // The sample's title goes when the sample does, so it never heads the visitor's own document
 watch(text, () => { if (title.value === SAMPLE_TITLE) title.value = '' })
 
-// The HTML tab shows the document for the JSON as it is now; while the JSON has an error, the last good one stays
+// The HTML and API call tabs show the document for the JSON as it is now, or its error
 const parsed = computed(() => {
     try { return { root: parseJson(text.value) } } catch (error) { return { error: error.message } }
 })
-let lastGood = null
-const html = computed(() => {
-    if (parsed.value.root) lastGood = jsonToHtml(parsed.value.root, { title: title.value.trim() || 'JSON document', readable: labels.value === 'readable' })
-    return lastGood || ''
-})
+const jsonProblem = computed(() => text.value.trim() ? parsed.value.error || '' : 'Paste some JSON first, or open a .json file.')
+const html = computed(() => parsed.value.root ? jsonToHtml(parsed.value.root, { title: title.value.trim() || 'JSON document', readable: labels.value === 'readable', landscape: landscape.value }) : '')
 
 const options = computed(() => {
     const body = {}
@@ -256,16 +255,13 @@ const badge = computed(() => ({
     error: { text: 'Not converted', class: 'bg-gray-200 text-navy-700' }
 })[state.value])
 
-const summary = computed(() => {
-    const size = bytes.value >= 1_000_000 ? `${(bytes.value / 1_000_000).toFixed(2)} MB` : `${Math.max(1, Math.round(bytes.value / 1000))} KB`
-    return `${pages.value} ${pages.value === 1 ? 'page' : 'pages'}, ${size}, ${format.value}${landscape.value ? ' landscape' : ''}`
-})
-const fileName = computed(() => `${title.value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'document'}.pdf`)
+// Both describe the PDF on screen, so they're set when it's made and don't follow the form after that
+const describe = (paper, pageCount, size) => `${pageCount} ${pageCount === 1 ? 'page' : 'pages'}, ${size >= 1_000_000 ? `${(size / 1_000_000).toFixed(2)} MB` : `${Math.max(1, Math.round(size / 1000))} KB`}, ${paper}`
+const slug = (value) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'document'
 
 const checkText = (value) => {
-    if (!value.trim()) return 'Paste some JSON first, or open a .json file.'
     if (value.length > MAX_CHARS) return `That's ${value.length.toLocaleString('en-US')} characters, which is over the ${MAX_CHARS.toLocaleString('en-US')} limit on this page. Send it from your code with an API key instead.`
-    if (parsed.value.error) return parsed.value.error
+    if (jsonProblem.value) return jsonProblem.value
     if (new Blob([html.value]).size > MAX_HTML_BYTES) return 'This JSON produces a document over 2 MB, the maximum PDFShift will convert without an API key. Send it from your code with your own key instead, since the free plan accepts documents up to 15 MB.'
     return ''
 }
@@ -322,6 +318,8 @@ const convert = async () => {
     tab.value = 'pdf'
     state.value = 'loading'
     setPdf(null)
+    const name = `${slug(title.value)}.pdf`
+    const paper = `${format.value}${landscape.value ? ' landscape' : ''}`
 
     controller = new AbortController()
     const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
@@ -344,8 +342,9 @@ const convert = async () => {
             state.value = 'error'
             return
         }
-        bytes.value = buffer.byteLength
-        pages.value = (new TextDecoder('latin1').decode(buffer).match(/\/Type\s*\/Page[^s]/g) || []).length
+        const pageCount = (new TextDecoder('latin1').decode(buffer).match(/\/Type\s*\/Page[^s]/g) || []).length
+        summary.value = describe(paper, pageCount, buffer.byteLength)
+        fileName.value = name
         setPdf(new Blob([buffer], { type: 'application/pdf' }))
         state.value = 'done'
         track()
