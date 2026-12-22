@@ -123,6 +123,10 @@ article pre.hljs {
     @apply mt-4;
 }
 
+.articles figure {
+    @apply mt-10;
+}
+
 .articles blockquote {
     @apply mt-12 md:mt-20 bg-purple-500 px-8 md:px-16 py-6 md:py-12 rounded-lg md:rounded-xl;
 }
