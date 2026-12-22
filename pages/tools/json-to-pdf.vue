@@ -96,6 +96,7 @@
                                     <input v-model="landscape" type="checkbox" class="h-4 w-4 accent-purple shrink-0" />
                                     <span>Landscape <code class="text-sm text-gray-600">landscape</code></span>
                                 </label>
+                                <p v-if="tooWide" class="text-sm text-navy-700">{{ landscape ? 'Your list is too wide for the page, so its values split across lines.' : 'Your list is too wide for a portrait page, so its values split across lines. Landscape fits more columns.' }}</p>
                             </fieldset>
 
                             <button
@@ -229,6 +230,9 @@ const parsed = computed(() => {
 const jsonProblem = computed(() => text.value.trim() ? parsed.value.error || '' : 'Paste some JSON first, or open a .json file.')
 const html = computed(() => parsed.value.root ? jsonToHtml(parsed.value.root, { title: title.value.trim() || 'JSON document', readable: labels.value === 'readable', landscape: landscape.value }) : '')
 
+// recordTable leaves out "fits" when a list needs more room than the page has
+const tooWide = computed(() => html.value.includes('<table class="records">'))
+
 const options = computed(() => {
     const body = {}
     if (format.value !== 'A4') body.format = format.value
@@ -255,7 +259,7 @@ const badge = computed(() => ({
     error: { text: 'Not converted', class: 'bg-gray-200 text-navy-700' }
 })[state.value])
 
-// Both describe the PDF on screen, so they're set when it's made and don't follow the form after that
+// The summary and file name describe the PDF on screen, so they're set when it's made and don't follow the form after that
 const describe = (paper, pageCount, size) => `${pageCount} ${pageCount === 1 ? 'page' : 'pages'}, ${size >= 1_000_000 ? `${(size / 1_000_000).toFixed(2)} MB` : `${Math.max(1, Math.round(size / 1000))} KB`}, ${paper}`
 const slug = (value) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'document'
 
