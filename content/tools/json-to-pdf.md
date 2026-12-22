@@ -4,7 +4,7 @@ seoTitle: "JSON to PDF Converter: Numbers Print as Written | PDFShift"
 description: "Paste JSON or open a .json file and get a PDF with tables and sections. Long IDs and prices like 12.50 print as written, which JSON.parse in your code doesn't do."
 lead: "Paste JSON or open a .json file, and get it back as a PDF with tables and sections."
 date: "2026-12-18"
-dateModified: "2026-12-18"
+dateModified: "2026-12-22"
 author: "Cyril Nicodème"
 faq:
   - question: "Can I open a .JSON file?"
@@ -26,7 +26,7 @@ The converter turns your JSON into an HTML document right in your browser, so th
 | Plain values: text, numbers, `true`, `false`, `null` | A table of labels and values |
 | An object inside an object | A section with the key as its heading, smaller at each of the first three levels |
 | A list of objects | A table with a column for each key, in the order the keys first appear. An object without that key leaves its cell empty |
-| A list of plain values | The values in one cell, separated by commas, or a bulleted list when the list is the whole file |
+| A list of plain values | The values in one cell, separated by commas, or one per line when commas wouldn't keep them apart. A bulleted list when the list is the whole file |
 
 Keys print in the order they appear in your JSON. The settings only change how they're labeled and how the page is laid out. The Readable setting turns `order_id` or `orderId` into "Order id", while "Keys as in the JSON" prints them unchanged. Pick A4, Letter or Legal, and switch to Landscape when a list has more columns than a portrait page fits. Page numbers print "Page 1 of 2" in the footer.
 

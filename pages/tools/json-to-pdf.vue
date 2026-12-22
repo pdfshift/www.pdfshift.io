@@ -217,6 +217,9 @@ const bytes = ref(0)
 const copied = ref(false)
 const fileInput = ref(null)
 
+// The sample's title goes when the sample does, so it never heads the visitor's own document
+watch(text, () => { if (title.value === SAMPLE_TITLE) title.value = '' })
+
 // The HTML tab shows the document for the JSON as it is now; while the JSON has an error, the last good one stays
 const parsed = computed(() => {
     try { return { root: parseJson(text.value) } } catch (error) { return { error: error.message } }

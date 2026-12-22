@@ -17,7 +17,7 @@ export const parseJson = (text) => {
     const fail = (message, at = i) => { throw new JsonSyntaxError(message, text, at) }
     let comma = 0
     const space = () => { while (i < text.length && ' \t\n\r'.includes(text[i])) i++ }
-    const found = () => i >= text.length ? 'the end of the text' : text[i] === '/' ? 'a comment, which JSON doesn\'t allow' : `"${text[i]}"`
+    const found = () => i >= text.length ? 'the end of the text' : /^\/[/*]/.test(text.slice(i, i + 2)) ? 'a comment, which JSON doesn\'t allow' : /[\p{Z}\p{Cf}]/u.test(text[i]) ? 'a non-breaking or invisible space, which JSON doesn\'t allow (replace it with a normal space)' : `"${text[i]}"`
 
     const string = () => {
         let out = ''
@@ -26,7 +26,9 @@ export const parseJson = (text) => {
             if (i >= text.length) fail('This text in quotes never ends')
             const char = text[i]
             if (char === '"') { i++; return out }
-            if (char === '\n') fail('A line break inside quotes needs to be written as \\n')
+            if (char === '\n' || char === '\r') fail('A line break inside quotes needs to be written as \\n')
+            if (char === '\t') fail('A tab inside quotes needs to be written as \\t')
+            if (char < ' ') fail(`A control character inside quotes needs to be written as \\u${char.charCodeAt(0).toString(16).padStart(4, '0')}`)
             if (char === '\\') {
                 const next = text[i + 1]
                 const simple = { '"': '"', '\\': '\\', '/': '/', b: '\b', f: '\f', n: '\n', r: '\r', t: '\t' }
@@ -84,7 +86,7 @@ export const parseJson = (text) => {
         }
         if (char === '"') return { t: 'string', v: string() }
         if (char === '\'') fail('Text values need double quotes, not single quotes')
-        if (char === '/') fail('JSON doesn\'t allow comments')
+        if (/^\/[/*]/.test(text.slice(i, i + 2))) fail('JSON doesn\'t allow comments')
         const number = /^-?(0|[1-9]\d*)(\.\d+)?([eE][+-]?\d+)?/.exec(text.slice(i))
         if (number && number[0]) { i += number[0].length; return { t: 'number', v: number[0] } }
         for (const word of ['true', 'false', 'null']) {
@@ -102,32 +104,42 @@ export const parseJson = (text) => {
 
 const escapeHtml = (text) => text.replace(/[&<>"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[char])
 
-// "order_id", "orderId" and "order-id" all read "Order id"
-export const readableLabel = (key) => {
-    const words = key.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/[_-]+/g, ' ').trim().toLowerCase()
-    return words ? words[0].toUpperCase() + words.slice(1) : key
+// "order_id", "ORDER_ID", "orderId" and "order-id" all read "Order id". Any other key can be data (a date, an ID,
+// an email, a name like "iPhone 15 Pro"), so it prints as typed. "ID" and "OrderId" could be either: they read as
+// words only when a key beside them is code too ("CREATED_AT").
+const CODE_KEYS = [/^_+\p{L}+$/u, /^\p{Ll}+\d{0,2}(_(\p{Ll}+\d{0,2}|\p{Lu}{3,}|\d{1,2}))*$/u, /^\p{Lu}+(_\p{Lu}+)+$/u, /^\p{Ll}{3,}(-\p{Ll}+)+$/u, /^\p{Ll}{2,}\d{0,2}(?=\p{Lu})(\p{Lu}\p{Ll}+\d{0,2})*(ID|URL)?$/u]
+const EITHER = /^(\p{Lu}+|(\p{Lu}\p{Ll}+\d{0,2})+(ID|URL)?|\p{Ll}(-\p{Ll}+)+)$/u
+const isCodeKey = (key) => CODE_KEYS.some(pattern => pattern.test(key))
+const hasCodeWords = (keys) => keys.some(key => /[_-]|[\p{Ll}\d]\p{Lu}/u.test(key) && isCodeKey(key))
+export const readableLabel = (key, besideCode = false) => {
+    if (!isCodeKey(key) && !(besideCode && EITHER.test(key))) return key
+    const words = key.replace(/([\p{Ll}\d])(\p{Lu})/gu, '$1 $2').replace(/[_-]+/g, ' ').trim().toLowerCase()
+    return words[0].toUpperCase() + words.slice(1)
 }
 
 const isPlain = (node) => node.t === 'string' || node.t === 'number' || node.t === 'literal'
 const isRecordList = (node) => node.t === 'array' && node.items.length > 0 && node.items.every(item => item.t === 'object')
 
-// A value inside a table cell: plain values as written, a list of plain values joined by commas,
-// anything deeper as "key: value" lines
+// A value inside a table cell: plain values as written, a list of plain values joined by commas (one per line
+// when a value is empty or has a comma or line break of its own), anything deeper as "key: value" lines
 const cell = (node, label) => {
     if (isPlain(node)) return `<span class="${node.t}">${escapeHtml(node.v)}</span>`
     if (node.t === 'array') {
         if (!node.items.length) return '<span class="empty">none</span>'
-        if (node.items.every(isPlain)) return node.items.map(item => cell(item, label)).join(', ')
-        return node.items.map(item => `<div>${cell(item, label)}</div>`).join('')
+        if (node.items.every(item => isPlain(item) && /^[^,\n\r]+$/.test(item.v))) return node.items.map(item => cell(item, label)).join(', ')
+        return node.items.map(item => `<div>${item.v === '' ? '<span class="empty">empty</span>' : cell(item, label)}</div>`).join('')
     }
     if (!node.entries.length) return '<span class="empty">none</span>'
-    return node.entries.map(([key, value]) => `<div><span class="key">${escapeHtml(label(key))}:</span> ${cell(value, label)}</div>`).join('')
+    const besideCode = hasCodeWords(node.entries.map(([key]) => key))
+    return node.entries.map(([key, value]) => `<div><span class="key">${escapeHtml(label(key, besideCode))}:</span> ${cell(value, label)}</div>`).join('')
 }
 
 const recordTable = (node, label) => {
     const columns = []
     for (const item of node.items) for (const [key] of item.entries) if (!columns.includes(key)) columns.push(key)
-    const head = columns.map(key => `<th>${escapeHtml(label(key))}</th>`).join('')
+    if (!columns.length) return '<p class="empty">none</p>'
+    const besideCode = hasCodeWords(columns)
+    const head = columns.map(key => `<th>${escapeHtml(label(key, besideCode))}</th>`).join('')
     const rows = node.items.map(item => {
         const values = new Map(item.entries)
         return `<tr>${columns.map(key => `<td>${values.has(key) ? cell(values.get(key), label) : ''}</td>`).join('')}</tr>`
@@ -149,15 +161,16 @@ const block = (node, level, label) => {
     if (!node.entries.length) return '<p class="empty">none</p>'
     // Keys print in their JSON order: a run of plain values becomes one table of labels and values,
     // and each nested object or list becomes a section with its key as the heading
+    const besideCode = hasCodeWords(node.entries.map(([key]) => key))
     const out = []
     let run = []
     const flush = () => {
-        if (run.length) out.push(`<table class="fields"><tbody>${run.map(([key, value]) => `<tr><th>${escapeHtml(label(key))}</th><td>${cell(value, label)}</td></tr>`).join('')}</tbody></table>`)
+        if (run.length) out.push(`<table class="fields"><tbody>${run.map(([key, value]) => `<tr><th>${escapeHtml(label(key, besideCode))}</th><td>${cell(value, label)}</td></tr>`).join('')}</tbody></table>`)
         run = []
     }
     for (const [key, value] of node.entries) {
         if (isPlain(value) || (value.t === 'array' && value.items.every(isPlain))) run.push([key, value])
-        else { flush(); out.push(`<section>${heading(level, label(key))}${block(value, level + 1, label)}</section>`) }
+        else { flush(); out.push(`<section>${heading(level, label(key, besideCode))}${block(value, level + 1, label)}</section>`) }
     }
     flush()
     return out.join('\n')
@@ -177,6 +190,7 @@ table.records th { background: #f3f4f6; font-weight: 600; border-bottom: 1pt sol
 table.records tr { break-inside: avoid; }
 thead { display: table-header-group; break-inside: avoid; }
 ul { margin: 0 0 8pt; padding-left: 16pt; }
+.string { white-space: pre-wrap; }
 .number { font-variant-numeric: tabular-nums; }
 .literal, .empty { color: #57606a; font-style: italic; }
 .key { color: #57606a; }`
