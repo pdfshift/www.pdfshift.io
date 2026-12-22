@@ -82,7 +82,7 @@ Most Laravel apps reach these engines through a wrapper, so check `composer.json
 
 - **barryvdh/laravel-dompdf** (3.1.2) runs Dompdf. Everything in the Dompdf section above applies, including the three-line table fix for your flexbox rows.
 - **barryvdh/laravel-snappy** runs Snappy, so wkhtmltopdf, and you download that binary yourself and keep it on every server.
-- **spatie/laravel-pdf** (version 2) runs the driver you configure, Browsershot by default. Its other drivers are Gotenberg, Cloudflare, WeasyPrint, Dompdf and Chrome. Spatie's docs say the Browsershot, Gotenberg, Cloudflare and Chrome drivers handle grid and flexbox. They call the Dompdf driver "[ideal for simpler PDFs that don't need advanced layout features](https://spatie.be/docs/laravel-pdf/v2/introduction)."
+- **spatie/laravel-pdf** (version 2) runs the driver you configure, Browsershot by default. Its other drivers are Gotenberg, Cloudflare, WeasyPrint, Dompdf and Chrome. Spatie's docs say the Browsershot, Gotenberg, Cloudflare and Chrome drivers handle grid and flexbox. They call the Dompdf driver "[ideal for simpler PDFs that don't need advanced layout features](https://spatie.be/docs/laravel-pdf/v2/introduction)." You can also add [a PDFShift driver for Laravel](/guides/laravel-pdf/), so your Tailwind views print as they are and no browser goes on your server.
 
 ## Keep your CSS: PHP HTML to PDF with Chrome
 
