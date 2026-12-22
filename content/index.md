@@ -128,6 +128,7 @@ Flexible plans to suit your needs:
 - [PDFCrowd alternative: 250 PDFs a minute on every plan](/alternatives/pdfcrowd/)
 - [wkhtmltopdf alternative: keep your HTML, change the call](/alternatives/wkhtmltopdf/)
 - [AgentGen alternative: one HTML document, every page numbered](/alternatives/agentgen/)
+- [Adobe PDF Services alternative: HTML to PDF in one call](/alternatives/adobe-pdf-services/)
 - [FAQ](/faq/)
 
 ## Start Converting Today
