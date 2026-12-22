@@ -21,7 +21,7 @@ $api_key = 'sk_xxxxxxxxxxxx'
 
 $params = array (
     'source' => 'https://www.example.com',
-    'webhook' => 'https://enyygzdj8jy9b.x.pipedream.net/'
+    'webhook' => 'https://example.com/webhook'
 )
 
 $curl = curl_init('https://api.pdfshift.io/v3/convert/pdf');
@@ -56,7 +56,7 @@ echo 'The PDF document was generated and you will receive an event on your webho
 
 (Please note that the webhook requires a valid API key)
 
-We used Requestbin.com to generate a endpoint that will receive our POST event, but you can set your own endpoint with custom parameters.
+The webhook URL above is a placeholder: replace it with your own endpoint, with custom parameters if you need them, or with a test URL from [AnyHook](https://anyhook.net/webhook-tester).
 
 When sending the above request to PDFShift, the response will be immediate with a status code of 202 (Request accepted), with the following JSON body:
 
