@@ -4,7 +4,7 @@ seoTitle: "JSON to PDF Converter: Numbers Print as Written | PDFShift"
 description: "Paste JSON or open a .json file and get a PDF with tables and sections. Long IDs and prices like 12.50 print as written, which JSON.parse in your code doesn't do."
 lead: "Paste JSON or open a .json file, and get it back as a PDF with tables and sections."
 date: "2026-12-18"
-dateModified: "2026-12-18"
+dateModified: "2026-12-22"
 author: "Cyril Nicodème"
 faq:
   - question: "Can I open a .JSON file?"
@@ -26,9 +26,9 @@ The converter turns your JSON into an HTML document right in your browser, so th
 | Plain values: text, numbers, `true`, `false`, `null` | A table of labels and values |
 | An object inside an object | A section with the key as its heading, smaller at each of the first three levels |
 | A list of objects | A table with a column for each key, in the order the keys first appear. An object without that key leaves its cell empty |
-| A list of plain values | The values in one cell, separated by commas, or a bulleted list when the list is the whole file |
+| A list of plain values | The values in one cell, separated by commas, or one per line when a value is empty or has a comma or line break in it. A bulleted list when the list is the whole file |
 
-Keys print in the order they appear in your JSON. The settings only change how they're labeled and how the page is laid out. The Readable setting turns `order_id` or `orderId` into "Order id", while "Keys as in the JSON" prints them unchanged. Pick A4, Letter or Legal, and switch to Landscape when a list has more columns than a portrait page fits. Page numbers print "Page 1 of 2" in the footer.
+Keys print in the order they appear in your JSON. The settings only change how they're labeled and how the page is laid out. The Readable setting turns `order_id` or `orderId` into "Order id", and `total` into "Total". If an object or a list of objects has a key in any other style, like `SKU` or `vue-router`, all of its keys print as typed. "Keys as in the JSON" prints every key unchanged. Pick A4, Letter or Legal, and switch to Landscape when a list has more columns than a portrait page fits. Page numbers print "Page 1 of 2" in the footer.
 
 ::guide-figure{caption="The sample order from the box above, printed by PDFShift with an API key on December 18, 2026."}
 ![A PDF page titled Order 1234567890123456789: a table of order fields, a Customer section with a nested Address section, an Items table with columns Sku, Name, Quantity, Unit price, Total and Gift wrap, and a last table with the subtotal 49.80, shipping 0.00, tax 9.96, total 59.76 and note null.](/images/tools/json-to-pdf/sample-order-page-1.webp){width="1190" height="1684"}
