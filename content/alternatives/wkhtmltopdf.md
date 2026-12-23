@@ -101,7 +101,7 @@ $pdf = Http::withHeaders(['X-API-Key' => config('services.pdfshift.key')])
     ->body();
 ```
 
-Your Blade view doesn't change. More on calling PDFShift from PHP is in our [HTML to PDF in PHP guide](/guides/html-to-pdf-php/).
+Your Blade view doesn't change. If you'd rather call `Pdf::view()` and queue your PDFs, add [our driver for spatie/laravel-pdf](/guides/laravel-pdf/). More on calling PDFShift from PHP is in our [HTML to PDF in PHP guide](/guides/html-to-pdf-php/).
 
 ### Python, with pdfkit
 
