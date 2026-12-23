@@ -126,7 +126,7 @@ Flexible plans to suit your needs:
 - [Cloudflare Browser Rendering alternative for PDFs](/alternatives/cloudflare/)
 - [PrinceXML alternative: print HTML in a real browser](/alternatives/prince/)
 - [Browserless alternative for PDFs: EU hosting and HIPAA mode](/alternatives/browserless/)
-- [PDF.co alternative for HTML to PDF: billed per file, not per page](/alternatives/pdf-co/)
+- [PDF.co alternative for HTML to PDF: 2,500 PDFs for $24](/alternatives/pdf-co/)
 - [PDFCrowd alternative: 250 PDFs a minute on every plan](/alternatives/pdfcrowd/)
 - [wkhtmltopdf alternative: keep your HTML, change the call](/alternatives/wkhtmltopdf/)
 - [AgentGen alternative: one HTML document, every page numbered](/alternatives/agentgen/)

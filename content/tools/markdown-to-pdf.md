@@ -1,6 +1,6 @@
 ---
 title: "Markdown to PDF converter"
-seoTitle: "Markdown to PDF Converter: Free, with Page Numbers | PDFShift"
+seoTitle: "Markdown to PDF Converter: Free, Page Numbers | PDFShift"
 description: "Paste Markdown or open a .md file and get a PDF back, with page numbers and your page size. See the HTML it becomes and the API call that makes the same PDF."
 lead: "Paste Markdown or open a .md file, and get it back as a PDF."
 date: "2026-12-05"
