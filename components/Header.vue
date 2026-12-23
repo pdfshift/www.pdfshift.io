@@ -1,7 +1,7 @@
 <template>
-    <header class="w-full max-w-7xl -translate-x-1/2 left-1/2 z-20 pt-4" :class="{
-            '': !scrolled,
-            '-scrolled px-4 sm:px-16 lg:px-32 xl:px-48': scrolled,
+    <header class="max-w-7xl -translate-x-1/2 left-1/2 z-20 pt-4" :class="{
+            'w-[calc(100%-2rem)] sm:w-[calc(100%-4rem)]': !scrolled,
+            '-scrolled w-full px-4 sm:px-16 lg:px-32 xl:px-48': scrolled,
             'fixed transition-all duration-700': !props.fixed,
             'absolute': props.fixed
         }">

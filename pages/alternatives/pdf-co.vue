@@ -116,23 +116,20 @@ useHead({
 </script>
 
 <style scoped>
-/* Same rule as PR #75 (assets/css/main.css): give table cells room on phones so the price table scrolls instead of stacking words. Drop it once #75 is merged. */
-@media (max-width: 767px) {
-    .articles :deep(th),
-    .articles :deep(td) {
-        min-width: 10rem;
-    }
+/* The price table has three short columns: show it as a real table so it fills the text column, and let it wrap on phones so PDF.co's prices show without scrolling */
+.articles :deep(table:has(th:nth-child(3))) {
+    display: table;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
 }
-
-/* The price table has five columns: on wide screens let its headers wrap and tighten the cell padding so every column fits the text column, with no hidden scroll */
-@media (min-width: 768px) {
-    .articles :deep(table:has(th:nth-child(5)) th) {
+@media (max-width: 767px) {
+    .articles :deep(table:has(th:nth-child(3)) th),
+    .articles :deep(table:has(th:nth-child(3)) td) {
+        min-width: 0;
         white-space: normal;
-    }
-    .articles :deep(table:has(th:nth-child(5)) th),
-    .articles :deep(table:has(th:nth-child(5)) td) {
-        padding-left: 0.75rem;
-        padding-right: 0.75rem;
+        padding-left: 0.625rem;
+        padding-right: 0.625rem;
     }
 }
 </style>

@@ -2,7 +2,7 @@
 title: "Best PDF Generation APIs, From Our Own Test Runs"
 description: "Which PDF generation API should you pick? What came back when we sent our test pages to DocRaptor, Gotenberg, Browserless, PDF.co and others, next to PDFShift."
 date: "2026-12-02"
-dateModified: "2026-12-02"
+dateModified: "2026-12-23"
 author: "Cyril Nicodème"
 ---
 
@@ -108,7 +108,7 @@ Most of what people bolt onto a PDF pipeline after the render is a parameter on 
 
 ## How do these APIs bill a document?
 
-The billing unit decides the bill more than the price list does. A PDFShift credit covers up to 5 MB of output, so a 3-page invoice or a 9-page one is 1 credit. On PDF.co our 3-page invoice cost 27 credits and a 9-page version 81. PDFCrowd charges 1 credit per 0.5 MB of output. CraftMyPDF counts 1 credit per PDF whatever its pages, and Carbone counts per 1 MB of data. Nutrient charges $37.50 per 1,000 HTML-to-PDF operations, after $5 of free usage a month. Api2Pdf bills $1 a month plus bandwidth and seconds of compute.
+The billing unit decides the bill more than the price list does. A PDFShift credit covers up to 5 MB of output, so a 3-page invoice or a 9-page one is 1 credit. PDF.co charges 25 credits a call, and our 3-page and 9-page invoices cost 25 each. PDFCrowd charges 1 credit per 0.5 MB of output. CraftMyPDF counts 1 credit per PDF whatever its pages, and Carbone counts per 1 MB of data. Nutrient charges $37.50 per 1,000 HTML-to-PDF operations, after $5 of free usage a month. Api2Pdf bills $1 a month plus bandwidth and seconds of compute.
 
 PDFShift's free plan is 50 credits a month with no card, and paid plans start at $9 for 500 credits. The [PDF generator API page](/pdf-generator-api/) has our prices next to other APIs from 500 to 500,000 PDFs a month.
 

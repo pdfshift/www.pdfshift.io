@@ -1,8 +1,8 @@
 ---
-title: "AgentGen Alternative: One HTML Document, Every Page Numbered"
+title: "AgentGen Alternative: One HTML Document, Numbered Pages"
 description: "Send PDFShift one HTML document, get a multi-page PDF with Page N of M on each page. Links, images, MCP and pricing next to AgentGen's."
 date: "2026-12-09"
-dateModified: "2026-12-09"
+dateModified: "2026-12-23"
 author: "Cyril Nicodème"
 faq:
   - question: "Is AgentGen free?"
@@ -93,7 +93,7 @@ Our users give us [4.8 stars from 65 reviews](https://www.capterra.com/p/184246/
 - [DocRaptor](/alternatives/docraptor/) suits print layouts written for its Prince engine.
 - [PDFMonkey](/alternatives/pdfmonkey/) suits teams that keep Liquid templates inside PDFMonkey and send it data.
 - [Gotenberg](/alternatives/gotenberg/) suits you if you'd rather run a free Chromium container on your own servers.
-- [PDF.co](/alternatives/pdf-co/) suits jobs beyond HTML to PDF, like OCR and data extraction. It bills HTML to PDF by the page.
+- [PDF.co](/alternatives/pdf-co/) suits jobs beyond HTML to PDF, like OCR and data extraction. It charges 25 credits for every HTML to PDF call.
 - [Browserless](/alternatives/browserless/) suits scripting a whole hosted browser, for scraping or agents that browse.
 - Api2Pdf suits you if you also convert Office files, since it runs LibreOffice next to Chrome.
 - PDF Generator API, CraftMyPDF and APITemplate are template-editor tools, for teams where non-developers edit the layout.

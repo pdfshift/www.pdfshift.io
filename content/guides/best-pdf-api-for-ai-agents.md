@@ -2,7 +2,7 @@
 title: "Best PDF generation APIs an AI agent can call"
 description: "Nine PDF generation APIs checked from an AI agent's side: hosted MCP server, registry listing, llms.txt, one-call output, free plan and price."
 date: "2026-11-06"
-dateModified: "2026-12-15"
+dateModified: "2026-12-23"
 author: "Cyril Nicodème"
 ---
 
@@ -144,15 +144,15 @@ DocRaptor renders with Prince, not a browser. A conversion that takes longer tha
 
 **Best for:** companies already on Adobe that need its wider PDF toolkit.
 
-[Adobe's API](/alternatives/adobe-pdf-services/) creates PDFs from HTML, Office files and images. For static HTML, the input is a zip file with an `index.html` at the top and its images and CSS next to it. The flow is upload, submit a job, then fetch the result: three calls where PDFShift takes one.
+[Adobe's API](/alternatives/adobe-pdf-services/) creates PDFs from HTML, Office files and images. For static HTML, the input is a zip file with an `index.html` at the top and its images and CSS next to it. The flow is upload, submit a job, then fetch the result. With the access token, the upload link and the status check, a first PDF takes six requests, where PDFShift takes one.
 
-::guide-figure{caption="Requests an agent makes for one PDF from static HTML. From each API's docs, November 6, 2026."}
+::guide-figure{caption="Requests an agent makes for one PDF from static HTML. From each API's docs, December 21, 2026."}
 <svg viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="agents-flow-title agents-flow-desc" style="max-width:560px;min-width:460px;display:block;margin:0 auto" font-family="DM Sans, sans-serif">
-<title id="agents-flow-title">One request with PDFShift, three with Adobe PDF Services</title>
-<desc id="agents-flow-desc">PDFShift: the agent sends one POST to /v3/convert/pdf with the HTML and gets the PDF back. Adobe PDF Services: the agent uploads a zip of the HTML, submits a job, then fetches the job result to get the PDF.</desc>
+<title id="agents-flow-title">One request with PDFShift, six in three steps with Adobe PDF Services</title>
+<desc id="agents-flow-desc">PDFShift: the agent sends one POST to /v3/convert/pdf with the HTML and gets the PDF back. Adobe PDF Services: the agent uploads a zip of the HTML, submits a job, then fetches the job result to get the PDF. With the access token, the upload link and the status check, a first PDF takes six requests.</desc>
 <g font-size="14" fill="#0A0C3D" font-weight="500">
 <text x="0" y="22">PDFShift: 1 request</text>
-<text x="0" y="122">Adobe PDF Services: 3 requests</text>
+<text x="0" y="122">Adobe PDF Services: 3 steps, 6 requests</text>
 </g>
 <g fill="rgba(108, 71, 255, 0.1)" stroke="#6C47FF">
 <rect x="0" y="36" width="250" height="44" rx="8"/>

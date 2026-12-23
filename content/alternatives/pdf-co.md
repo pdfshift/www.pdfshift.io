@@ -1,8 +1,8 @@
 ---
-title: "PDF.co Alternative for HTML to PDF: Billed Per File"
-description: "PDF.co bills HTML to PDF at 9 credits a page. 2,500 three-page invoices a month need its $49.99 plan; on PDFShift they fit the $24 plan."
+title: "PDF.co Alternative for HTML to PDF: 2,500 PDFs for $24"
+description: "2,500 PDFs a month fit PDFShift's $24 plan. PDF.co charges 25 credits for each HTML to PDF call, so the same 2,500 need its $49.99 plan."
 date: "2026-11-28"
-dateModified: "2026-11-28"
+dateModified: "2026-12-23"
 author: "Cyril Nicodème"
 faq:
   - question: "What does PDF.co's own comparison say about PDFShift?"
@@ -11,13 +11,15 @@ faq:
     answer: "No. PDF.co's docs for the endpoint say there's no option to disable JavaScript on the raw HTML you send. On PDFShift, send disable_javascript: true and the page renders without running its scripts."
 ---
 
-PDFShift bills a PDF as one credit up to 5 MB, whether it has one page or forty. PDF.co bills HTML to PDF by the page, 9 credits each. So count your pages before you compare plans: 2,500 three-page invoices a month fit our $24 plan, and on PDF.co they need the $49.99 Business 1 plan.
+On PDFShift, you get 2,500 PDFs per month with our $24 plan. One credit covers a PDF of up to 5 MB, whether it has one page or forty. PDF.co charges 25 credits for every HTML to PDF call, so its $24.99 Personal plan covers 1,480 PDFs a month. To get 2,500 PDFs, you'd need to upgrade to their $49.99 Business 1 plan.
 
-## One invoice: 1 credit on PDFShift, 27 on PDF.co
+## One invoice: 1 credit on PDFShift, 25 on PDF.co
 
-Our test invoice has 75 rows on A4, a header with the date and title, and a "Page N of M" footer. It comes out at 3 pages. We sent it to PDF.co's `/v1/pdf/convert/from/html` three times on November 28, 2026, and each response said `"credits": 27`. Then we repeated the rows four times to make a 9-page invoice, and PDF.co charged 81 credits on each of three calls.
+Our test invoice has 75 rows on A4, a header with the date and title, and a "Page N of M" footer. It comes out at 3 pages. We also made a 9-page version by repeating the rows four times. On December 23, 2026, we sent each one to PDF.co's `/v1/pdf/convert/from/html` three times, and all six responses said `"credits": 25`. On PDFShift, each invoice cost 1 credit, because even the 9-page PDF was only 62 KB, far below the 5 MB that one credit covers.
 
-On PDFShift, both cost 1 credit, and the 9-page PDF was only 185 KB. Both APIs render with Chromium, and the PDFs matched: 3 pages, rows 1 to 33 on page 1, "Page 1 of 3" at the bottom. Same pages, different bill.
+If you signed up for PDF.co a while ago, check your credits. PDF.co used to charge 9 credits per page, and the same two invoices cost us 27 and 81 credits on November 28. The new rate is the same for any length, so a one-page receipt that used to cost 9 credits now costs 25. The plans still hold the same number of credits, which means the $9.99 Basic plan went from 1,833 one-page PDFs a month to 660.
+
+Both APIs render with Chromium, and the PDFs matched: 3 pages, rows 1 to 33 on page 1, "Page 1 of 3" at the bottom.
 
 <figure>
 <div style="display:flex;flex-direction:column;gap:16px;margin:8px 0">
@@ -26,26 +28,26 @@ On PDFShift, both cost 1 credit, and the 9-page PDF was only 185 KB. Both APIs r
 <img src="/images/alternatives/pdf-co-test-pdfshift-3-pages.png" width="1132" height="514" alt="The 3 pages of the test invoice made by PDFShift, side by side. Page 1 holds rows 1 to 33, page 2 continues the table, page 3 holds the last rows and the total." loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px">
 </div>
 <div style="border:1px solid #DBE4F2;background:#FFFFFF;border-radius:12px;padding:16px 18px">
-<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;margin-bottom:10px"><span style="font-weight:700">PDF.co</span><span>3 pages × 9 = <strong>27 credits</strong>, about $0.018 on Personal ($24.99)</span></div>
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;margin-bottom:10px"><span style="font-weight:700">PDF.co</span><span>1 call = <strong>25 credits</strong>, about $0.017 on Personal ($24.99)</span></div>
 <img src="/images/alternatives/pdf-co-test-pdfco-3-pages.png" width="1132" height="514" alt="The 3 pages of the same invoice made by PDF.co, side by side, with the same table rows on each page as the PDFShift version." loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px">
 </div>
 </div>
-<figcaption>The same 3-page invoice from each API. Cost per invoice is the plan's monthly price over the invoices its credits cover: 2,500 on our $24 plan, 1,370 on PDF.co's Personal plan (37,000 credits). Our tests: PDF.co on November 28, 2026, PDFShift on December 2, 2026.</figcaption>
+<figcaption>The same 3-page invoice from each API. Cost per invoice is the plan's monthly price over the invoices its credits cover: 2,500 on our $24 plan, 1,480 on PDF.co's Personal plan (37,000 credits). We made the PDFs on November 28 (PDF.co) and December 2, 2026 (PDFShift), and checked the credits on both on December 23, 2026.</figcaption>
 </figure>
 
 ## The same volume on each price list
 
-Monthly prices on November 28, 2026. Each PDF.co cell is the smallest plan with enough credits for that many documents.
+Monthly prices on December 23, 2026. For PDF.co, we list the smallest plan with enough credits for that many PDFs, at 25 credits each.
 
-| Documents a month | PDFShift, any length up to 5 MB | PDF.co, 1 page each | PDF.co, 3 pages each | PDF.co, 9 pages each |
-|---|---|---|---|---|
-| 500 | **$9** (500 credits) | $9.99 Basic (4,500 of 16,500 credits) | $9.99 Basic (13,500) | $49.99 Business 1 (40,500 of 80,500) |
-| 1,000 | **$24** (2,500 credits) | $9.99 Basic (9,000) | $24.99 Personal (27,000 of 37,000) | $99.99 Business 2 (81,000 of 159,850) |
-| 2,500 | **$24** (2,500 credits) | $24.99 Personal (22,500) | $49.99 Business 1 (67,500) | $299.99 Business 3 (202,500 of 483,000) |
-| 5,000 | **$39** (5,000 credits) | $49.99 Business 1 (45,000) | $99.99 Business 2 (135,000) | $299.99 Business 3 (405,000) |
-| 25,000 | **$99** (25,000 credits) | $299.99 Business 3 (225,000) | Custom (675,000 credits) | Custom (2,025,000 credits) |
+| PDFs a month | PDFShift, up to 5 MB each | PDF.co, any page count |
+|---|---|---|
+| 500 | **$9** (500 credits) | $9.99 Basic (12,500 of 16,500 credits) |
+| 1,000 | **$24** (2,500 credits) | $24.99 Personal (25,000 of 37,000) |
+| 2,500 | **$24** (2,500 credits) | $49.99 Business 1 (62,500 of 80,500) |
+| 5,000 | **$39** (5,000 credits) | $99.99 Business 2 (125,000 of 159,850) |
+| 25,000 | **$99** (25,000 credits) | Custom (625,000 credits) |
 
-Above 500,000 credits a month, PDF.co's pricing page asks you to get in touch. Pay yearly and PDFShift costs 10 times the monthly price, so two months are free; PDF.co's annual plans are about 10% off.
+Business 3, at $299.99 a month, holds 483,000 credits, enough for 19,320 PDFs. Above that, PDF.co's pricing page asks you to get in touch. Pay yearly and PDFShift costs 10 times the monthly price, so two months are free; PDF.co's annual plans are about 10% off.
 
 ## Field by field: PDF.co to PDFShift
 
@@ -86,7 +88,7 @@ curl https://api.pdfshift.io/v3/convert/pdf \
 
 ## What comes back
 
-PDFShift answers with the PDF itself, and we don't keep a copy. Want a link instead? Send `filename` and the file stays on S3 in Paris for 2 days, or send `s3_destination` and it goes straight to your own bucket. We're a French company, and every conversion runs on our servers at OVH in Gravelines and Strasbourg, France. On paid plans a conversion gets 100 seconds by default, and up to 15 minutes on request.
+PDFShift answers with the PDF itself, and we don't keep a copy. Want a link instead? Send `filename` and the file stays on S3 in Paris for 2 days, or send `s3_destination` and it goes straight to your own bucket. We're a French company, and every conversion runs on our servers at OVH in Gravelines and Strasbourg, France. On paid plans a conversion can run up to 15 minutes on request.
 
 PDF.co answers with JSON: the page count, the credits used and a link to the PDF in its temporary storage, so your code makes a second request to download it. In our test, that link pointed to an Amazon S3 bucket in us-west-2, in Oregon. It lasts 60 minutes on Basic, Personal and Business 1, and 1,440 minutes on Business 2 and 3. A sync request that runs past 30 seconds fails, and async jobs get up to 3 minutes.
 
