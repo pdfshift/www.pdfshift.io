@@ -204,6 +204,8 @@ res.EnsureSuccessStatusCode();
 return File(await res.Content.ReadAsByteArrayAsync(), "application/pdf", "report.pdf");
 ```
 
+If many of your controllers return `ViewAsPdf`, you don't have to rewrite each one like this. [One class makes Rotativa print through PDFShift](/alternatives/rotativa/), and its page shows where your `CustomSwitches` flags go.
+
 DinkToPdf moves the same way. The paper and margins in its `GlobalSettings` and the footer and delay in its `ObjectSettings` become the same JSON fields.
 
 <div role="img" aria-label="What runs on your server after the move: your app and its HTML templates stay; the Snappy, pdfkit, wicked_pdf or Rotativa wrapper, the wkhtmltopdf 0.12.6 binary, and Qt 4 with its 2012 WebKit go; one HTTPS POST to PDFShift, which runs Chromium for you, is new." style="margin:24px 0;padding:20px 24px;border:1px solid #DBE4F2;border-radius:12px;background:#FFFFFF">

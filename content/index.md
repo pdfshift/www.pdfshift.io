@@ -131,6 +131,7 @@ Flexible plans to suit your needs:
 - [wkhtmltopdf alternative: keep your HTML, change the call](/alternatives/wkhtmltopdf/)
 - [AgentGen alternative: one HTML document, every page numbered](/alternatives/agentgen/)
 - [Adobe PDF Services alternative: HTML to PDF in one call](/alternatives/adobe-pdf-services/)
+- [Rotativa alternative: ViewAsPdf without wkhtmltopdf](/alternatives/rotativa/)
 - [FAQ](/faq/)
 
 ## Start Converting Today
