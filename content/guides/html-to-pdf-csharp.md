@@ -8,7 +8,7 @@ faq:
   - question: "Is there a free HTML to PDF library for C#?"
     answer: "Yes. PuppeteerSharp and Playwright for .NET are both MIT licensed and print modern HTML and CSS through Chromium. HtmlRenderer.PdfSharp is free too, but it supports HTML 4.01 and CSS level 2, so flexbox and grid layouts won't come out right."
   - question: "How do I convert a .cshtml Razor view to PDF?"
-    answer: "Render the view to an HTML string first, then convert that string. For Razor components, ASP.NET Core's HtmlRenderer class (not the HtmlRenderer.PdfSharp package) renders a component to HTML outside of an HTTP request. Pass the string as the source in any of the snippets on this page."
+    answer: "Render the view to an HTML string first, then convert that string. For Razor components, ASP.NET Core's HtmlRenderer class (not the HtmlRenderer.PdfSharp package) renders a component to HTML outside of an HTTP request. Pass the string as the source in any of the snippets on this page. If your app already uses Rotativa.AspNetCore, one class sends its rendered views to PDFShift for you."
   - question: "How do I add a watermark to a PDF in C#?"
     answer: "With PDFShift, add a watermark object (text or an image) to the same request that converts your HTML. Our C# watermark guide has the full HttpClient code."
 ---
@@ -160,7 +160,7 @@ Yes. PuppeteerSharp and Playwright for .NET are both MIT licensed and print mode
 
 ### How do I convert a .cshtml Razor view to PDF?
 
-Render the view to an HTML string first, then convert that string. For Razor components, ASP.NET Core's `HtmlRenderer` class (not the HtmlRenderer.PdfSharp package) renders a component to HTML outside of an HTTP request. Pass the string as the `source` in any of the snippets on this page.
+Render the view to an HTML string first, then convert that string. For Razor components, ASP.NET Core's `HtmlRenderer` class (not the HtmlRenderer.PdfSharp package) renders a component to HTML outside of an HTTP request. Pass the string as the `source` in any of the snippets on this page. If your app already uses Rotativa.AspNetCore, [one class sends its rendered views to PDFShift](/alternatives/rotativa/) for you.
 
 ### How do I add a watermark to a PDF in C#?
 
