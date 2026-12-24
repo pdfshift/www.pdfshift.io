@@ -87,3 +87,20 @@ useHead({
     ]
 })
 </script>
+
+<style scoped>
+/* Six columns: tighter cells leave room for the two longest answers. */
+@media (min-width: 768px) {
+    .articles :deep(th), .articles :deep(td) {
+        @apply px-2.5;
+    }
+
+    .articles :deep(td:nth-child(3)) {
+        min-width: 6.25rem;
+    }
+
+    .articles :deep(td:last-child) {
+        min-width: 6rem;
+    }
+}
+</style>
