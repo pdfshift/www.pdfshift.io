@@ -11,6 +11,8 @@ import go from 'highlight.js/lib/languages/go';
 import java from 'highlight.js/lib/languages/java';
 import json from 'highlight.js/lib/languages/json';
 import xml from 'highlight.js/lib/languages/xml';
+import sql from 'highlight.js/lib/languages/sql';
+import typescript from 'highlight.js/lib/languages/typescript';
 
 import 'highlight.js/styles/night-owl.min.css'
 
@@ -25,6 +27,8 @@ hljs.registerLanguage('go', go);
 hljs.registerLanguage('java', java);
 hljs.registerLanguage('json', json);
 hljs.registerLanguage('html', xml);
+hljs.registerLanguage('sql', sql);
+hljs.registerLanguage('typescript', typescript);
 
 
 export default function (str, language) {

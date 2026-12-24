@@ -112,8 +112,8 @@ pre code .line { display: block }
     cursor: pointer
 }
 
-/* On phones, wrap long lines so the copy button never covers code that would otherwise scroll under it. */
-@media (max-width: 640px) {
+/* On narrow screens, wrap long lines so the copy button never covers code that would otherwise scroll under it. */
+@media (max-width: 767px) {
     .prose-pre-wrap pre {
         white-space: pre-wrap;
         overflow-wrap: anywhere;

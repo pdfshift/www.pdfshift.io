@@ -87,3 +87,10 @@ useHead({
     ]
 })
 </script>
+
+<style scoped>
+/* Room for "No, it's an image" in the "Real text" column. */
+.articles :deep(td:nth-child(3)) {
+    min-width: 8rem;
+}
+</style>
