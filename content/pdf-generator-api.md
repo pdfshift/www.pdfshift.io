@@ -90,7 +90,7 @@ Invoice runs onto a second page? [Our multi-page invoice guide](/guides/invoice-
 
 ### Templates in a visual editor, or your own HTML?
 
-We render the HTML and CSS you already have, with a current Chromium. Most of the other PDF generator APIs you'll find in a search work the opposite way: you rebuild the template in their visual editor, then fill it with JSON. If your developers own the layout, that's a second copy of every template, in another company's editor, to keep in sync. Rather keep templates with us? Store them as HTML through the API and send only the data each time.
+We render the HTML and CSS you already have, with Chromium 142 or newer. Most of the other PDF generator APIs you'll find in a search work the opposite way: you rebuild the template in their visual editor, then fill it with JSON. If your developers own the layout, that's a second copy of every template, in another company's editor, to keep in sync. Rather keep templates with us? Store them as HTML through the API and send only the data each time.
 
 ## PDF generation API comparison: what 500 to 500,000 PDFs a month cost
 
