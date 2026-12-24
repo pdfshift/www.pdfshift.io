@@ -36,7 +36,7 @@ This behavior is not compliant with HIPAA.
 
 By setting the `is_hipaa` parameter to `true`, we will ensure that any document generated are **NOT** stored on our servers.
 
-`filename` and `webhook` parameter can still be made under the `is_hippa: true` parameter if you also provide a `s3_destination`. In that case, the document will be stored on **your S3 storage** and not on ours, making full compliance of our HIPAA policy.
+`filename` and `webhook` parameter can still be made under the `is_hipaa: true` parameter if you also provide a `s3_destination`. In that case, the document will be stored on **your S3 storage** and not on ours, making full compliance of our HIPAA policy.
 
 ## Contact Us:
 
