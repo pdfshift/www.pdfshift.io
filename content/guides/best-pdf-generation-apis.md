@@ -72,7 +72,7 @@ curl https://api.pdfshift.io/v3/convert/pdf \
 
 ## Should your template live in your code or in a vendor's editor?
 
-A second group of APIs has you build the template in their editor or in a Word or Google Docs file, then send JSON to fill it in.
+A second group of APIs has you build the template in their editor or in a Word or Google Docs file, then send JSON to fill it in. We compare more of them in our guide to [document generation APIs](/guides/best-document-generation-apis/). In a test there, we put a 60-item contract into a PDF form with ten rows, and only ten items fit.
 
 - **PDFMonkey** templates are HTML and CSS with Liquid tags, kept in its app. Generation is asynchronous: you poll or take a webhook. Its free plan covers 20 documents a month. If you're leaving it, our [PDFMonkey alternative page](/alternatives/pdfmonkey/) shows how a Liquid template moves into your own code.
 - **CraftMyPDF** has a drag-and-drop editor and a REST API, with 50 PDFs a month and 3 templates on its free plan.
