@@ -173,6 +173,7 @@ const integrations = [
     { name: 'Clay', description: 'Generate personalized PDFs from your Clay workflow data.', icon: '/images/agents/clay.png', iconClass: 'clay-icon', imageClass: '!h-6 !w-7', href: '/agents/clay/' },
     { name: 'Make', description: 'Generate PDFs automatically from your Make scenarios.', icon: '/images/agents/make.svg', href: '/agents/make/' },
     { name: 'Bubble', description: 'Add automated PDF generation to your Bubble applications.', icon: '/images/agents/bubble.svg', href: '/agents/bubble/' },
+    { name: 'Bolt', description: 'Add a Download PDF button to your Bolt app with one prompt.', icon: '/images/agents/bolt.svg', href: '/agents/bolt/' },
     { name: 'FlowMattic', description: 'Generate PDFs automatically from your WordPress workflows.', icon: '/images/agents/flowmattic.png', href: '/agents/flowmattic/' },
     { name: 'Zapier', description: 'Create Zaps that generate PDFs from your triggers and data.', icon: '/images/agents/zapier.png', href: '/agents/zapier/' },
     { name: 'Power Automate', description: 'Turn HTML from your cloud flows into PDFs with one HTTP action.', icon: '/images/agents/power-automate.svg', href: '/agents/power-automate/' },

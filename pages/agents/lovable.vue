@@ -111,6 +111,8 @@
                     <p>
                         That HTML becomes the <code>source</code> passed to PDFShift.<br />
                         Inline your CSS so the document renders exactly as you expect.
+                        A sheet of A4 is narrower than a laptop screen, so a responsive design can switch to its phone layout in the PDF.
+                        The prompt in our <NuxtLink class="underline" to="/agents/bolt/">Bolt guide</NuxtLink> has a line you can copy to keep the desktop layout instead.
                     </p>
                 </div>
 
