@@ -10,6 +10,7 @@
     "gen:llms": "node scripts/gen-llms.mjs",
     "check:links": "node scripts/check-links.mjs",
     "check:sitemap": "node scripts/check-sitemap.mjs",
+    "check:text": "node scripts/check-page-text.mjs",
     "check:json-to-pdf": "node scripts/check-json-to-pdf.mjs",
     "postinstall": "nuxt prepare"
   },
