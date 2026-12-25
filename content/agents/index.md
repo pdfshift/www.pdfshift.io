@@ -25,6 +25,7 @@ Connect PDFShift with your favorite tools and start automating PDF generation to
 - [Clay](/agents/clay/): Generate personalized PDFs from your Clay workflow data.
 - [Make](/agents/make/): Generate PDFs automatically from your Make scenarios.
 - [Bubble](/agents/bubble/): Add automated PDF generation to your Bubble applications.
+- [Bolt](/agents/bolt/): Add a Download PDF button to your Bolt app with one prompt.
 - [FlowMattic](/agents/flowmattic/): Generate PDFs automatically from your WordPress workflows.
 - [Zapier](/agents/zapier/): Create Zaps that generate PDFs from your triggers and data.
 - [Power Automate](/agents/power-automate/): Turn HTML from your cloud flows into PDFs with one HTTP action.
