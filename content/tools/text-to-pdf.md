@@ -87,4 +87,4 @@ logs/deploy-2026-12-06.pdf: 13,331 bytes
 logs/deploy-2026-12-07.pdf: 12,728 bytes
 ```
 
-Both logs came back as one-page PDFs, with the `<timeout after 10 s>` line printed as text. For text with headings, lists and tables, the [Markdown to PDF converter](/tools/markdown-to-pdf/) is the better fit. If an agent writes the text, it can make the PDF itself through our [MCP server](/agents/mcp/). To run the script, [create a free account](/register/) for your API key: the free plan gives you 50 credits a month, and you don't need a credit card.
+Both logs came back as one-page PDFs, with the `<timeout after 10 s>` line printed as text. For text with headings, lists and tables, the [Markdown to PDF converter](/tools/markdown-to-pdf/) is the better fit. For JSON, the [JSON to PDF converter](/tools/json-to-pdf/) prints your data as tables and sections. If an agent writes the text, it can make the PDF itself through our [MCP server](/agents/mcp/). To run the script, [create a free account](/register/) for your API key: the free plan gives you 50 credits a month, and you don't need a credit card.

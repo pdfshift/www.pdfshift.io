@@ -170,7 +170,7 @@ def send_batch(invoices):
         return [c.exception() for c in calls if c.exception()]
 ```
 
-If your invoices already sit in a job queue (BullMQ, SQS, Celery), set its worker to the same rate, 4 jobs a second, and call `queuePdf` from the job.
+If your invoices already sit in a job queue (BullMQ, SQS, Celery), set its worker to the same rate, 4 jobs a second, and call `queuePdf` from the job. In Laravel, `saveQueued()` with our [driver for spatie/laravel-pdf](/guides/laravel-pdf/) makes the PDF on your queue worker.
 
 Here's a month-end run of 10,000 one-page invoices, worked through:
 

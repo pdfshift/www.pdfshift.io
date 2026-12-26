@@ -193,11 +193,10 @@
                         </div>
                         <p class="p -small text-navy-700 text-center text-balance max-w-5xl mx-auto mt-12">
                             New on PDFShift:
-                            free tools to convert <NuxtLink to="/tools/markdown-to-pdf/" class="font-medium text-purple hover:underline">Markdown to PDF</NuxtLink>
-                            and <NuxtLink to="/tools/text-to-pdf/" class="font-medium text-purple hover:underline">text to PDF</NuxtLink>,
-                            a guide to <NuxtLink to="/guides/html-to-pdf-page-breaks/" class="font-medium text-purple hover:underline">page breaks in HTML to PDF</NuxtLink>,
-                            <NuxtLink to="/agents/power-automate/" class="font-medium text-purple hover:underline">HTML to PDF in Power Automate</NuxtLink>
-                            and <NuxtLink to="/pdf-generator-api/" class="font-medium text-purple hover:underline">PDF generator API prices</NuxtLink>
+                            a free <NuxtLink to="/tools/json-to-pdf/" class="font-medium text-purple hover:underline">JSON to PDF converter</NuxtLink>,
+                            a guide to <NuxtLink to="/guides/laravel-pdf/" class="font-medium text-purple hover:underline">Laravel PDFs without Chrome on your server</NuxtLink>,
+                            a <NuxtLink to="/alternatives/rotativa/" class="font-medium text-purple hover:underline">Rotativa alternative</NuxtLink> for ASP.NET Core
+                            and an <NuxtLink to="/alternatives/adobe-pdf-services/" class="font-medium text-purple hover:underline">Adobe PDF Services alternative</NuxtLink>
                         </p>
                         <section class="mt-16 lg:mt-20 bg-gradient-to-r from-purple-700 to-purple-900 rounded-2xl p-8 lg:p-16 max-w-5xl mx-auto -mb-8 lg:-mb-20 relative flex items-center gap-24">
                             <div>
