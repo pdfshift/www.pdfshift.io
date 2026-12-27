@@ -95,7 +95,7 @@ Your app might build something like this:
 </html>
 ```
 
-That HTML becomes the `source` passed to PDFShift. Inline your CSS so the document renders exactly as you expect.
+That HTML becomes the `source` passed to PDFShift. Inline your CSS so the document renders exactly as you expect. A sheet of A4 is narrower than a laptop screen, so a responsive design can switch to its phone layout in the PDF. The prompt in our [Bolt guide](/agents/bolt/) has a line you can copy to keep the desktop layout instead.
 
 ### 5. Download the PDF
 
