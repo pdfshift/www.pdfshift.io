@@ -170,6 +170,7 @@ const integrations = [
     { name: 'N8N', description: 'Generate PDFs automatically from your N8N workflows.', icon: '/images/agents/n8n.svg', href: '/agents/n8n/' },
     { name: 'Lovable', description: 'Add secure, server-side PDF export to your Lovable app in one prompt.', icon: '/images/agents/lovable.svg', href: '/agents/lovable/' },
     { name: 'Base44', description: 'Connect PDFShift from its OpenAPI spec or a backend function in Base44.', icon: '/images/agents/base44.svg', href: '/agents/base44/' },
+    { name: 'Supabase', description: 'Give each user a PDF of their own data from a Supabase Edge Function.', icon: '/images/agents/supabase.svg', href: '/agents/supabase/' },
     { name: 'Clay', description: 'Generate personalized PDFs from your Clay workflow data.', icon: '/images/agents/clay.png', iconClass: 'clay-icon', imageClass: '!h-6 !w-7', href: '/agents/clay/' },
     { name: 'Make', description: 'Generate PDFs automatically from your Make scenarios.', icon: '/images/agents/make.svg', href: '/agents/make/' },
     { name: 'Bubble', description: 'Add automated PDF generation to your Bubble applications.', icon: '/images/agents/bubble.svg', href: '/agents/bubble/' },

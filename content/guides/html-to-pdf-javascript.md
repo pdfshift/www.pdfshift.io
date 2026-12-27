@@ -157,7 +157,7 @@ await writeFile("invoice.pdf", Buffer.from(await response.arrayBuffer()));
 
 Sent without the key, the invoice came back as a watermarked 64 KB, 2-page PDF with all the text selectable, no rows cut and the header row on page 2. With `use_print: true`, the HTML is rendered with its print styles, so the CSS from the `window.print()` section works the same way. Our [Node.js guide](/guides/html-to-pdf-node/) shows how to use the API in an Express route.
 
-Make the request from your server. If the API key is in JavaScript that runs in a browser, anyone who opens the page can read it. You can make requests without an API key to test it out, but they're watermarked and limited to 10 a day. If you [create a free account](/register/), you get 50 credits a month without a card, and without a watermark.
+Make the request from your server (on Supabase, [an Edge Function](/agents/supabase/) does the job). If the API key is in JavaScript that runs in a browser, anyone who opens the page can read it. You can make requests without an API key to test it out, but they're watermarked and limited to 10 a day. If you [create a free account](/register/), you get 50 credits a month without a card, and without a watermark.
 
 ## Which JavaScript PDF method should you use?
 

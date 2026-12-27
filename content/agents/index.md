@@ -22,6 +22,7 @@ Connect PDFShift with your favorite tools and start automating PDF generation to
 - [N8N](/agents/n8n/): Generate PDFs automatically from your N8N workflows.
 - [Lovable](/agents/lovable/): Add secure, server-side PDF export to your Lovable app in one prompt.
 - [Base44](/agents/base44/): Connect PDFShift from its OpenAPI spec or a backend function in Base44.
+- [Supabase](/agents/supabase/): Give each user a PDF of their own data from a Supabase Edge Function.
 - [Clay](/agents/clay/): Generate personalized PDFs from your Clay workflow data.
 - [Make](/agents/make/): Generate PDFs automatically from your Make scenarios.
 - [Bubble](/agents/bubble/): Add automated PDF generation to your Bubble applications.

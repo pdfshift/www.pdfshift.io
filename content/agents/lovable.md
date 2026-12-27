@@ -52,7 +52,7 @@ A print button calls `window.print()`, which opens the browser's print dialog. E
 
 Puppeteer needs a full Chromium browser next to your code. Lovable's built-in backend runs on Supabase, and [Supabase's docs](https://supabase.com/docs/guides/functions/examples/screenshots) say running Puppeteer inside an Edge Function is hard because of its size limits. A function gets 256 MB of memory and 2 seconds of CPU time per request ([Supabase limits](https://supabase.com/docs/guides/functions/limits)).
 
-With PDFShift, the Edge Function only sends HTML and waits for the PDF. We run Chromium on our servers, so the function stays small, and waiting on the API doesn't count toward that CPU limit. Building in Base44 instead? Our [Base44 PDF export guide](/agents/base44/) does the same with a backend function.
+With PDFShift, the Edge Function only sends HTML and waits for the PDF. We run Chromium on our servers, so the function stays small, and waiting on the API doesn't count toward that CPU limit. If you'd rather write the function yourself, our [Supabase guide](/agents/supabase/) has the code. Building in Base44 instead? Our [Base44 PDF export guide](/agents/base44/) does the same with a backend function.
 
 ## Step-by-Step Guide
 
