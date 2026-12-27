@@ -25,7 +25,7 @@
                     <h3>1. Get your PDFShift API key</h3>
                     <p>
                         Create a PDFShift account and get your API key.
-                        Keep it private and do not paste it into your Lovable prompt or be added directly to your frontend code.
+                        Keep it private: do not paste it into your Base44 prompt or add it to your frontend code.
                     </p>
                     <Button class="mt-3" to="/register/" :arrow="true">Register for Free</Button>
                 </div>
