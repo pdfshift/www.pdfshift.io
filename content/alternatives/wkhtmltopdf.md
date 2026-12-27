@@ -11,7 +11,7 @@ faq:
     answer: "Close to one. With PDFShift your templates stay as they are, your flags become JSON fields, and the switch is a short list: rewrite the call, swap [page] and [topage] for {{page}} and {{total}}, set your margins and a delay, and delete the subst() script if your header has one."
 ---
 
-PDFShift replaces wkhtmltopdf without touching your templates. You keep your HTML, put nearly every setting you pass in flags today into [one JSON request](/pdf-generator-api/), and get the PDF back from a current Chromium, grid and flexbox included. wkhtmltopdf won't ever add them, because its repository has been read-only since January 2023.
+PDFShift replaces wkhtmltopdf without touching your templates. You keep your HTML, put nearly every setting you pass in flags today into [one JSON request](/pdf-generator-api/), and get the PDF back from Chromium 142 or newer, grid and flexbox included. wkhtmltopdf won't ever add them, because its repository has been read-only since January 2023.
 
 ## wkhtmltopdf is no longer maintained
 
