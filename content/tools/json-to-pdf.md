@@ -32,6 +32,7 @@ Keys print in the order they appear in your JSON. The settings only change how t
 
 ::guide-figure{caption="The sample order from the box above, printed by PDFShift with an API key on December 18, 2026."}
 ![A PDF page titled Order 1234567890123456789: a table of order fields, a Customer section with a nested Address section, an Items table with columns Sku, Name, Quantity, Unit price, Total and Gift wrap, and a last table with the subtotal 49.80, shipping 0.00, tax 9.96, total 59.76 and note null.](/images/tools/json-to-pdf/sample-order-page-1.webp){width="1190" height="1684"}
+::
 
 ## Why 12.50 turns into 12.5 in your code
 
@@ -82,6 +83,7 @@ The converter accepts strict JSON only, the same rules `JSON.parse` follows: dou
 
 ::guide-figure{caption="The converter's message for a trailing comma on line 6."}
 ![The converter's JSON box with nine lines of an order, line 6 highlighted: an item ending in a comma just before the closing bracket. Under the box: There's a comma after the last item on line 6, column 60.](/images/tools/json-to-pdf/syntax-error-line-column.webp){width="1248" height="648"}
+::
 
 For the same file, `JSON.parse` in Node.js 26 says only this:
 

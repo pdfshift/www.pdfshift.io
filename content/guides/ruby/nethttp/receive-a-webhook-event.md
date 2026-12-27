@@ -1,6 +1,6 @@
 ---
 title: "Receive a webhook event"
-description: "Receive a notification via a POST request on your server once the conversion was done. This allows you to trigger a massive amount of conversion without having to wait on their results, and get notified once they are done. This guides will show you how to receive webhook events in Ruby and the Net::HTTP library to call the PDFShift's API."
+description: "Receive a notification via a POST request on your server once the conversion is done. This lets you start many conversions without waiting for each result. This guide will show you how to receive webhook events in Ruby and the Net::HTTP library to call PDFShift's API."
 language: 'Ruby'
 library: 'Net::HTTP'
 property: 'webhook'
@@ -9,7 +9,7 @@ related: ['save-your-pdf-online-and-get-back-a-url', 'save-your-pdf-to-your-amaz
 default: true
 ---
 
-In this guide, we'll show you how you can receive a notification via a POST request on your server once the conversion was done. This allows you to trigger a massive amount of conversion without having to wait on their results, and get notified once they are done.
+In this guide, we'll show you how you can receive a notification via a POST request on your server once the conversion is done. This lets you start many conversions without waiting for each result.
 
 For this guide, we are going to use the "webhook" parameter when sending a request to PDFShift. It expects a URL to which the POST request will be sent once the conversion is done.
 
@@ -25,7 +25,7 @@ api_key = 'sk_xxxxxxxxxxxx'
 
 params = {
     'source' => 'https://www.example.com',
-    'webhook' => 'https://enyygzdj8jy9b.x.pipedream.net/'
+    'webhook' => 'https://your-server.com/webhook'
 }
 
 url = URI("https://api.pdfshift.io/v3/convert/pdf")
@@ -40,13 +40,18 @@ request.body = params.to_json
 # Send the request and handle the response
 response = http.request(request)
 
+# Check for successful response
+unless response.is_a?(Net::HTTPSuccess)
+    raise "Request failed with status code #{response.code}: #{response.body}"
+end
+
 # Print a success message
-puts 'The PDF document was generated and you will receive an event on your webhook once it is done.'
+puts 'The conversion is queued. PDFShift will call your webhook when it is done.'
 ```
 
 (Please note that the webhook requires a valid API key)
 
-We used Requestbin.com to generate a endpoint that will receive our POST event, but you can set your own endpoint with custom parameters.
+Replace `https://your-server.com/webhook` with a URL on your own server. It has to be public, so PDFShift can reach it.
 
 When sending the above request to PDFShift, the response will be immediate with a status code of 202 (Request accepted), with the following JSON body:
 
@@ -77,12 +82,21 @@ Once the conversion is actually done at PDFShift, you will receive a POST reques
 }
 ```
 
-It might occur that the conversion fails, for instance if PDFShift can't access the page or if there is any parameter that cause the loading page to fail (page taking to long to load, etc).
+It might occur that the conversion fails, for instance if PDFShift can't access the page or if the page takes too long to load.
 
 In this case, the POST request will contain the following JSON body:
 
 ```json
-
+{
+    "error": {
+        "code": 400,
+        "error": "The requested page took too long to load.",
+        "identifier": "A74",
+        "success": false
+    }
+}
 ```
 
-This can be useful if you don't need to wait for the conversion to continue your process. For instance, when generating all the invoices from last month's payment, you can trigger the conversions and save the PDF on your webhook's destination. This way, you can continue your process without having to wait for the conversion to be done.
+Check for the `error` key before you read `url`. To make sure a request really came from PDFShift, [check its signature](/guides/batch-pdf-generation-webhooks/#how-do-i-verify-that-a-webhook-came-from-pdfshift).
+
+A webhook is useful when your process doesn't need the PDF right away. For instance, when generating all the invoices from last month's payments, you can trigger the conversions, carry on with your process, and save each PDF when your webhook is called.

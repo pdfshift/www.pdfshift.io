@@ -38,6 +38,7 @@ Our test page printed accented names, Greek, Cyrillic, Chinese, Japanese, Korean
 
 ::guide-figure{caption="Our test page in Sans, printed by PDFShift the same day."}
 ![A small PDF page with six lines: accented Latin names; Greek and Russian; Chinese, Japanese and Korean; Arabic and Hebrew; Hindi and Thai; and three emoji followed by the euro, pound and yen signs and math symbols.](/images/tools/text-to-pdf/scripts-and-emoji.webp){width="600" height="291"}
+::
 
 ## What happens to your text after you press Convert
 

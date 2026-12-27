@@ -28,6 +28,28 @@ function parseDoc(raw) {
     return { fm, body: match[2].trim() }
 }
 
+// Finds blocks like ::guide-figure that never close. The page still builds, but everything after the
+// block ends up inside it. A block closes with a line of as many colons as it opened with.
+function unclosedBlocks(raw) {
+    const open = []
+    let fence = null
+    raw.split(/\r?\n/).forEach((text, i) => {
+        const [, ticks] = text.match(/^\s*(`{3,}|~{3,})/) || []
+        if (fence) {
+            if (ticks?.startsWith(fence) && text.trim() === ticks) fence = null
+            return
+        }
+        if (ticks) {
+            fence = ticks
+            return
+        }
+        const [, colons, name] = text.match(/^(:{2,})([a-z][\w-]*)?/i) || []
+        if (name) open.push({ colons, name, line: i + 1 })
+        else if (colons === text.trim() && open.at(-1)?.colons === colons) open.pop()
+    })
+    return open
+}
+
 const humanize = s => s.replace(/-/g, ' ').replace(/\b\w/, c => c.toUpperCase())
 const firstHeading = body => (body.match(/^#\s+(.+)$/m) || [])[1]
 
@@ -47,8 +69,12 @@ function docTitle(doc) {
 
 const files = await collectMarkdown(contentDir)
 const docs = []
+const unclosed = []
 for (const file of files) {
     const raw = await readFile(file, 'utf-8')
+    for (const { colons, name, line } of unclosedBlocks(raw)) {
+        unclosed.push(`${relative(ROOT, file)}:${line}  ${colons}${name} needs a closing ${colons} line`)
+    }
     const { fm, body } = parseDoc(raw)
     if (fm.draft === 'true') continue
     const rel = relative(contentDir, file).split(sep).join('/').replace(/\.md$/, '')
@@ -63,6 +89,12 @@ for (const file of files) {
         url: siteUrl + (path === '/' ? '/' : `${path}/`),
         mdUrl: siteUrl + (path === '/' ? '/index.md' : `${path}.md`),
     })
+}
+
+// Stops the Netlify deploy
+if (unclosed.length) {
+    console.error(`✗ Unclosed blocks, which swallow the rest of the page:\n  ${unclosed.join('\n  ')}`)
+    process.exit(1)
 }
 
 const bySection = s => docs.filter(d => d.section === s).sort((a, b) => a.rel.localeCompare(b.rel))
