@@ -2,7 +2,7 @@
 title: "Puppeteer alternatives for PDF generation in 2026"
 description: "Puppeteer alternatives for PDFs, sorted by what you still run: a browser, a hosted browser, or nothing. Plus the page.pdf() options you use, mapped to one API call."
 date: "2026-11-08"
-dateModified: "2026-12-06"
+dateModified: "2026-12-28"
 author: "Cyril Nicodème"
 ---
 
@@ -80,6 +80,33 @@ The engine decides whether your HTML comes out the way Chrome shows it.
 | React-PDF | Its own renderer for React components | React components |
 
 Prince doesn't run JavaScript unless you turn it on, and a Prince site license starts around $2,000 a year for startups. PDFShift runs your page in Chromium, so the scripts and charts that work in Chrome have run by the time we print.
+
+## Which Puppeteer alternatives print the same PDF?
+
+We printed one report with Puppeteer 26.3.0 and sent the same HTML to five alternatives. It has four boxes in a CSS grid, a Chart.js bar chart, a 31-row table, and a page number set in `@page`. With one line of CSS on the chart (below), the three that print with Chromium matched Puppeteer's layout, and page 1 ended on the same table row.
+
+| Option | Bar chart | Four boxes in a row | Table rows on page 1 |
+|---|---|---|---|
+| **PDFShift** | **Printed** | **Yes** | **15, same as Puppeteer** |
+| Playwright 1.66.1 | Printed | Yes | 15 |
+| Gotenberg, public demo | Printed | Yes | 15 |
+| WeasyPrint 70.0 | Blank space | Yes | 15 |
+| DocRaptor, Prince 15.1 with `javascript: true` | Blank space | No, stacked in one column | 9 |
+
+All five repeated the table header on page 2 and printed the page number. PDFShift needed `use_print: true` in the request to repeat the header.
+
+Before you switch, check your charts. Chart.js sizes a responsive chart to its box in the browser window before printing. Puppeteer's window is 800 pixels wide unless you change it; Playwright and PDFShift open one at 1,280, so in our first run both cut the chart off after day 24. Give the box around the chart the width of your printed page and it comes out whole:
+
+```
+/* A4 is 210mm wide. Take off the 16mm margin on each side. */
+.chart { width: 178mm; }
+```
+
+:::guide-figure{caption="Top: the chart follows a 1,280-pixel browser window and loses days 25 to 31 (Playwright). Bottom: the same report with the chart box set to 178mm (PDFShift). Our test, December 28, 2026."}
+![The solar report with no width on the chart box: the bars run off the right edge of the page after day 24.](/images/alternatives/puppeteer-chart-window-width.webp){width="1000" height="420"}
+
+![The same report with the chart box set to 178mm: all 31 bars fit between the page margins.](/images/alternatives/puppeteer-chart-paper-width.webp){width="1000" height="589"}
+:::
 
 ## Why use a PDF library instead of Puppeteer?
 
