@@ -108,6 +108,7 @@ Flexible plans to suit your needs:
 - [Free tool: convert text to PDF](/tools/text-to-pdf/)
 - [Free tool: convert HTML to an image](/tools/html-to-image/)
 - [HTML page breaks for print and PDF](/guides/html-to-pdf-page-breaks/)
+- [Page numbers in print and PDF with CSS](/guides/css-page-numbers/)
 - [HTML to PDF in Power Automate with one HTTP action](/agents/power-automate/)
 - [Playwright PDF in production](/guides/playwright-pdf-in-production/)
 - [Puppeteer PDF in production](/guides/puppeteer-pdf-in-production/)

@@ -123,7 +123,7 @@ Set the margin in the request, too. With none, our template printed its text rig
 
 Use the `footer` field. Its `source` is a small piece of HTML, and two variables are filled in on each page: `{{page}}` for the current page and `{{total}}` for the page count. The footer doesn't get your page's CSS, so style it inline or with its own `<style>` tag.
 
-`height` sets the space between the end of your content and the bottom of the sheet. With `"height": "40"` and our 20 px bottom margin, the numbers sat clear of the last table row on every page. To leave the footer off the first pages, set `start_at` to the page it should start on. A `header` works the same way, and either one can also show `{{date}}` and `{{title}}`.
+`height` sets the space between the end of your content and the bottom of the sheet. With `"height": "40"` and our 20 px bottom margin, the numbers sat clear of the last table row on every page. To leave the footer off the first pages, set `start_at` to the page it should start on. A `header` works the same way, and either one can also show `{{date}}` and `{{title}}`. If you'd rather number the pages in your stylesheet, use an `@page` rule, as in our [CSS page numbers guide](/guides/css-page-numbers/).
 
 On our 150-line invoice, the totals and payment terms stayed together on the last page, and the footer counted from "Page 1 of 8" to "Page 8 of 8".
 
