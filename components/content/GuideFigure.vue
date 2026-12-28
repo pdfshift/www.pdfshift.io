@@ -1,7 +1,7 @@
 <template>
     <!-- Figure for article markdown: ::guide-figure{caption="..."} <svg>...</svg> :: -->
     <figure class="my-8">
-        <div class="overflow-x-auto rounded-lg border border-purple-400 bg-purple-100 p-4 [&_svg]:w-full [&_svg]:h-auto">
+        <div class="overflow-x-auto rounded-lg border border-purple-400 bg-purple-100 p-4 [&_svg]:w-full [&_svg]:h-auto [&>p:first-child]:!mt-0">
             <slot />
         </div>
         <figcaption v-if="caption" class="mt-2 text-center text-sm text-gray-600">{{ caption }}</figcaption>
