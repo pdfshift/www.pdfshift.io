@@ -112,4 +112,6 @@ Yes, in Chromium today. A common tip says browsers ignore page breaks inside fle
 
 This one is for the API, not the browser. Set `format` to a width followed by `xauto`, such as `"794xauto"`, and PDFShift makes one page as tall as your content. The width is in CSS pixels, where an inch is 96 px, so 794 px is about the 210 mm width of an A4 sheet, and your text wraps where it would on A4. Set `margin` to `0` as well: with 40 px margins, our test page's final line spilled onto a second page, and with `0` everything fit on one. Your break rules still count in this mode. Our three-section page with `break-before: page` came out as three pages, so take those rules out first.
 
+Once the pages break where you want them, you can [number them with CSS](/guides/css-page-numbers/) and keep the number off the cover.
+
 To try it on your own template, [create a free account](/register/): you get 50 credits a month, no card needed.
