@@ -132,7 +132,7 @@ DocRaptor posts a `download_url` to your `callback_url` when a document is ready
 With PDFShift you get a POST on your `webhook` either way: the PDF's URL when the conversion works, and an `error` object with a code and a message when it doesn't. So you hear about a broken template as soon as it fails. Three more things come with the same webhook:
 
 - Put your own invoice or order ID in the webhook's `headers` and it comes back on the POST, so you can match each PDF to its record without keeping a list of job IDs.
-- Each POST carries an `X-PDFShift-Signature` header, an HMAC-SHA256 of the delivery's timestamp keyed with your API key, so you can check the request came from us. DocRaptor's API documentation doesn't describe a signature.
+- Each POST carries an `X-PDFShift-Signature` header, an HMAC-SHA256 in hex, with your API key as the key, of the delivery's timestamp followed by your API key, so you can check the request came from us. DocRaptor's API documentation doesn't describe a signature.
 - The PDF stays on our storage for 2 days, or goes straight to your own bucket with `s3_destination`.
 
 Our guide to [batch PDF generation with webhooks](/guides/batch-pdf-generation-webhooks/) has the sender and receiver code, and shows what happens when your endpoint is down.
