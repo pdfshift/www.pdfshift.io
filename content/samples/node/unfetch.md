@@ -4,7 +4,7 @@ library: 'Unfetch'
 link: 'https://www.npmjs.com/package/unfetch'
 ---
 
-[Unfetch](https://www.npmjs.com/package/unfetch) is a lightweight and minimalistic HTTP client for the browser. It offers a simple API for making HTTP requests and handling responses with minimal overhead. Unfetch focuses on simplicity, performance, and ease of use.
+[Unfetch](https://www.npmjs.com/package/unfetch) is a lightweight and minimalistic HTTP client for Node.js and the browser. It offers a simple API for making HTTP requests and handling responses with minimal overhead. Unfetch focuses on simplicity, performance, and ease of use.
 
 ```javascript
 // Save both blocks as convert.mjs, then run: node convert.mjs
