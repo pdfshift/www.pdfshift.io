@@ -7,7 +7,7 @@ link: 'https://www.npmjs.com/package/node-fetch'
 [Node Fetch](https://www.npmjs.com/package/node-fetch) is a native implementation of the fetch() API for making HTTP requests in Node.js. It provides a modern and standards-compliant API for fetching resources over the network. Node Fetch supports Promises and async/await syntax, making it easy to work with asynchronous code.
 
 ```javascript
-// Save this as convert.mjs, then run: node convert.mjs
+// Save both blocks as convert.mjs, then run: node convert.mjs
 import fs from 'node:fs';
 import fetch from 'node-fetch';
 

@@ -103,14 +103,11 @@ https://www.pdfshift.com/*                  https://pdfshift.io/:splat          
 /guides/node/unfetch/adding-an-image-watermark                  /guides/node/node-fetch/adding-an-image-watermark/                                        301
 /guides/node/unfetch/avoid-conversion-on-error                  /guides/node/node-fetch/avoid-conversion-on-error/                                        301
 /guides/node/unfetch/convert-html-to-pdf-from-a-url             /guides/node/node-fetch/convert-html-to-pdf-from-a-url/                                   301
-/guides/node/unfetch/convert-html-to-pdf-from-raw-html          /guides/node/node-fetch/convert-html-to-pdf-from-raw-html/                                301
-/guides/node/unfetch/define-a-time-limit                        /guides/node/node-fetch/define-a-time-limit/                                              301
 /guides/node/unfetch/exporting-only-a-specific-set-of-pages     /guides/node/node-fetch/exporting-only-a-specific-set-of-pages/                           301
 /guides/node/unfetch/generate-a-document-with-full-height       /guides/node/node-fetch/generate-a-document-with-full-height/                             301
 /guides/node/unfetch/loading-css-from-a-string                  /guides/node/node-fetch/loading-css-from-a-string/                                        301
 /guides/node/unfetch/loading-css-from-a-url                     /guides/node/node-fetch/loading-css-from-a-url/                                           301
 /guides/node/unfetch/loading-javascript-from-a-string           /guides/node/node-fetch/loading-javascript-from-a-string/                                 301
-/guides/node/unfetch/loading-javascript-from-a-url              /guides/node/node-fetch/loading-javascript-from-a-url/                                    301
 /guides/node/unfetch/protecting-the-generated-pdf               /guides/node/node-fetch/protecting-the-generated-pdf/                                     301
 /guides/node/unfetch/save-your-pdf-online-and-get-back-a-url    /guides/node/node-fetch/save-your-pdf-online-and-get-back-a-url/                          301
 /guides/node/unfetch/save-your-pdf-to-your-amazon-s3-bucket     /guides/node/node-fetch/save-your-pdf-to-your-amazon-s3-bucket/                           301

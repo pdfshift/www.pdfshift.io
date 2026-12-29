@@ -11,7 +11,7 @@ default: false
 
 In this guide, we'll show you how you can set a time limit at PDFShift. This will allow you to define a maximum time for loading your page, and if the page takes longer than the defined time, the PDF is made from what has loaded.
 
-In some cases, this can be useful if you want the request to not be too long.
+In some cases, this can be useful if you don't want the request to take too long.
 
 To do so, we use the `timeout` property, which is the maximum time in **seconds** that the page is allowed to take to load.
 

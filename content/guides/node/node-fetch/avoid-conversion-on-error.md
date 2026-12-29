@@ -45,4 +45,4 @@ fs.writeFileSync('result.pdf', Buffer.from(await response.arrayBuffer()));
 console.log('The PDF document was generated and saved to result.pdf');
 ```
 
-The page in this example doesn't exist, so PDFShift answers with a 400 and "Unable to load the given source (HTTP Status code 404).", and the script stops with that message. Without `raise_for_status`, you would get a PDF of the 404 page.
+The page in this example doesn't exist, so PDFShift answers with a 400 and the script stops with the message "Unable to load the given source (HTTP Status code 404)". Without `raise_for_status`, you would get a PDF of the 404 page.

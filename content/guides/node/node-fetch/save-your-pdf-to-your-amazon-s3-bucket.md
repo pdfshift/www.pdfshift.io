@@ -32,7 +32,7 @@ You can copy/paste it and apply it on your bucket, but don't forget to change th
 ```
 
 Once this is done, you can send a request to PDFShift by adding the `s3_destination` parameter. It takes the full s3 bucket as a URL.
-Once the conversion is done, PDFShift saves the PDF to that path in your bucket.
+Here's an example:
 
 ```javascript
 // Save this as convert.mjs, then run: node convert.mjs
