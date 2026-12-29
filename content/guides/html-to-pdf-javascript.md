@@ -67,7 +67,7 @@ thead { display: table-header-group; }
 document.querySelector(".print-button").addEventListener("click", () => window.print());
 ```
 
-We printed the same invoice with Chrome's print engine, the one behind that dialog. No row was cut, the header row repeated at the top of page 2, and every word could be selected. [Our page breaks guide](/guides/html-to-pdf-page-breaks/) covers more print rules like these.
+We printed the same invoice with Chrome's print engine, the one behind that dialog. No row was cut, the header row repeated at the top of page 2, and every word could be selected. [Our page breaks guide](/guides/html-to-pdf-page-breaks/) covers more print rules like these. To hide your site's menu, keep background colors or stop the phone layout from printing, see [our print CSS guide](/guides/print-css/).
 
 ::guide-figure{caption="Page 2 of the invoice printed by Chrome with the rules above: the header row repeats and the first row is whole. The settings stand in for the print dialog the person sees."}
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;align-items:start;background:#FFFFFF;border:1px solid #DBE4F2;border-radius:12px;padding:16px">
