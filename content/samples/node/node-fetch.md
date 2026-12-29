@@ -7,40 +7,40 @@ link: 'https://www.npmjs.com/package/node-fetch'
 [Node Fetch](https://www.npmjs.com/package/node-fetch) is a native implementation of the fetch() API for making HTTP requests in Node.js. It provides a modern and standards-compliant API for fetching resources over the network. Node Fetch supports Promises and async/await syntax, making it easy to work with asynchronous code.
 
 ```javascript
-const fetch = require('node-fetch');
+// Save this as convert.mjs, then run: node convert.mjs
+import fs from 'node:fs';
+import fetch from 'node-fetch';
 
-async function convert(api_key, params, endpoint='pdf') {
-
-    if (!['pdf', 'png', 'jpg', 'webp'].includes(endpoint)) {
+async function convert(apiKey, params, endpoint = 'pdf') {
+    if (!['pdf', 'png', 'jpeg', 'webp'].includes(endpoint)) {
         throw new Error('Invalid endpoint');
     }
-    
+
     const response = await fetch(`https://api.pdfshift.io/v3/convert/${endpoint}`, {
         method: 'post',
         headers: {
-            'X-API-Key': api_key,
+            'X-API-Key': apiKey,
             'Content-Type': 'application/json'
         },
         body: JSON.stringify(params)
     });
 
     if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
+        throw new Error(`HTTP error! status: ${response.status}, ${await response.text()}`);
     }
-    
+
     if ('filename' in params || 'webhook' in params) {
-        //Return in JSON in this case
+        // PDFShift answers with JSON in this case
         return response.json();
     }
-    
-    //Returns the bytes
-    return response.buffer();
+
+    // Returns the bytes
+    return Buffer.from(await response.arrayBuffer());
 }
 ```
 
 ```javascript
-convert('sk_XXXXXXXXXXXXXX', {source: 'https://en.wikipedia.org/wiki/REST'})
-    .then(buffer => {
-        require('fs').writeFile('result.pdf', buffer, () => {});
-    });
+const pdf = await convert('sk_xxxxxxxxxxxx', { source: 'https://en.wikipedia.org/wiki/REST' });
+
+fs.writeFileSync('result.pdf', pdf);
 ```

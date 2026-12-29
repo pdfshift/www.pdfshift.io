@@ -97,6 +97,27 @@ https://www.pdfshift.com/*                  https://pdfshift.io/:splat          
 /guides/html-to-pdf/conversion-options/custom-fonts             https://help.pdfshift.io/custom-fonts-in-pdfshift                                         301
 /guides/html-to-pdf/conversion-options/node                     /guides/html-to-pdf-node/                                                                 301
 
+# Node unfetch guides merged into node-fetch (same request and same text; unfetch only runs in browsers), 2026-12-29
+/guides/node/unfetch/accessing-secured-pages                    /guides/node/node-fetch/accessing-secured-pages/                                          301
+/guides/node/unfetch/adding-a-text-watermark                    /guides/node/node-fetch/adding-a-text-watermark/                                          301
+/guides/node/unfetch/adding-an-image-watermark                  /guides/node/node-fetch/adding-an-image-watermark/                                        301
+/guides/node/unfetch/avoid-conversion-on-error                  /guides/node/node-fetch/avoid-conversion-on-error/                                        301
+/guides/node/unfetch/convert-html-to-pdf-from-a-url             /guides/node/node-fetch/convert-html-to-pdf-from-a-url/                                   301
+/guides/node/unfetch/convert-html-to-pdf-from-raw-html          /guides/node/node-fetch/convert-html-to-pdf-from-raw-html/                                301
+/guides/node/unfetch/define-a-time-limit                        /guides/node/node-fetch/define-a-time-limit/                                              301
+/guides/node/unfetch/exporting-only-a-specific-set-of-pages     /guides/node/node-fetch/exporting-only-a-specific-set-of-pages/                           301
+/guides/node/unfetch/generate-a-document-with-full-height       /guides/node/node-fetch/generate-a-document-with-full-height/                             301
+/guides/node/unfetch/loading-css-from-a-string                  /guides/node/node-fetch/loading-css-from-a-string/                                        301
+/guides/node/unfetch/loading-css-from-a-url                     /guides/node/node-fetch/loading-css-from-a-url/                                           301
+/guides/node/unfetch/loading-javascript-from-a-string           /guides/node/node-fetch/loading-javascript-from-a-string/                                 301
+/guides/node/unfetch/loading-javascript-from-a-url              /guides/node/node-fetch/loading-javascript-from-a-url/                                    301
+/guides/node/unfetch/protecting-the-generated-pdf               /guides/node/node-fetch/protecting-the-generated-pdf/                                     301
+/guides/node/unfetch/save-your-pdf-online-and-get-back-a-url    /guides/node/node-fetch/save-your-pdf-online-and-get-back-a-url/                          301
+/guides/node/unfetch/save-your-pdf-to-your-amazon-s3-bucket     /guides/node/node-fetch/save-your-pdf-to-your-amazon-s3-bucket/                           301
+/guides/node/unfetch/send-custom-http-headers                   /guides/node/node-fetch/send-custom-http-headers/                                         301
+/guides/node/unfetch/using-cookies                              /guides/node/node-fetch/using-cookies/                                                    301
+/guides/node/unfetch/waiting-for-a-custom-element-to-be-ready   /guides/node/node-fetch/waiting-for-a-custom-element-to-be-ready/                         301
+
 # C# guide triplets merged into the HttpClient version (same request, same searches; HttpWebRequest is obsolete since .NET 6), 2026-11-20
 /guides/csharp/httpwebrequest/convert-html-to-pdf-from-a-url    /guides/csharp/httpclient/convert-html-to-pdf-from-a-url/                                 301
 /guides/csharp/httpwebrequest/adding-a-text-watermark           /guides/csharp/httpclient/adding-a-text-watermark/                                        301

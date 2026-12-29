@@ -14,35 +14,36 @@ In this guide, we'll show you how to access secured page (protected by basic aut
 When you're converting a document, you might want to access a secured page (protected by basic authentication) to convert it to PDF. This can be done by setting the `auth` parameter to the request.
 
 ```javascript
-const fetch = require('node-fetch');
-const fs = require('fs');
+// Save this as convert.mjs, then run: node convert.mjs
+import fs from 'node:fs';
+import fetch from 'node-fetch';
 
 // You can get an API key at https://pdfshift.io
-api_key = 'sk_xxxxxxxxxxxx'
+const apiKey = 'sk_xxxxxxxxxxxx';
 
-params = {
+const params = {
     source: 'https://www.example.com',
     // You can set a basic authentication by passing the "auth" property which contains a username and password
     auth: {
         username: 'user',
         password: 'password'
     }
-}
+};
 
 const response = await fetch('https://api.pdfshift.io/v3/convert/pdf', {
     method: 'post',
     headers: {
-        'X-API-Key': api_key,
+        'X-API-Key': apiKey,
         'Content-Type': 'application/json'
     },
     body: JSON.stringify(params)
 });
 
 if (!response.ok) {
-    throw new Error(`HTTP error! status: ${response.status}`);
+    throw new Error(`HTTP error! status: ${response.status}, ${await response.text()}`);
 }
 
-fs.writeFileSync('result.pdf', response.buffer());
+fs.writeFileSync('result.pdf', Buffer.from(await response.arrayBuffer()));
 
 console.log('The PDF document was generated and saved to result.pdf');
 ```

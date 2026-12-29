@@ -32,35 +32,36 @@ You can copy/paste it and apply it on your bucket, but don't forget to change th
 ```
 
 Once this is done, you can send a request to PDFShift by adding the `s3_destination` parameter. It takes the full s3 bucket as a URL.
-Once the conversion will be done, PDFShift will 
+Once the conversion is done, PDFShift saves the PDF to that path in your bucket.
 
 ```javascript
-const fetch = require('node-fetch');
+// Save this as convert.mjs, then run: node convert.mjs
+import fetch from 'node-fetch';
 
 // You can get an API key at https://pdfshift.io
-api_key = 'sk_xxxxxxxxxxxx'
+const apiKey = 'sk_xxxxxxxxxxxx';
 
-params = {
+const params = {
     source: 'https://www.example.com',
     s3_destination: 's3://DOC-EXAMPLE-BUCKET/test/example.pdf'
-}
+};
 
 const response = await fetch('https://api.pdfshift.io/v3/convert/pdf', {
     method: 'post',
     headers: {
-        'X-API-Key': api_key,
+        'X-API-Key': apiKey,
         'Content-Type': 'application/json'
     },
     body: JSON.stringify(params)
 });
 
 if (!response.ok) {
-    throw new Error(`HTTP error! status: ${response.status}`);
+    throw new Error(`HTTP error! status: ${response.status}, ${await response.text()}`);
 }
 
-fs.writeFileSync('result.pdf', response.buffer());
+const { url } = await response.json();
 
-console.log('The PDF document was generated and saved to your S3 Bucket');
+console.log(`The PDF document was generated and saved to ${url}`);
 ```
 
 Once the conversion is done, PDFShift will save the content to your given `s3_destination` path and will return a response with a JSON body, such as:

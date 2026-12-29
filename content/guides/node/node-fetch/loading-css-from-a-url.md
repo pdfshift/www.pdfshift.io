@@ -17,33 +17,36 @@ This allows you to keep a standard look and feel to your users, but adjust some 
 Moreover, adding a URL can be easier to do than passing the raw CSS content, as it allows you to later modify that CSS without having to modify the query made to PDFShift.
 
 ```javascript
-const fetch = require('node-fetch');
-const fs = require('fs');
+// Save this as convert.mjs, then run: node convert.mjs
+import fs from 'node:fs';
+import fetch from 'node-fetch';
 
 // You can get an API key at https://pdfshift.io
-api_key = 'sk_xxxxxxxxxxxx'
+const apiKey = 'sk_xxxxxxxxxxxx';
 
-params = {
+const params = {
     source: 'https://www.example.com',
-    css: "https://www.example.com/public/style/print.css"
-}
+    css: 'https://your-site.com/print.css'
+};
 
 const response = await fetch('https://api.pdfshift.io/v3/convert/pdf', {
     method: 'post',
     headers: {
-        'X-API-Key': api_key,
+        'X-API-Key': apiKey,
         'Content-Type': 'application/json'
     },
     body: JSON.stringify(params)
 });
 
 if (!response.ok) {
-    throw new Error(`HTTP error! status: ${response.status}`);
+    throw new Error(`HTTP error! status: ${response.status}, ${await response.text()}`);
 }
 
-fs.writeFileSync('result.pdf', response.buffer());
+fs.writeFileSync('result.pdf', Buffer.from(await response.arrayBuffer()));
 
 console.log('The PDF document was generated and saved to result.pdf');
 ```
+
+Replace `https://your-site.com/print.css` with the address of your own stylesheet. It has to be public: if PDFShift can't load it, the conversion fails with a 400.
 
 The `css` parameter accepts either a string or a URL. It will be used as the CSS for the page when converting it to PDF. This allows you to set a custom CSS value to adjust the rendering of your page specifically when exporting the document to PDF.

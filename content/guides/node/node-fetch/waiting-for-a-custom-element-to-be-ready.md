@@ -33,31 +33,32 @@ You can set the `wait_for` parameter to `isPageReady` and PDFShift will wait for
 
 
 ```javascript
-const fetch = require('node-fetch');
-const fs = require('fs');
+// Save this as convert.mjs, then run: node convert.mjs
+import fs from 'node:fs';
+import fetch from 'node-fetch';
 
 // You can get an API key at https://pdfshift.io
-api_key = 'sk_xxxxxxxxxxxx'
+const apiKey = 'sk_xxxxxxxxxxxx';
 
-params = {
-    source: 'https://www.example.com',
+const params = {
+    source: 'https://your-site.com/report.html', // Your page, with isPageReady() in it
     wait_for: 'isPageReady'
-}
+};
 
 const response = await fetch('https://api.pdfshift.io/v3/convert/pdf', {
     method: 'post',
     headers: {
-        'X-API-Key': api_key,
+        'X-API-Key': apiKey,
         'Content-Type': 'application/json'
     },
     body: JSON.stringify(params)
 });
 
 if (!response.ok) {
-    throw new Error(`HTTP error! status: ${response.status}`);
+    throw new Error(`HTTP error! status: ${response.status}, ${await response.text()}`);
 }
 
-fs.writeFileSync('result.pdf', response.buffer());
+fs.writeFileSync('result.pdf', Buffer.from(await response.arrayBuffer()));
 
 console.log('The PDF document was generated and saved to result.pdf');
 ```
@@ -65,32 +66,33 @@ console.log('The PDF document was generated and saved to result.pdf');
 In case your page doesn't have the javascript function available, but you still need to wait on some elements to be rendered before continuing the conversion, you can add javascript code directly in the request and use it at the same time:
 
 ```javascript
-const fetch = require('node-fetch');
-const fs = require('fs');
+// Save this as convert.mjs, then run: node convert.mjs
+import fs from 'node:fs';
+import fetch from 'node-fetch';
 
 // You can get an API key at https://pdfshift.io
-api_key = 'sk_xxxxxxxxxxxx'
+const apiKey = 'sk_xxxxxxxxxxxx';
 
-params = {
+const params = {
     source: 'https://www.example.com',
     javascript: 'let isFontReady = false; document.fonts.ready.then(() => isFontReady = true); function isPageReady() { return isFontReady; }',
     wait_for: 'isPageReady'
-}
+};
 
-const response = await axios.post(
-    `https://api.pdfshift.io/v3/convert/pdf`,
-    params,
-    {
-        headers: { 'X-API-Key': api_key }
-    }
+const response = await fetch('https://api.pdfshift.io/v3/convert/pdf', {
+    method: 'post',
+    headers: {
+        'X-API-Key': apiKey,
+        'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(params)
 });
 
-// Handle errors:
-if (response.status >= 400) {
-    throw new Error(`Request failed with status code ${response.status}: ${response.data}`);
+if (!response.ok) {
+    throw new Error(`HTTP error! status: ${response.status}, ${await response.text()}`);
 }
 
-fs.writeFileSync('result.pdf', response.data);
+fs.writeFileSync('result.pdf', Buffer.from(await response.arrayBuffer()));
 
 console.log('The PDF document was generated and saved to result.pdf');
 ```

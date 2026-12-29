@@ -1,6 +1,6 @@
 ---
 title: "Define a time limit"
-description: "Learn how to set a conversion time limit at PDFShift. This will allow you to define a maximum time for the conversion process to complete, and if the process takes longer than the defined time, the conversion will be aborted. This guides explains you how to achieve it using Node and the NodeFetch library."
+description: "Learn how to limit how long PDFShift spends loading your page. When the time is up, PDFShift stops loading and makes the PDF from what it has. This guide shows you how to do it using Node and the NodeFetch library."
 language: 'Node'
 library: 'NodeFetch'
 property: 'timeout'
@@ -9,40 +9,41 @@ related: ['waiting-for-a-custom-element-to-be-ready']
 default: false
 ---
 
-In this guide, we'll show you how you can set a conversion time limit at PDFShift. This will allow you to define a maximum time for the conversion process to complete, and if the process takes longer than the defined time, the conversion will be aborted.
+In this guide, we'll show you how to limit the time PDFShift spends loading your page, so one slow image or script doesn't hold up the whole conversion.
 
-In some cases, this can be useful if you want the request to not be too long and then handle failure on your end depending on the result.
+This is useful when you'd rather get your PDF quickly than wait for every last file.
 
-To do so, we use the `timeout` property, which is the maximum time in **seconds** that the request is allowed to take. If the request takes longer than the defined time, the conversion will be aborted.
+To do so, we use the `timeout` property, which is the number of **seconds** PDFShift spends loading the page. When the time is up, it stops loading and makes the PDF from what has loaded so far.
 
 ```javascript
-const fetch = require('node-fetch');
-const fs = require('fs');
+// Save this as convert.mjs, then run: node convert.mjs
+import fs from 'node:fs';
+import fetch from 'node-fetch';
 
 // You can get an API key at https://pdfshift.io
-api_key = 'sk_xxxxxxxxxxxx'
+const apiKey = 'sk_xxxxxxxxxxxx';
 
-params = {
+const params = {
     source: 'https://www.example.com',
     timeout: 10
-}
+};
 
 const response = await fetch('https://api.pdfshift.io/v3/convert/pdf', {
     method: 'post',
     headers: {
-        'X-API-Key': api_key,
+        'X-API-Key': apiKey,
         'Content-Type': 'application/json'
     },
     body: JSON.stringify(params)
 });
 
 if (!response.ok) {
-    throw new Error(`HTTP error! status: ${response.status}`);
+    throw new Error(`HTTP error! status: ${response.status}, ${await response.text()}`);
 }
 
-fs.writeFileSync('result.pdf', response.buffer());
+fs.writeFileSync('result.pdf', Buffer.from(await response.arrayBuffer()));
 
 console.log('The PDF document was generated and saved to result.pdf');
 ```
 
-In the above example, the conversion could fail if the conversion takes longer than 10 seconds.
+In the above example, PDFShift stops loading the page after 10 seconds. You still get a PDF, without the files that hadn't loaded by then.
