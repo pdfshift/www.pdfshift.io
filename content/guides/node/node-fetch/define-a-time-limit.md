@@ -1,6 +1,6 @@
 ---
 title: "Define a time limit"
-description: "Learn how to limit how long PDFShift spends loading your page. When the time is up, PDFShift stops loading and makes the PDF from what it has. This guide shows you how to do it using Node and the NodeFetch library."
+description: "Learn how to set a time limit at PDFShift. This will allow you to define a maximum time for loading your page, and if the page takes longer than the defined time, the PDF is made from what has loaded. This guide explains how to achieve it using Node and the NodeFetch library."
 language: 'Node'
 library: 'NodeFetch'
 property: 'timeout'
@@ -9,11 +9,11 @@ related: ['waiting-for-a-custom-element-to-be-ready']
 default: false
 ---
 
-In this guide, we'll show you how to limit the time PDFShift spends loading your page, so one slow image or script doesn't hold up the whole conversion.
+In this guide, we'll show you how you can set a time limit at PDFShift. This will allow you to define a maximum time for loading your page, and if the page takes longer than the defined time, the PDF is made from what has loaded.
 
-This is useful when you'd rather get your PDF quickly than wait for every last file.
+In some cases, this can be useful if you want the request to not be too long.
 
-To do so, we use the `timeout` property, which is the number of **seconds** PDFShift spends loading the page. When the time is up, it stops loading and makes the PDF from what has loaded so far.
+To do so, we use the `timeout` property, which is the maximum time in **seconds** that the page is allowed to take to load.
 
 ```javascript
 // Save this as convert.mjs, then run: node convert.mjs
@@ -46,4 +46,4 @@ fs.writeFileSync('result.pdf', Buffer.from(await response.arrayBuffer()));
 console.log('The PDF document was generated and saved to result.pdf');
 ```
 
-In the above example, PDFShift stops loading the page after 10 seconds. You still get a PDF, without the files that hadn't loaded by then.
+In the above example, PDFShift stops loading the page after 10 seconds. Files that hadn't loaded by then are missing from the PDF.
