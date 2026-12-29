@@ -18,36 +18,37 @@ PDFShift allows you to do this easily by adding the `protection` object to your 
 Here's a sample:
 
 ```javascript
-const fetch = require('node-fetch');
-const fs = require('fs');
+// Save this as convert.mjs, then run: node convert.mjs
+import fs from 'node:fs';
+import fetch from 'node-fetch';
 
 // You can get an API key at https://pdfshift.io
-api_key = 'sk_xxxxxxxxxxxx'
+const apiKey = 'sk_xxxxxxxxxxxx';
 
-params = {
+const params = {
     source: 'https://www.example.com',
     protection: {
         owner_password: 'owner_password',
         user_password: 'user_password',
-        no_print: True,
-        no_modify: True
+        no_print: true,
+        no_modify: true
     }
-}
+};
 
 const response = await fetch('https://api.pdfshift.io/v3/convert/pdf', {
     method: 'post',
     headers: {
-        'X-API-Key': api_key,
+        'X-API-Key': apiKey,
         'Content-Type': 'application/json'
     },
     body: JSON.stringify(params)
 });
 
 if (!response.ok) {
-    throw new Error(`HTTP error! status: ${response.status}`);
+    throw new Error(`HTTP error! status: ${response.status}, ${await response.text()}`);
 }
 
-fs.writeFileSync('result.pdf', response.buffer());
+fs.writeFileSync('result.pdf', Buffer.from(await response.arrayBuffer()));
 
 console.log('The PDF document was generated and saved to result.pdf');
 ```
@@ -59,9 +60,9 @@ The `protection` object accepts the following parameters:
  * `author` : The name of the author in the PDF metadata.
  * `owner_password`: The password set for the owner.
  * `user_password`: The password set for the user.
- * `no_print`: If set to `True`, the user won't be able to print the PDF. (Only the owner)
- * `no_modify`: If set to `True`, the user won't be able to modify the PDF. (Only the owner)
- * `no_copy`: If set to `True`, the user won't be able to copy the content of the PDF. (Only the owner)
+ * `no_print`: If set to `true`, the user won't be able to print the PDF. (Only the owner)
+ * `no_modify`: If set to `true`, the user won't be able to modify the PDF. (Only the owner)
+ * `no_copy`: If set to `true`, the user won't be able to copy the content of the PDF. (Only the owner)
 
 
 **IMPORTANT**:

@@ -23,31 +23,32 @@ All you have to do is provide an HTML document.
 Here's an example:
 
 ```javascript
-const fetch = require('unfetch')
-const fs = require('fs');
+// Save this as convert.mjs, then run: node convert.mjs
+// unfetch itself only runs in browsers. isomorphic-unfetch is its version for Node
+import fs from 'node:fs';
+import fetch from 'isomorphic-unfetch';
 
 // You can get an API key at https://pdfshift.io
-api_key = 'sk_xxxxxxxxxxxx'
+const apiKey = 'sk_xxxxxxxxxxxx';
 
-params = {
-    source: '<html><body><h1>This will be a PDF document</h1><p>This will generate a basic PDF to show how you can add raw HTML</body></html>',
-}
+const params = {
+    source: '<html><body><h1>This will be a PDF document</h1><p>This will generate a basic PDF to show how you can add raw HTML</p></body></html>'
+};
 
 const response = await fetch('https://api.pdfshift.io/v3/convert/pdf', {
-    method: 'POST',
+    method: 'post',
     headers: {
-        'Content-Type': 'application/json',
-        'X-API-Key': api_key
+        'X-API-Key': apiKey,
+        'Content-Type': 'application/json'
     },
     body: JSON.stringify(params)
-})
+});
 
-// Handle errors:
 if (!response.ok) {
-    throw new Error(`Request failed with status code ${response.status}: ${response.data}`);
+    throw new Error(`HTTP error! status: ${response.status}, ${await response.text()}`);
 }
 
-fs.writeFileSync('result.pdf', await response.blob());
+fs.writeFileSync('result.pdf', Buffer.from(await response.arrayBuffer()));
 
 console.log('The PDF document was generated and saved to result.pdf');
 ```

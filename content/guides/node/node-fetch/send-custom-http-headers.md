@@ -14,34 +14,35 @@ In this guide, we'll walk you through the process of sending custom HTTP headers
 This can be useful to pass custom parameters to your server. It can help for instance to identify from where is coming the request, and add some extra layer of security.
 
 ```javascript
-const fetch = require('node-fetch');
-const fs = require('fs');
+// Save this as convert.mjs, then run: node convert.mjs
+import fs from 'node:fs';
+import fetch from 'node-fetch';
 
 // You can get an API key at https://pdfshift.io
-api_key = 'sk_xxxxxxxxxxxx'
+const apiKey = 'sk_xxxxxxxxxxxx';
 
-params = {
+const params = {
     source: 'https://www.example.com',
     http_headers: {
         'x-custom-header': 'custom-value',
         Authorization: 'Bearer {token}'  // This allows you to authenticate PDFShift to your service in a custom way
     }
-}
+};
 
 const response = await fetch('https://api.pdfshift.io/v3/convert/pdf', {
     method: 'post',
     headers: {
-        'X-API-Key': api_key,
+        'X-API-Key': apiKey,
         'Content-Type': 'application/json'
     },
     body: JSON.stringify(params)
 });
 
 if (!response.ok) {
-    throw new Error(`HTTP error! status: ${response.status}`);
+    throw new Error(`HTTP error! status: ${response.status}, ${await response.text()}`);
 }
 
-fs.writeFileSync('result.pdf', response.buffer());
+fs.writeFileSync('result.pdf', Buffer.from(await response.arrayBuffer()));
 
 console.log('The PDF document was generated and saved to result.pdf');
 ```

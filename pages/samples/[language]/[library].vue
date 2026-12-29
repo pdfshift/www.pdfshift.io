@@ -12,7 +12,7 @@
                 </NuxtLink>
                 <article class="mt-8 articles">
                     <ContentRenderer :value="data" v-if="data">
-                        <h1 class="h1 my-6">Using {{ data.library }}<template v-if="data.library !== data.language"> in {{ data.language }}</template></h1>
+                        <h1 class="h1 my-6 text-balance">Using {{ data.library }}<template v-if="data.library !== data.language"> in {{ data.language }}</template></h1>
                         <div class="my-8">
                             <ContentRenderer v-if="excerpt" :document="data">
                                 <ContentRendererMarkdown :value="excerpt" />

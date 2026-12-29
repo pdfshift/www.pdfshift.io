@@ -12,7 +12,7 @@
                 </NuxtLink>
                 <article class="mt-8 articles">
                     <ContentRenderer :value="data" v-if="data">
-                        <h1 class="h1 my-6">{{ seoTitle }}</h1>
+                        <h1 class="h1 my-6 text-balance">{{ seoTitle }}</h1>
                         <ContentRendererMarkdown :value="data" />
                         <p>
                             For further details on the <code>{{ data.property }}</code> property and its usage, please refer to <NuxtLink :to="`https://docs.pdfshift.io/#convert-body-${data.property}`">our dedicated documentation</NuxtLink>.

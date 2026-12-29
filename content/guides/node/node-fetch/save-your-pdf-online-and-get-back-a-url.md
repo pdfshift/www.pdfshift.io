@@ -14,30 +14,33 @@ In this guide, we'll show you how you can generate a PDF document from HTML and 
 To do so, we are going to pass the `filename` parameter to the request. It expects a string that will be the name of the file once it is saved on our servers.
 
 ```javascript
-const fetch = require('node-fetch');
+// Save this as convert.mjs, then run: node convert.mjs
+import fetch from 'node-fetch';
 
 // You can get an API key at https://pdfshift.io
-api_key = 'sk_xxxxxxxxxxxx'
+const apiKey = 'sk_xxxxxxxxxxxx';
 
-params = {
+const params = {
     source: 'https://www.example.com',
     filename: 'example.pdf'
-}
+};
 
 const response = await fetch('https://api.pdfshift.io/v3/convert/pdf', {
     method: 'post',
     headers: {
-        'X-API-Key': api_key,
+        'X-API-Key': apiKey,
         'Content-Type': 'application/json'
     },
     body: JSON.stringify(params)
 });
 
 if (!response.ok) {
-    throw new Error(`HTTP error! status: ${response.status}`);
+    throw new Error(`HTTP error! status: ${response.status}, ${await response.text()}`);
 }
 
-console.log('The PDF document was generated and is available online via the url in the response');
+const { url } = await response.json();
+
+console.log(`The PDF document was generated and is available at ${url}`);
 ```
 
 In the above example, we used the `filename` parameter to specify the name of the file once it is saved on our servers. The response will convert the document **but return a JSON response** instead of the raw PDF.
