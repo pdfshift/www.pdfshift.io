@@ -154,7 +154,7 @@ About 632 MB on our Mac before the first PDF, and a browser process you keep run
 </svg>
 ::
 
-Playwright's 48 MB of wheels (the pip packages) are the small part. The default `playwright install chromium` then downloaded about 584 MB more: the full Chromium (376 MB), the headless shell (205 MB) and ffmpeg (2.9 MB). `page.pdf()` only needs the headless shell, and `--only-shell` skips the full Chromium. That still leaves 205 MB of browser to deploy, keep updated and run.
+Playwright's 48 MB of wheels (the pip packages) are the small part. The default `playwright install chromium` then downloaded about 584 MB more: the full Chromium (376 MB), the headless shell (205 MB) and ffmpeg (2.9 MB). `page.pdf()` only needs the headless shell, and `--only-shell` skips the full Chromium. That still leaves 205 MB of browser to deploy, keep updated and run. Memory is the other cost, and it grows with [how many PDFs you render at once](/guides/html-to-pdf-in-production/).
 
 This is the Playwright code we ran, with the sync API:
 
