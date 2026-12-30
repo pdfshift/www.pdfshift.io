@@ -109,7 +109,7 @@ The wait cost more than the launch. With `load` followed by `document.fonts.read
 </svg>
 ::
 
-Then run pages in parallel on that one browser. With 10 pages at a time and the same `networkidle0` wait, 100 jobs took 13.9 seconds: about 7 PDFs a second, against about 1 a second one at a time. Each job got slower (median 1.16 seconds) and memory peaked around 678 MB. To find your limit, keep raising the number of parallel pages until memory or per-job time gets worse than you'll accept, then scale out with more processes.
+Then run pages in parallel on that one browser. With 10 pages at a time and the same `networkidle0` wait, 100 jobs took 13.9 seconds: about 7 PDFs a second, against about 1 a second one at a time. Each job got slower (median 1.16 seconds) and memory peaked around 678 MB. To find your limit, keep raising the number of parallel pages until memory or per-job time gets worse than you'll accept, then scale out with more processes. In our Playwright test with a one-page payslip, 20 PDFs at once took [582 MB of memory on one shared browser and 1,092 MB with a new browser for each](/guides/html-to-pdf-in-production/).
 
 ## Which waitUntil should I use with page.pdf()?
 

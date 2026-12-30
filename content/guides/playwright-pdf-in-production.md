@@ -141,7 +141,7 @@ watch(browser);
 
 ### How many PDFs can one browser make at once?
 
-More than you'd guess, as long as each job gets its own context. With ten contexts at a time on one browser, our test made 100 PDFs in 2.65 seconds, about 38 a second. Each job took longer, a median of 260 ms against 82 ms when it ran alone, but the browser finished three times as many in the same time. Keep adding parallel contexts until memory or time per job gets too high, then add more processes.
+More than you'd guess, as long as each job gets its own context. With ten contexts at a time on one browser, our test made 100 PDFs in 2.65 seconds, about 38 a second. Each job took longer, a median of 260 ms against 82 ms when it ran alone, but the browser finished three times as many in the same time. Keep adding parallel contexts until memory or time per job gets too high, then add more processes. In a later test with a one-page payslip, [four PDFs at a time took 218 MB of memory and 20 at once took 582 MB](/guides/html-to-pdf-in-production/).
 
 ### The same pattern in Python
 
