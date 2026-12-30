@@ -91,7 +91,7 @@ apt install python3-pip libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0
 
 Installing it isn't always smooth: in an r/Python thread from January asking for HTML-to-PDF libraries, the person who started it reported a WeasyPrint "dll issue".
 
-Our invoice is a simple layout. [WeasyPrint's API reference](https://doc.courtbouillon.org/weasyprint/stable/api_reference.html) says flex "works for simple use cases but is not deeply tested", and grid "works for simple cases, but has some limitations". Run your own template through it once before you build on it.
+Our invoice is a simple layout. [WeasyPrint's API reference](https://doc.courtbouillon.org/weasyprint/stable/api_reference.html) says flex "works for simple use cases but is not deeply tested", and grid "works for simple cases, but has some limitations". Run your own template through it once before you build on it. If a chart or a newer CSS rule goes missing, our [WeasyPrint alternatives](/alternatives/weasyprint/) page has the code to move your template to PDFShift.
 
 ## Why did xhtml2pdf turn the invoice into 3 pages?
 
