@@ -322,7 +322,7 @@ Then send `"wait_for": "pdfReady"` where you used to pass `--window-status ready
 | Grover (Rails) | Puppeteer and Chromium on your servers | Chromium | Open source (MIT), plus your servers |
 | PuppeteerSharp (.NET) | A browser it downloads, on your servers | Headless Chrome | Open source (MIT), plus your servers |
 | IronPDF (.NET) | A .NET library on your servers | "Chromium-grade", in its own words | 30-day trial; Lite, $999 for 1 developer |
-| WeasyPrint (Python) | A Python library on your servers | Its own layout engine, no JavaScript | No plan: you pay for your servers |
+| [WeasyPrint](/alternatives/weasyprint/) (Python) | A Python library on your servers | Its own layout engine, no JavaScript | No plan: you pay for your servers |
 | [Prince](/alternatives/prince/) | Prince on your servers | Its own print engine | From about $2,000 a year for startups |
 | PDFreactor (Java) | A Java library on your servers | Its own print-CSS engine | Pro, $2,388 a year ($199 a month, billed yearly) |
 
