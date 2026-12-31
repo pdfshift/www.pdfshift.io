@@ -108,7 +108,7 @@ export function DownloadInvoice() {
 
 It looked like the browser because it is a picture of the browser. But the image is cut into pages at a fixed height, not between rows. Ours happened to break between rows 44 and 45; a longer description would have sliced a row through its text. The output also changes with the window width, since that's what gets captured. And it only runs in a browser: the README says "No SSR".
 
-Use it for a one-page card or chart a user downloads from the screen. Don't use it for invoices, contracts or anything someone needs to search.
+Use it for a one-page card or chart a user downloads from the screen. Don't use it for invoices, contracts or anything someone needs to search. If your user needs a whole dashboard of charts and tables, [export the dashboard to PDF](/guides/dashboard-to-pdf/) from your server.
 
 ## Is @react-pdf/renderer worth rewriting your component?
 

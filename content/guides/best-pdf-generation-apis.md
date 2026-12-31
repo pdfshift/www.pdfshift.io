@@ -118,7 +118,7 @@ PDFShift. Our users give us [4.8 stars from 65 reviews](https://www.capterra.com
 
 - **Page breaks.** Does a table row split across two pages, or a total end up alone at the top of the last one?
 - **Fonts.** Is every web font there, or did a fallback font slip in?
-- **Scripts.** Did the chart draw and the data load before the page printed?
+- **Scripts.** Did the chart draw and the data load before the page printed? If something's missing, here's [how to export a dashboard with every chart and row](/guides/dashboard-to-pdf/).
 - **Headers and footers.** Do they show on every page, with the right page numbers?
 
 If an AI agent will be making the PDFs, read our [list of PDF APIs an AI agent can call](/guides/best-pdf-api-for-ai-agents/).
